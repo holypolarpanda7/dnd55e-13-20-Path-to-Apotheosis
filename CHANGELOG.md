@@ -2,6 +2,13 @@
 
 ## v1.0.13.0 - 2026-11-29
 
+- Samurai 15/18 (XGE) for dnd55e's new Samurai; dnd55e 4.14.10.1 (2026-11-29) (2026-11-29)
+- dnd55e 4.14.10.0; #90, Nexus Befuddlement report and spell-rules lint findings (2026-11-29) (2026-11-29)
+- Compatibility: name Expansion and Unlock Level Curve as conflicting (for #86) (#89) (2026-11-19)
+- nexus/page.toml: version 1.0.12.0 (live page synced 2026-11-19) (#88) (2026-11-19)
+
+## v1.0.13.0 - 2026-11-29
+
 - Built against DnD 5.5e All-in-One BEYOND 4.14.10.1 (was 4.14.4.4). PTA's 7th- to 9th-level upcasts are regenerated, including the new Serpent Sting.
 - Added: Samurai Fighter levels 15 and 18, for the Samurai subclass that DnD 5.5e added (it runs to level 10).
   - Rapid Strike (15): once per turn, when you make a weapon attack with Advantage, you can give up the Advantage to make an additional weapon attack against the same target.
