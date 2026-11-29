@@ -577,11 +577,44 @@ data "CastTextEvent" "Cast"
 data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:9"
 data "SpellAnimation" "6f42f5f3-7a5a-4441-a02e-71b0450ac4b7,,;,,;c0513845-6e0e-42e8-9a8c-baa5e2b6ead6,,;fbf20742-9dbf-475b-9ff5-42e4b08064ad,,;42aaefdc-cf9b-4249-b159-285041851f69,,;,,;20e11c98-fff9-4417-88de-5bcc2368a1bd,,;,,;,,"
 data "VerbalIntent" "Summon"
-data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsConcentration;IsSpell"
+data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsConcentration;IsSpell;IsLinkedSpellContainer;CannotTargetItems;CannotTargetCharacter"
+data "ContainerSpells" "Target_Gate_Celestial;Target_Gate_Fiend"
 data "ConcentrationSpellID" "Target_Gate"
 data "PrepareEffect" "c623b7fc-9fc8-50b7-ad18-99405cde0e5a"
 data "CastEffect" "0799d355-6680-51a8-a3d6-36138f41c064"
 data "PositionEffect" "00558c8d-b998-5d96-a97e-d4fccd9cf87d"
+
+// Gate (PHB 2024), 2026-11-29: a portal opens and a deva steps through. You gain no power over it:
+// Gate.lua makes it a party follower that fights on your side under its own AI until your Concentration ends.
+new entry "Target_Gate_Celestial"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Gate"
+data "ContainerSpells" ""
+data "SpellContainerID" "Target_Gate"
+data "DisplayName" "h9lvlgate0003g0001g0001g0001g000000000003;1"
+data "Description" "h9lvlgate0004g0001g0001g0001g000000000004;1"
+data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsConcentration;IsSpell;CannotTargetItems;CannotTargetCharacter"
+data "TargetConditions" "CanStand('2337e270-3c93-4088-8439-7c7450b99179') and not Character() and not Self()"
+data "SpellProperties" "GROUND:ApplyStatus(SELF,APO_GATE_OPEN,100,10)"
+data "TooltipStatusApply" "ApplyStatus(APO_GATE_OPEN,100,10)"
+data "TargetSound" "Spell_Impact_Summon_PlanarAlly_Celestial_L6to8"
+
+// Gate (PHB 2024), 2026-11-29: a portal opens and a cambion steps through. You gain no power over it:
+// Gate.lua makes it a party follower that fights on your side under its own AI until your Concentration ends.
+new entry "Target_Gate_Fiend"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_Gate"
+data "ContainerSpells" ""
+data "SpellContainerID" "Target_Gate"
+data "DisplayName" "h9lvlgate0005g0001g0001g0001g000000000005;1"
+data "Description" "h9lvlgate0006g0001g0001g0001g000000000006;1"
+data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsConcentration;IsSpell;CannotTargetItems;CannotTargetCharacter"
+data "TargetConditions" "CanStand('6708ae4b-8dcf-4812-bdba-fd5fe1c343f6') and not Character() and not Self()"
+data "SpellProperties" "GROUND:ApplyStatus(SELF,APO_GATE_OPEN,100,10)"
+data "TooltipStatusApply" "ApplyStatus(APO_GATE_OPEN,100,10)"
+data "TargetSound" "Spell_Impact_Summon_PlanarAlly_Celestial_L6to8"
 
 // ==============================================================================
 // FORESIGHT - Divination Level 9
@@ -632,12 +665,18 @@ data "TargetEffect" "03ccb318-f19f-5d43-aed1-22fea7e20d3e"
 // ==============================================================================
 // PRISMATIC WALL - Abjuration Level 9
 // ==============================================================================
+// Prismatic Wall (PHB 2024), 2026-11-29 - it did nothing before (no effect field). The globe form, centred on you and moving with
+// you: creatures you don't count as allies that enter it or start a turn in it pass through all seven layers (a Dexterity save
+// each, Prismatic Spray's ray effects; indigo/violet run in PrismaticSpray.lua), and ones within 6m beyond it make a
+// Constitution save or are Blinded for 10 turns. The layers can't be destroyed one by one (not modelled). 10 minutes.
+// One aura only: a creature carrying two auras ran just one of them (the 4.5m layers never fired beside the 10.5m glare,
+// in game 2026-11-29), so APO_PRISMATIC_NEAR rolls the glare and adds the layers within 4.5m.
 new entry "Target_PrismaticWall"
 type "SpellData"
-data "SpellType" "Target"
+data "SpellType" "Shout"
 data "Level" "9"
 data "SpellSchool" "Abjuration"
-data "TargetRadius" "18"
+data "AreaRadius" "4.5"
 data "Icon" "Apo_Spell_PrismaticWall"
 data "DisplayName" "h9lvlpwall001g0001g0001g0001g000000000001;1"
 data "Description" "h9lvlpwall002g0001g0001g0001g000000000002;1"
@@ -646,6 +685,8 @@ data "UseCosts" "ActionPoint:1;SpellSlotsGroup:1:1:9"
 data "SpellAnimation" "554a18f7-952e-494a-b301-7702a85d4bc9,,;,,;5e7e63e1-0e69-46e7-ade7-fe3dadcc9184,,;e9ad50df-e7f1-43a0-b782-4c08f92b0f5a,,;22dfbbf4-f417-4c84-b39e-2039315961e6,,;,,;5bfbe9f9-4fc3-4f26-b112-43d404db6a89,,;,,;,,"
 data "VerbalIntent" "Control"
 data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsSpell"
+data "SpellProperties" "ApplyStatus(SELF,APO_PRISMATIC_GLOBE,100,100)"
+data "TooltipStatusApply" "ApplyStatus(APO_PRISMATIC_GLOBE,100,100)"
 data "PrepareEffect" "58da776b-6866-5b21-9bd3-41e87755073e"
 data "CastEffect" "f6b57050-c42b-55ab-b09b-16f0e3a11127"
 data "PositionEffect" "8ce416fb-bf1a-55e3-b513-9fdfeb5f5f3e"

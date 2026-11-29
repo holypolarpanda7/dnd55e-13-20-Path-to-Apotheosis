@@ -8,6 +8,9 @@
    "classes": [
     "Druid"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_AnimalShapes"
    ]
@@ -20,6 +23,9 @@
     "Cleric",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_AntimagicField"
    ]
@@ -33,6 +39,11 @@
     "Druid",
     "Wizard"
    ],
+   "saves": [
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Antipathy"
    ]
@@ -45,6 +56,9 @@
     "Bard",
     "Wizard"
    ],
+   "saves": [],
+   "attack": true,
+   "damage": [],
    "entries": [
     "Target_Apo_MordenkainensSword"
    ]
@@ -58,6 +72,9 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_AstralProjection"
    ]
@@ -71,6 +88,11 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_AuraOfEvasion"
    ]
@@ -85,8 +107,16 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Intelligence"
+   ],
+   "attack": false,
+   "damage": [
+    "10d12 Psychic"
+   ],
    "entries": [
-    "Target_Apo_Befuddlement"
+    "Target_Apo_Befuddlement",
+    "Target_Feeblemind"
    ]
   },
   "Burst Forth": {
@@ -98,6 +128,11 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Constitution"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_BurstForth"
    ]
@@ -109,6 +144,9 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Clone"
    ]
@@ -119,6 +157,13 @@
    "source": "SRD 5.2.1",
    "classes": [
     "Cleric"
+   ],
+   "saves": [
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [
+    "6d12 Radiant"
    ],
    "entries": [
     "Shout_Apo_ConjureCelestial"
@@ -133,6 +178,9 @@
     "Druid",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_ControlWeather"
    ]
@@ -145,6 +193,11 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Constitution"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_CreepingDeath"
    ]
@@ -157,6 +210,11 @@
     "Sorcerer",
     "Wizard"
    ],
+   "saves": [
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Projectile_Apo_DelayedBlastFireball"
    ]
@@ -170,6 +228,9 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Demiplane"
    ]
@@ -183,6 +244,14 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Constitution",
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [
+    "10d10 Fire"
+   ],
    "entries": [
     "Projectile_Apo_Detonate"
    ]
@@ -194,6 +263,11 @@
    "classes": [
     "Cleric"
    ],
+   "saves": [
+    "Charisma"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_DivineWord"
    ]
@@ -208,6 +282,11 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_DominateMonster"
    ]
@@ -220,6 +299,13 @@
     "Cleric",
     "Druid",
     "Sorcerer"
+   ],
+   "saves": [
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [
+    "12d6 Bludgeoning"
    ],
    "entries": [
     "Target_Apo_Earthquake"
@@ -235,6 +321,13 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Intelligence"
+   ],
+   "attack": false,
+   "damage": [
+    "7d6 Psychic"
+   ],
    "entries": [
     "Target_Apo_EntrancingMirrors"
    ]
@@ -247,6 +340,13 @@
     "Sorcerer",
     "Warlock",
     "Wizard"
+   ],
+   "saves": [
+    "Constitution"
+   ],
+   "attack": false,
+   "damage": [
+    "7d8 Necrotic"
    ],
    "entries": [
     "Target_Apo_FingerOfDeath"
@@ -261,6 +361,13 @@
     "Druid",
     "Sorcerer"
    ],
+   "saves": [
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [
+    "7d10 Fire"
+   ],
    "entries": [
     "Target_Apo_FireStorm"
    ]
@@ -274,6 +381,11 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Charisma"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Forcecage"
    ]
@@ -288,6 +400,9 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Foresight"
    ]
@@ -301,6 +416,13 @@
     "Sorcerer",
     "Warlock",
     "Wizard"
+   ],
+   "saves": [
+    "Intelligence"
+   ],
+   "attack": false,
+   "damage": [
+    "12d10 Psychic"
    ],
    "entries": [
     "Target_Apo_FracturedAwareness"
@@ -316,6 +438,9 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Gate"
    ]
@@ -328,6 +453,9 @@
     "Bard",
     "Warlock"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Glibness"
    ]
@@ -339,6 +467,9 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": []
   },
   "Holy Aura": {
@@ -348,6 +479,11 @@
    "classes": [
     "Cleric"
    ],
+   "saves": [
+    "Constitution"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_HolyAura"
    ]
@@ -359,6 +495,12 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [
+    "Wisdom",
+    "Intelligence"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_IllusoryDragon"
    ]
@@ -371,6 +513,11 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Imprisonment"
    ]
@@ -384,6 +531,13 @@
     "Sorcerer",
     "Wizard"
    ],
+   "saves": [
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [
+    "10d8 Fire"
+   ],
    "entries": [
     "Target_Apo_IncendiaryCloud"
    ]
@@ -395,6 +549,9 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_Invulnerability"
    ]
@@ -408,6 +565,9 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_IronBody"
    ]
@@ -422,6 +582,16 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Constitution",
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [
+    "3d6 Lightning",
+    "3d6 Thunder",
+    "6d6 Lightning"
+   ],
    "entries": [
     "Shout_Apo_LightningRing"
    ]
@@ -434,6 +604,9 @@
     "Bard",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_MagnificentMansion"
    ]
@@ -445,6 +618,9 @@
    "classes": [
     "Cleric"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_MassHeal"
    ]
@@ -456,6 +632,9 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Maze"
    ]
@@ -467,6 +646,14 @@
    "classes": [
     "Sorcerer",
     "Wizard"
+   ],
+   "saves": [
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [
+    "20d6 Fire",
+    "20d6 Bludgeoning"
    ],
    "entries": [
     "Projectile_MeteorSwarm"
@@ -480,6 +667,9 @@
     "Bard",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_MindBlank"
    ]
@@ -493,6 +683,9 @@
     "Druid",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_MirageArcane"
    ]
@@ -504,6 +697,9 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_MomentOfPrescience"
    ]
@@ -516,6 +712,9 @@
     "Bard",
     "C/e1·ic"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_PowerWordFortify"
    ]
@@ -528,6 +727,9 @@
     "Bard",
     "Cleric"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_PowerWordHeal"
    ]
@@ -541,6 +743,11 @@
     "Sorcerer",
     "Warlock",
     "Wizard"
+   ],
+   "saves": [],
+   "attack": false,
+   "damage": [
+    "12d12 Psychic"
    ],
    "entries": [
     "Target_PowerWordKill"
@@ -556,6 +763,13 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Constitution"
+   ],
+   "attack": false,
+   "damage": [
+    "6d8 Force"
+   ],
    "entries": [
     "Target_Apo_PowerWordPain"
    ]
@@ -570,6 +784,9 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_PowerWordStun"
    ]
@@ -583,6 +800,19 @@
     "Sorcerer",
     "Wizard"
    ],
+   "saves": [
+    "Dexterity",
+    "Constitution",
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [
+    "12d6 Fire",
+    "12d6 Acid",
+    "12d6 Lightning",
+    "12d6 Poison",
+    "12d6 Cold"
+   ],
    "entries": [
     "Zone_PrismaticSpray"
    ]
@@ -594,6 +824,19 @@
    "classes": [
     "Bard",
     "Wizard"
+   ],
+   "saves": [
+    "Constitution",
+    "Dexterity",
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [
+    "12d6 Fire",
+    "12d6 Acid",
+    "12d6 Lightning",
+    "12d6 Poison",
+    "12d6 Cold"
    ],
    "entries": [
     "Target_PrismaticWall"
@@ -607,6 +850,9 @@
     "Bard",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_ProjectImage"
    ]
@@ -618,6 +864,13 @@
    "classes": [
     "Cleric",
     "Warlock"
+   ],
+   "saves": [
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [
+    "2d10 Necrotic"
    ],
    "entries": [
     "Shout_RedRain"
@@ -632,6 +885,9 @@
     "Cleric",
     "Druid"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Regenerate"
    ]
@@ -644,6 +900,9 @@
     "Bard",
     "Cleric"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Resurrection"
    ]
@@ -657,6 +916,11 @@
     "Sorcerer",
     "Wizard"
    ],
+   "saves": [
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_ReverseGravity"
    ]
@@ -671,6 +935,9 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_Apo_ReweaveFate"
    ]
@@ -684,6 +951,9 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [],
+   "attack": true,
+   "damage": [],
    "entries": [
     "Target_SanguineFusillade"
    ]
@@ -695,6 +965,9 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Sequester"
    ]
@@ -707,6 +980,9 @@
     "Druid",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Shapechange"
    ]
@@ -718,6 +994,9 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Simulacrum"
    ]
@@ -729,6 +1008,9 @@
    "classes": [
     "Warlock"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_StealImmortality"
    ]
@@ -739,6 +1021,18 @@
    "source": "SRD 5.2.1",
    "classes": [
     "Druid"
+   ],
+   "saves": [
+    "Constitution",
+    "Dexterity"
+   ],
+   "attack": false,
+   "damage": [
+    "2d6 Thunder",
+    "4d6 Acid",
+    "10d6 Lightning",
+    "2d6 Bludgeoning",
+    "1d6 Cold"
    ],
    "entries": [
     "Shout_Apo_StormOfVengeance"
@@ -754,6 +1048,13 @@
     "Sorcerer",
     "Wizard"
    ],
+   "saves": [
+    "Constitution"
+   ],
+   "attack": false,
+   "damage": [
+    "12d6 Radiant"
+   ],
    "entries": [
     "Target_Apo_Sunburst"
    ]
@@ -768,6 +1069,14 @@
     "Druid",
     "Wizard"
    ],
+   "saves": [
+    "Constitution",
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [
+    "10d10 Necrotic"
+   ],
    "entries": [
     "Target_Apo_Symbol"
    ]
@@ -779,6 +1088,9 @@
    "classes": [
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_Telepathy"
    ]
@@ -792,6 +1104,11 @@
     "Sorcerer",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [
+    "3d10 Force"
+   ],
    "entries": [
     "Target_Apo_Teleport"
    ]
@@ -804,6 +1121,9 @@
     "Sorcerer",
     "Wizard"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Shout_TimeStop"
    ]
@@ -816,6 +1136,13 @@
     "Bard",
     "Warlock",
     "Wizard"
+   ],
+   "saves": [
+    "Charisma"
+   ],
+   "attack": false,
+   "damage": [
+    "4d8 Psychic"
    ],
    "entries": [
     "Target_Apo_Transfix"
@@ -830,6 +1157,11 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_TruePolymorph"
    ]
@@ -842,6 +1174,9 @@
     "Cleric",
     "Druid"
    ],
+   "saves": [],
+   "attack": false,
+   "damage": [],
    "entries": [
     "Target_Apo_TrueResurrection"
    ]
@@ -852,6 +1187,14 @@
    "source": "SRD 5.2.1",
    "classes": [
     "Druid"
+   ],
+   "saves": [
+    "Strength"
+   ],
+   "attack": false,
+   "damage": [
+    "6d10 Bludgeoning",
+    "5d10 Bludgeoning"
    ],
    "entries": [
     "Zone_Apo_Tsunami"
@@ -867,6 +1210,13 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Intelligence"
+   ],
+   "attack": false,
+   "damage": [
+    "10d12 Psychic"
+   ],
    "entries": [
     "Target_Apo_VisionOfElapsingEons"
    ]
@@ -880,6 +1230,13 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Constitution"
+   ],
+   "attack": false,
+   "damage": [
+    "12d10 Psychic"
+   ],
    "entries": [
     "Target_Apo_WailOfTheBanshee"
    ]
@@ -892,6 +1249,14 @@
     "Warlock",
     "Wizard"
    ],
+   "saves": [
+    "Wisdom"
+   ],
+   "attack": false,
+   "damage": [
+    "10d10 Psychic",
+    "5d10 Psychic"
+   ],
    "entries": [
     "Target_Apo_Weird"
    ]
@@ -903,6 +1268,11 @@
    "classes": [
     "Sorcerer",
     "Wizard"
+   ],
+   "saves": [],
+   "attack": false,
+   "damage": [
+    "1d10 Necrotic"
    ],
    "entries": [
     "Shout_Wish"

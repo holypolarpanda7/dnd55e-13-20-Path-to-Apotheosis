@@ -82,7 +82,7 @@ local ASSIGN = {
     { sub = "AberrantSorcery",     cls = "Sorcerer", spell = "Target_Apo_ReverseGravity",           name = "Reverse Gravity",        lvl = 13, verify = { enemy = { "PRONE" } } },
     { sub = "TransmutationSchool", cls = "Wizard",   spell = "Target_Apo_Sequester",                name = "Sequester",              lvl = 13, verify = { ally = { "RESILIENT_SPHERE" } } },
     { sub = "ConjurationSchool",   cls = "Wizard",   spell = "Target_Apo_Simulacrum",               name = "Simulacrum",             lvl = 13, verify = { self = { "APO_SIMULACRUM" } } },
-    { sub = "KnowledgeDomain",     cls = "Cleric",   spell = "Target_Apo_Symbol",                   name = "Symbol",                 lvl = 13, verify = { enemy = { "STUNNED" } } },
+    { sub = "KnowledgeDomain",     cls = "Cleric",   spell = "Target_Apo_Symbol_Stunning",          name = "Symbol",                 lvl = 13, verify = { enemy = { "STUNNED" } } },
     { sub = "ClockworkSorcery",    cls = "Sorcerer", spell = "Target_Apo_Teleport",                 name = "Teleport",               lvl = 13, verify = { manual = "cast at a distant point of ground; the caster should blink to it (Misty Step, 30m range)." } },
 
     -- ---- Level 8 (unlocks at class level 15) ------------------------

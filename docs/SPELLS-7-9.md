@@ -23,7 +23,7 @@ zombie from humanoids it kills; Clone fully revives its bearer once.
 | **Fire Storm** (`Target_Apo_FireStorm`) | clr, dru, sor | FlameStrike chassis widened to 8m, single fire payload. |
 | **Forcecage** (`Target_Apo_Forcecage`) | brd, wlk, wiz | Otiluke's sphere turned offensive: guaranteed 3-turn removal of one enemy (nothing in, nothing out) mirrors the 5e no-save cage. |
 | **Mordenkainen's Sword** (`Target_Apo_MordenkainensSword`) | brd, wiz | Spiritual Weapon greatsword chassis at spell level 7 (summon scaling handles the rest). |
-| **Conjure Celestial** (`Shout_Apo_ConjureCelestial`) | clr | 2024's radiant-spirit version as a dual aura on the Spirit Guardians engine: wrath for enemies, Bless for allies. |
+| **Conjure Celestial** (`Shout_Apo_ConjureCelestial`) | clr | PHB 2024 (2026-11-29): Searing Light / Healing Light on the Spirit Guardians engine (once per turn per creature). The movable cylinder is an aura around you. |
 | **Etherealness** (`Target_Apo_Etherealness`) | brd, sor, wlk, wiz | Border-Ethereal travel translated to Greater Invisibility + bonus movement - the scouting/escape role the plane serves. |
 | **Mirage Arcane** (`Target_Apo_MirageArcane`) | brd, dru, wiz | Terrain illusion re-cast as a large-area mass disorientation debuff (illusory ground is not expressible in BG3). |
 | **Mordenkainen's Magnificent Mansion** (`Shout_Apo_MagnificentMansion`) | brd, wiz | Downtime demiplane turned into a mid-combat respite: group heal + short Sanctuary. |
@@ -32,7 +32,13 @@ zombie from humanoids it kills; Clone fully revives its bearer once.
 | **Reverse Gravity** (`Target_Apo_ReverseGravity`) | dru, sor, wiz | Vertical physics approximated by slam damage + Prone across a 9m disc. |
 | **Sequester** (`Target_Apo_Sequester`) | wiz | Protective stasis - the sphere pointed at an ally: emergency invulnerability. |
 | **Simulacrum** (`Target_Apo_Simulacrum`) | wiz | The duplicate acts through its creator: Haste-class action economy without lethargy or concentration, time-boxed to 5 turns. |
-| **Symbol** (`Target_Apo_Symbol`) | brd, clr, dru, wiz | The 'stunning' symbol variant, cast as an instant AoE (BG3 has no readied-trigger glyphs above Glyph of Warding). |
+| **Symbol** (`Target_Apo_Symbol`) | brd, clr, dru, wiz | PHB 2024 p.326 (2026-11-29): the six glyphs as a variant picker, each with its own save and effect. Cast as an instant burst: BG3 has no triggered glyph above Glyph of Warding (the trigger is the one simplification). |
+| **Symbol: Death** (`Target_Apo_Symbol_Death`) |  | PHB 2024 Symbol, Death glyph. |
+| **Symbol: Discord** (`Target_Apo_Symbol_Discord`) |  | PHB 2024 Symbol, Discord glyph. |
+| **Symbol: Fear** (`Target_Apo_Symbol_Fear`) |  | PHB 2024 Symbol, Fear glyph. |
+| **Symbol: Pain** (`Target_Apo_Symbol_Pain`) |  | PHB 2024 Symbol, Pain glyph. |
+| **Symbol: Sleep** (`Target_Apo_Symbol_Sleep`) |  | PHB 2024 Symbol, Sleep glyph. |
+| **Symbol: Stunning** (`Target_Apo_Symbol_Stunning`) |  | PHB 2024 Symbol, Stunning glyph. |
 | **Teleport** (`Target_Apo_Teleport`) | brd, sor, wiz | Long-range battlefield blink; overworld teleportation already exists as fast travel. |
 
 ## Level 8
@@ -42,12 +48,12 @@ zombie from humanoids it kills; Clone fully revives its bearer once.
 | **Animal Shapes** (`Shout_Apo_AnimalShapes`) | dru | Mass ally polymorph flattened to a strong pack-buff (true form-swapping is engine-owned). |
 | **Antimagic Field** (`Shout_Apo_AntimagicField`) | clr, wiz | Full spell-negation is not expressible; the field Silences every enemy inside it each turn - casters must leave or go dark. |
 | **Antipathy/Sympathy** (`Target_Apo_Antipathy`) | dru, wiz | The antipathy half, single-target: a long unconditional fear with no concentration. |
-| **Befuddlement** (`Target_Apo_Befuddlement`) | brd, dru, wlk, wiz | 2024 rename of the existing Feeblemind implementation; mechanics inherited unchanged. |
+| **Befuddlement** (`Target_Apo_Befuddlement`) | brd, dru, wlk, wiz | PHB 2024 p.245 (2026-11-27, Nexus report): Intelligence save, 10d12 Psychic / half, failure = FEEBLEMIND (BlockSpellCast; FeatureRiders.lua removes it when Greater Restoration or Heal targets the creature). The 30-day repeat save has no BG3 equivalent. The old Feeblemind's attack roll + 4d6 + Int/Cha boost (which was +1, not 'set to 1') are gone. |
 | **Clone** (`Target_Apo_Clone`) | wiz | Death-contingency via Script Extender rider on APO_CLONE - full revive on going down, once. |
 | **Control Weather** (`Shout_Apo_ControlWeather`) | clr, dru, wiz | Weather control focused into its combat expression: a huge personal storm-cell. |
 | **Demiplane** (`Target_Apo_Demiplane`) | sor, wlk, wiz | Pocket-dimension refuge: brief total protection at the cost of the ally's turns. |
-| **Earthquake** (`Target_Apo_Earthquake`) | clr, dru, sor | Fissures and collapse become slam damage + Prone + a lingering mud field. |
-| **Holy Aura** (`Shout_Apo_HolyAura`) | clr | The 5e save/attack-shield rendered as a perpetual Bless aura on the party. |
+| **Earthquake** (`Target_Apo_Earthquake`) | clr, dru, sor | PHB 2024: Dex save, Prone, Concentration broken; BG3 has no structures to collapse, so their 12d6 collapse damage hits the creatures (2026-11-29). Lingering mud = the Difficult Terrain. |
+| **Holy Aura** (`Shout_Apo_HolyAura`) | clr | PHB 2024 (2026-11-29): Advantage on saves + Disadvantage on attacks against allies in a 9m emanation. The Fiend/Undead Blinded rider is not modelled. |
 | **Incendiary Cloud** (`Target_Apo_IncendiaryCloud`) | sor, wiz | Cloudkill chassis converted to fire: heavy initial burn plus a lingering fire field. |
 | **Maze** (`Target_Apo_Maze`) | wiz | Banishment chassis keyed to Intelligence - brutal against low-INT bruisers, trivial for keen minds, exactly as written. |
 | **Mind Blank** (`Target_Apo_MindBlank`) | brd, wiz | Direct translation - psychic immunity + charm immunity until long rest. |
@@ -64,5 +70,5 @@ zombie from humanoids it kills; Clone fully revives its bearer once.
 | **Shapechange** (`Target_Apo_Shapechange`) | dru, wiz | Creature-form catalogue flattened to one 'apex form' package (engine owns true model swaps). |
 | **Storm of Vengeance** (`Shout_Apo_StormOfVengeance`) | dru | The five-round escalating storm flattened to its strongest sustained round, kept at full 18m scale. |
 | **True Resurrection** (`Target_Apo_TrueResurrection`) | clr, dru | Resurrection at 100% HP plus 3-turn Bless - death undone without a scar. |
-| **Weird** (`Target_Apo_Weird`) | wlk, wiz | Mass phantasmal killer as a one-shot AoE terror burst. |
+| **Weird** (`Target_Apo_Weird`) | wlk, wiz | PHB 2024 (2026-11-29): 10d10 / half, Frightened with the end-of-turn Wisdom save (APO_WEIRD_TERROR). Concentration, up to 10 turns. |
 

@@ -420,7 +420,13 @@
   <content contentuid="h9lvlmeteor01g0001g0001g0001g000000000001" version="1">Meteor Swarm</content>
   <content contentuid="h9lvlmeteor02g0001g0001g0001g000000000002" version="1">Blazing orbs of fire plummet to the ground at four different points you can see, creating massive explosions. Each creature in a 40-foot-radius sphere centered on each point must make a Dexterity saving throw, taking 20d6 fire damage and 20d6 bludgeoning damage on a failed save, or half as much on a successful one.</content>
   <content contentuid="h9lvlgate0001g0001g0001g0001g000000000001" version="1">Gate</content>
-  <content contentuid="h9lvlgate0002g0001g0001g0001g000000000002" version="1">You conjure a portal linking an unoccupied space you can see to a precise location on a different plane of existence.</content>
+  <content contentuid="h9lvlgate0002g0001g0001g0001g000000000002" version="1">You conjure a portal at a point you can see and call an extraplanar being through it: a deva or a cambion. You gain no special power over it: it fights on your side by its own judgement while you keep Concentration, then the portal takes it back.</content>
+  <content contentuid="h9lvlgate0003g0001g0001g0001g000000000003" version="1">Gate: Deva</content>
+  <content contentuid="h9lvlgate0004g0001g0001g0001g000000000004" version="1">Open a portal and call a deva through. It fights on your side by its own judgement (you don't control it) while you keep Concentration.</content>
+  <content contentuid="h9lvlgate0005g0001g0001g0001g000000000005" version="1">Gate: Cambion</content>
+  <content contentuid="h9lvlgate0006g0001g0001g0001g000000000006" version="1">Open a portal and call a cambion through. It fights on your side by its own judgement (you don't control it) while you keep Concentration.</content>
+  <content contentuid="h9lvlgate0007g0001g0001g0001g000000000007" version="1">Gate</content>
+  <content contentuid="h9lvlgate0008g0001g0001g0001g000000000008" version="1">A being called through your portal fights at your side while you keep Concentration.</content>
   <content contentuid="h9lvlfore0001g0001g0001g0001g000000000001" version="1">Foresight</content>
   <content contentuid="h9lvlfore0002g0001g0001g0001g000000000002" version="1">You touch a willing creature and bestow a limited ability to see into the immediate future. For the duration, the target can't be surprised and has advantage on attack rolls, ability checks, and saving throws. Other creatures have disadvantage on attack rolls against it.</content>
   <content contentuid="h9lvltstop001g0001g0001g0001g000000000001" version="1">Time Stop</content>
@@ -432,7 +438,9 @@
   <content contentuid="h9lvlmheal001g0001g0001g0001g000000000001" version="1">Mass Heal</content>
   <content contentuid="h9lvlmheal002g0001g0001g0001g000000000002" version="1">A flood of healing energy flows from you into injured creatures around you. You restore up to 700 hit points, divided as you choose among any number of creatures that you can see within range. Creatures healed are also cured of diseases and any effect making them blinded or deafened.</content>
   <content contentuid="h9lvlpwall001g0001g0001g0001g000000000001" version="1">Prismatic Wall</content>
-  <content contentuid="h9lvlpwall002g0001g0001g0001g000000000002" version="1">A shimmering, multicolored plane of light forms a vertical opaque wall. Each layer has a different color and effect on creatures that pass through it.</content>
+  <content contentuid="h9lvlpwall002g0001g0001g0001g000000000002" version="1">A shimmering globe of seven-coloured light surrounds you for 10 minutes. You and your allies are unharmed; any other creature that enters it or starts its turn in it passes through all seven layers, making a Dexterity save against each: Fire, Acid, Lightning, Poison and Cold (12d6 each, half on a success), then indigo (Restrained, turning to stone) and violet (Blinded, then banished). Creatures within 6m of the globe must succeed on a Constitution save or be Blinded for 10 turns.</content>
+  <content contentuid="h9lvlpwall003g0001g0001g0001g000000000003" version="1">Seven layers of light surround you. Other creatures that pass through make a Dexterity save against each layer.</content>
+  <content contentuid="h9lvlpwall004g0001g0001g0001g000000000004" version="1">Prismatic Glare</content>
 
   <content contentuid="hsm0001a0000000000000000000000001" version="1">Spell Mastery: Level 1 Selection</content>
   <content contentuid="hsm0001a0000000000000000000000002" version="1">Choose a level 1 spell to cast at will.</content>
@@ -561,9 +569,9 @@
   <content contentuid="hglb0001a000000000000000000000002" version="1">For 1 hour, when you make a Charisma check, you can replace the number you roll with a 15. Additionally, no matter what you say, magic that would determine if you are telling the truth indicates you are being truthful.</content>
   <content contentuid="hglb0001a000000000000000000000003" version="1">Charisma checks cannot roll below 15. Cannot be detected as lying by magic.</content>
 
-  <content contentuid="hfbl0001a000000000000000000000001" version="1">Feeblemind</content>
+  <content contentuid="hfbl0001a000000000000000000000001" version="1">Befuddlement</content>
   <content contentuid="hfbl0001a000000000000000000000002" version="1">Blast a creature's mind, dealing [1] and shattering its intellect. On a failed Intelligence Saving Throw, the target's Intelligence and Charisma scores become 1. The creature can't cast spells, activate magic items, or communicate until cured.</content>
-  <content contentuid="hfbl0001a000000000000000000000003" version="1">Intelligence and Charisma reduced to 1. Cannot cast spells or communicate effectively.</content>
+  <content contentuid="hfbl0001a000000000000000000000003" version="1">Can't cast spells. Greater Restoration or Heal ends the effect.</content>
 
   <content contentuid="hfrs0001a000000000000000000000001" version="1">Foresight</content>
   <content contentuid="hfrs0001a000000000000000000000002" version="1">Touch a willing creature and grant it limited ability to see into the immediate future. For 8 hours, the target has &lt;LSTag Tooltip="Advantage"&gt;Advantage&lt;/LSTag&gt; on Attack Rolls, Ability Checks, and Saving Throws. Other creatures have &lt;LSTag Tooltip="Disadvantage"&gt;Disadvantage&lt;/LSTag&gt; on Attack Rolls against it.</content>
@@ -686,7 +694,7 @@
   <content contentuid="hsp0000000000000000000000007013" version="1">Mordenkainen's Sword</content>
   <content contentuid="hsp0000000000000000000000007014" version="1">You conjure a blade of pure force that fights at your command, striking with the strength of a 7th-level summoning.</content>
   <content contentuid="hsp0000000000000000000000007015" version="1">Conjure Celestial</content>
-  <content contentuid="hsp0000000000000000000000007016" version="1">A celestial spirit surrounds you: enemies within 9m suffer 3d8 Radiant damage each turn (Wisdom save), while nearby allies are continually Blessed.</content>
+  <content contentuid="hsp0000000000000000000000007016" version="1">A pillar of celestial light surrounds you. Once per turn, enemies in it make a Dexterity save against Searing Light (6d12 Radiant damage, half on a success) and allies are bathed in Healing Light (they regain 4d12 + your spellcasting modifier Hit Points).</content>
   <content contentuid="hsp0000000000000000000000007017" version="1">Etherealness</content>
   <content contentuid="hsp0000000000000000000000007018" version="1">You step partly into the Ethereal Plane for 10 turns: unseen by material eyes and drifting free, with greatly extended movement.</content>
   <content contentuid="hsp0000000000000000000000007019" version="1">Mirage Arcane</content>
@@ -704,7 +712,7 @@
   <content contentuid="hsp0000000000000000000000007031" version="1">Simulacrum</content>
   <content contentuid="hsp0000000000000000000000007032" version="1">A snow-built double acts through you for 5 turns, granting an additional action and bonus action each round.</content>
   <content contentuid="hsp0000000000000000000000007033" version="1">Symbol</content>
-  <content contentuid="hsp0000000000000000000000007034" version="1">A glyph of stunning power erupts: creatures in the area that fail an Intelligence save take 7d10 Psychic damage and are Stunned for a turn.</content>
+  <content contentuid="hsp0000000000000000000000007034" version="1">You inscribe a harmful glyph that erupts at once: choose Death, Discord, Fear, Pain, Sleep or Stunning.</content>
   <content contentuid="hsp0000000000000000000000007035" version="1">Teleport</content>
   <content contentuid="hsp0000000000000000000000007036" version="1">You vanish and reappear anywhere you can see, up to 30m away.</content>
   <content contentuid="hsp0000000000000000000000008001" version="1">Animal Shapes</content>
@@ -714,7 +722,7 @@
   <content contentuid="hsp0000000000000000000000008005" version="1">Antipathy/Sympathy</content>
   <content contentuid="hsp0000000000000000000000008006" version="1">You become anathema to one creature: on a failed Wisdom save it is Frightened of you for 5 turns.</content>
   <content contentuid="hsp0000000000000000000000008007" version="1">Befuddlement</content>
-  <content contentuid="hsp0000000000000000000000008008" version="1">You blast the mind of a creature, shattering its intellect and personality (PHB 2024 successor to Feeblemind).</content>
+  <content contentuid="hsp0000000000000000000000008008" version="1">You blast the mind of a creature you can see. It makes an Intelligence save: on a failure it takes 10d12 Psychic damage and can't cast spells until Greater Restoration or Heal ends the effect; on a success, half damage only.</content>
   <content contentuid="hsp0000000000000000000000008009" version="1">Clone</content>
   <content contentuid="hsp0000000000000000000000008010" version="1">A hidden clone stands ready. The next time the target falls, the clone takes their place: they rise again at full strength.</content>
   <content contentuid="hsp0000000000000000000000008011" version="1">Control Weather</content>
@@ -722,9 +730,9 @@
   <content contentuid="hsp0000000000000000000000008013" version="1">Demiplane</content>
   <content contentuid="hsp0000000000000000000000008014" version="1">You shove an ally through a shadowy door into your demiplane: for 2 turns nothing can reach them, and they cannot act.</content>
   <content contentuid="hsp0000000000000000000000008017" version="1">Earthquake</content>
-  <content contentuid="hsp0000000000000000000000008018" version="1">The ground heaves across a huge area: creatures that fail a Dexterity save take 5d12 Bludgeoning damage and are knocked Prone amid the churned earth.</content>
+  <content contentuid="hsp0000000000000000000000008018" version="1">The ground heaves across a huge area: creatures that fail a Dexterity save are knocked Prone, lose Concentration and are buried in collapsing earth for 12d6 Bludgeoning damage (half on a success).</content>
   <content contentuid="hsp0000000000000000000000008019" version="1">Holy Aura</content>
-  <content contentuid="hsp0000000000000000000000008020" version="1">Divine radiance mantles you for 5 turns: allies within 9m are continually Blessed.</content>
+  <content contentuid="hsp0000000000000000000000008020" version="1">Divine light radiates from you for 10 turns: allies within 9m have Advantage on all saving throws, and attack rolls against them have Disadvantage.</content>
   <content contentuid="hsp0000000000000000000000008021" version="1">Incendiary Cloud</content>
   <content contentuid="hsp0000000000000000000000008022" version="1">A roiling cloud of embers ignites: creatures inside take 10d8 Fire damage (Dexterity save for half) and the ground burns on.</content>
   <content contentuid="hsp0000000000000000000000008023" version="1">Maze</content>
@@ -736,7 +744,7 @@
   <content contentuid="hsp0000000000000000000000008029" version="1">Telepathy</content>
   <content contentuid="hsp0000000000000000000000008030" version="1">You forge a telepathic bond with an ally until your next long rest, steeling their mind: advantage on Wisdom, Intelligence and Charisma saving throws.</content>
   <content contentuid="hsp0000000000000000000000008031" version="1">Tsunami</content>
-  <content contentuid="hsp0000000000000000000000008032" version="1">A wall of water crashes through everything before you: 6d10 Bludgeoning damage (Dexterity save for half), leaving the ground awash.</content>
+  <content contentuid="hsp0000000000000000000000008032" version="1">A wall of water crashes through everything before you: 6d10 Bludgeoning damage (Strength save for half), leaving the ground awash.</content>
   <content contentuid="hsp0000000000000000000000009001" version="1">Astral Projection</content>
   <content contentuid="hsp0000000000000000000000009002" version="1">Your silver-corded astral self takes the field for 10 turns: flying free, with your material body's wounds dulled to resistance against physical harm.</content>
   <content contentuid="hsp0000000000000000000000009003" version="1">Imprisonment</content>
@@ -748,7 +756,7 @@
   <content contentuid="hsp0000000000000000000000009009" version="1">True Resurrection</content>
   <content contentuid="hsp0000000000000000000000009010" version="1">You restore a dead companion to life whole and unmarred: full hit points and a lingering blessing.</content>
   <content contentuid="hsp0000000000000000000000009011" version="1">Weird</content>
-  <content contentuid="hsp0000000000000000000000009012" version="1">You drag every enemy in the area into their own worst nightmare: 12d10 Psychic damage (Wisdom save for half), and those who fail are Frightened for 2 turns.</content>
+  <content contentuid="hsp0000000000000000000000009012" version="1">Illusory terrors fill the minds of creatures in the area. Each makes a Wisdom save: on a failure it takes 10d10 Psychic damage and is Frightened; at the end of each of its turns it repeats the save, taking 5d10 Psychic damage on a failure and ending the effect on a success. On a success, half damage only.</content>
   <content contentuid="hst0000000000000000000000000001" version="1">Death's Finger</content>
   <content contentuid="hst0000000000000000000000000002" version="1">Marked by Finger of Death. If this creature dies now, it rises as a zombie serving its killer.</content>
   <content contentuid="hst0000000000000000000000000003" version="1">Ethereal Drift</content>
@@ -771,8 +779,8 @@
   <content contentuid="hst0000000000000000000000000020" version="1">A towering primal shape: 60 temporary hit points, +2 Armour Class and tremendous stride.</content>
   <content contentuid="hst0000000000000000000000000021" version="1">Celestial Spirit</content>
   <content contentuid="hst0000000000000000000000000022" version="1">A celestial spirit attends you: enemies within 9m suffer radiant wrath; allies are continually Blessed.</content>
-  <content contentuid="hst0000000000000000000000000023" version="1">Celestial Wrath</content>
-  <content contentuid="hst0000000000000000000000000024" version="1">Scoured by celestial radiance.</content>
+  <content contentuid="hst0000000000000000000000000023" version="1">Searing Light</content>
+  <content contentuid="hst0000000000000000000000000024" version="1">Scoured by celestial radiance: a Dexterity save each turn against 6d12 Radiant damage.</content>
   <content contentuid="hst0000000000000000000000000025" version="1">Stormcall</content>
   <content contentuid="hst0000000000000000000000000026" version="1">A storm-cell rages 18m around you, shocking enemies each turn.</content>
   <content contentuid="hst0000000000000000000000000027" version="1">Storm-Shocked</content>
@@ -784,7 +792,7 @@
   <content contentuid="hst0000000000000000000000000033" version="1">Antimagic Field</content>
   <content contentuid="hst0000000000000000000000000034" version="1">A sphere of dead magic: enemies inside are continually Silenced.</content>
   <content contentuid="hst0000000000000000000000000035" version="1">Holy Aura</content>
-  <content contentuid="hst0000000000000000000000000036" version="1">Divine radiance mantles you: allies within 9m are continually Blessed.</content>
+  <content contentuid="hst0000000000000000000000000036" version="1">Divine light radiates from you: allies within 9m have Advantage on saving throws, and attacks against them have Disadvantage.</content>
   <content contentuid="hprg00000000000000000000000000001" version="1">Persistent Rage</content>
   <content contentuid="hprg00000000000000000000000000002" version="1">When you roll Initiative, you can regain all expended uses of Rage. After you regain uses of Rage in this way, you can't do so again until you finish a Long Rest. In addition, your Rage is so fierce that it now lasts for 10 minutes without you needing to do anything to extend it from round to round.</content>
   <content contentuid="h7b1e2a3c4d5e6f708192a3b4c5d6e7f8" version="1">Forceful Blow</content>
@@ -3610,10 +3618,10 @@
   <content contentuid="h0f949b9eb8e752cfa6ab2d1265c6f1dd" version="1">Choose Fog Cloud as your Boon of Siberys spell.</content>
   <content contentuid="h16556a80e2225dd1a42b7462bcf463f4" version="1">Aberrant Magic: Fog Cloud</content>
   <content contentuid="h9a1e7290adaa56799062afb462dd09d3" version="1">Fog Cloud (Aberrant Magic)</content>
-  <content contentuid="h1d3ec3b274015358a1aa4e743724a083" version="1">Aberrant Magic: Hell’s Lash (level 1)</content>
-  <content contentuid="h3574bc5d104253acaf003ba512f5b9c4" version="1">Choose Hell’s Lash as your Boon of Siberys spell.</content>
-  <content contentuid="hd9b1988bb818500594299f47ee998ac2" version="1">Aberrant Magic: Hell’s Lash</content>
-  <content contentuid="hb68a1ac8150950268a61d10e6c7bf518" version="1">Hell’s Lash (Aberrant Magic)</content>
+  <content contentuid="h1d3ec3b274015358a1aa4e743724a083" version="1">Aberrant Magic: Hell's Lash (level 1)</content>
+  <content contentuid="h3574bc5d104253acaf003ba512f5b9c4" version="1">Choose Hell's Lash as your Boon of Siberys spell.</content>
+  <content contentuid="hd9b1988bb818500594299f47ee998ac2" version="1">Aberrant Magic: Hell's Lash</content>
+  <content contentuid="hb68a1ac8150950268a61d10e6c7bf518" version="1">Hell's Lash (Aberrant Magic)</content>
   <content contentuid="heade5eb20cc2550baffa91ea7d5359e7" version="1">Aberrant Magic: Enhance Leap (level 1)</content>
   <content contentuid="haf82c0784921565f8c627cf9133e13c5" version="1">Choose Enhance Leap as your Boon of Siberys spell.</content>
   <content contentuid="h6ec67a169943533296715168234eec37" version="1">Aberrant Magic: Enhance Leap</content>
@@ -4802,4 +4810,40 @@
   <content contentuid="h5bff4396504d51e8abd446af93783558" version="1">Choose Enhance Ability as your Signature Arcanum spell.</content>
   <content contentuid="h762efd98ca9c596b8ca6f8dcbb7eff93" version="1">Signature Arcanum: Enhance Ability</content>
   <content contentuid="h189b476a303a52d2934ba2b3264d69ce" version="1">Enhance Ability (Signature)</content>
+  <content contentuid="hsp0000000000000000000000007101" version="1">Symbol: Death</content>
+  <content contentuid="hsp0000000000000000000000007102" version="1">Creatures in the area make a Constitution save, taking 10d10 Necrotic damage on a failure or half as much on a success.</content>
+  <content contentuid="hsp0000000000000000000000007103" version="1">Symbol: Discord</content>
+  <content contentuid="hsp0000000000000000000000007104" version="1">Creatures in the area that fail a Wisdom save argue among themselves for 10 turns: Disadvantage on attack rolls and ability checks.</content>
+  <content contentuid="hsp0000000000000000000000007105" version="1">Symbol: Fear</content>
+  <content contentuid="hsp0000000000000000000000007106" version="1">Creatures in the area that fail a Wisdom save are Frightened for 10 turns.</content>
+  <content contentuid="hsp0000000000000000000000007107" version="1">Symbol: Pain</content>
+  <content contentuid="hsp0000000000000000000000007108" version="1">Creatures in the area that fail a Constitution save are Incapacitated by pain for 10 turns.</content>
+  <content contentuid="hsp0000000000000000000000007109" version="1">Symbol: Sleep</content>
+  <content contentuid="hsp0000000000000000000000007110" version="1">Creatures in the area that fail a Wisdom save fall Unconscious for 10 minutes; damage wakes them.</content>
+  <content contentuid="hsp0000000000000000000000007111" version="1">Symbol: Stunning</content>
+  <content contentuid="hsp0000000000000000000000007112" version="1">Creatures in the area that fail a Wisdom save are Stunned for 10 turns.</content>
+  <content contentuid="hst0000000000000000000000000037" version="1">Healing Light</content>
+  <content contentuid="hst0000000000000000000000000038" version="1">Bathed in celestial light: regains 4d12 + the caster's spellcasting modifier Hit Points once per turn.</content>
+  <content contentuid="hst0000000000000000000000000039" version="1">Healing Light (used)</content>
+  <content contentuid="hst0000000000000000000000000040" version="1">Already healed by the celestial light this turn.</content>
+  <content contentuid="hst0000000000000000000000000041" version="1">Holy Aura</content>
+  <content contentuid="hst0000000000000000000000000042" version="1">Advantage on all saving throws; attack rolls against you have Disadvantage.</content>
+  <content contentuid="hst0000000000000000000000000043" version="1">Weird</content>
+  <content contentuid="hst0000000000000000000000000044" version="1">Frightened by illusory terrors. At the end of each of its turns it makes a Wisdom save: 5d10 Psychic damage on a failure, the effect ends on a success.</content>
+  <content contentuid="hst0000000000000000000000000045" version="1">Discord</content>
+  <content contentuid="hst0000000000000000000000000046" version="1">Arguing with everyone nearby: Disadvantage on attack rolls and ability checks.</content>
+  <content contentuid="hst0000000000000000000000000047" version="1">Pain</content>
+  <content contentuid="hst0000000000000000000000000048" version="1">Incapacitated by overwhelming pain: can't take actions or reactions.</content>
+  <content contentuid="h97256ddf2f205acaba7cfb82f7c40841" version="1">Aberrant Magic: Fiend Flesh (level 2)</content>
+  <content contentuid="h8bffd41cb7715a4a80c5f9840b67dbe7" version="1">Choose Fiend Flesh as your Boon of Siberys spell.</content>
+  <content contentuid="h73d8e40d43b758708c9139fbba788422" version="1">Aberrant Magic: Fiend Flesh</content>
+  <content contentuid="h4678fa0a55025056b98aa4ac3492ed01" version="1">Fiend Flesh (Aberrant Magic)</content>
+  <content contentuid="h4c01dce5b0d657dd96aebcf0883724e0" version="1">Aberrant Magic: Catnap (level 3)</content>
+  <content contentuid="hfd9176ac46e15e38bca3886bac2eab72" version="1">Choose Catnap as your Boon of Siberys spell.</content>
+  <content contentuid="h1afcdc889d655fd3b8ac9893d03e460b" version="1">Aberrant Magic: Catnap</content>
+  <content contentuid="hf4c5b55da46053d99f85e2ade526eef6" version="1">Catnap (Aberrant Magic)</content>
+  <content contentuid="h62df41726aee5f76b079cd1e75202fc0" version="1">Aberrant Magic: Mental Prison (level 6)</content>
+  <content contentuid="hdb9082b853085baaa5600c4de644ff10" version="1">Choose Mental Prison as your Boon of Siberys spell.</content>
+  <content contentuid="h12503f6fe8375737bbe9849c04d0d24c" version="1">Aberrant Magic: Mental Prison</content>
+  <content contentuid="hac794ebdb40a5a95bbb4e976e038e701" version="1">Mental Prison (Aberrant Magic)</content>
 </contentList>

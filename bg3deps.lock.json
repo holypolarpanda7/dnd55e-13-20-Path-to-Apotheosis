@@ -2,13 +2,13 @@
   "deps": {
     "897914ef-5c96-053c-44af-0be823f895fe": {
       "layer": "dnd55e",
-      "locked_at": "2026-11-11 09:50 CST",
-      "md5": "051ec39545188deb3be606b793bad392",
+      "locked_at": "2026-11-27 11:34 CST",
+      "md5": "f11387bac180bc0453bfb7e7ab3c88f8",
       "name": "DnD 5.5e All-in-One BEYOND",
-      "snapshot": "dnd55e-146085521502765060-051ec39545",
-      "source": "/mnt/d/vortex/BG3/mods/DnD 5.5e All-in-One BEYOND 12727 4.14.4.4 2026-11-10T02-50Z hFvJGtiLa/DnD2024_897914ef-5c96-053c-44af-0be823f895fe.pak",
-      "version": "4.14.4.4",
-      "version64": "146085521502765060"
+      "snapshot": "dnd55e-146085534387666944-f11387bac1",
+      "source": "/mnt/d/vortex/BG3/mods/DnD 5.5e All-in-One BEYOND 12727 4.14.10.0 2026-11-27T09-26Z iu4q2WygN/DnD2024_897914ef-5c96-053c-44af-0be823f895fe.pak",
+      "version": "4.14.10.0",
+      "version64": "146085534387666944"
     }
   }
 }

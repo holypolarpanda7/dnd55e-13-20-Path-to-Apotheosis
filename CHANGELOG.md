@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.13.0 - 2026-11-29
+
+- Built against DnD 5.5e All-in-One BEYOND 4.14.10.0 (was 4.14.4.4). PTA's 7th- to 9th-level upcasts are regenerated, including the new Serpent Sting.
+- Fixed: Boon of Irresistible Offense's Overwhelming Strike always dealt Bludgeoning damage. It now deals the damage type of the hit that scored the critical (#90). Thanks to the player who reported it.
+- Fixed: Befuddlement (the 2024 Feeblemind) used a spell attack for 4d6 Psychic damage and gave the target +1 Intelligence and Charisma. It now follows the PHB 2024: the target makes an Intelligence save and takes 10d12 Psychic damage on a failure (half on a success). On a failure it also can't cast spells until Greater Restoration or Heal ends the effect. Thanks to the player who reported it on Nexus.
+- Fixed: Gate did nothing when cast. It now opens a portal at a point you can see, and a deva or a cambion (your choice) steps through. It fights on your side by its own judgement (you don't control it) while you keep Concentration.
+- Fixed: Prismatic Wall did nothing when cast. It is now a globe of seven-coloured light around you for 10 minutes. You and your allies are unharmed. Any other creature that enters it or starts its turn in it makes a Dexterity save against each of the seven layers (Prismatic Spray's effects). Creatures within 6 m of the globe make a Constitution save or are Blinded.
+- Fixed: Storm of Vengeance, Control Weather and Conjure Celestial changed after the first turn. They made the target roll a Wisdom save against 3d8 Radiant damage and halved its movement, both carried over from Spirit Guardians. Every turn now uses the spell's own save and damage.
+- Changed to the PHB 2024 rules:
+  - Symbol: choose the glyph (Death, Discord, Fear, Pain, Sleep or Stunning), each with its own save and effect. Before, it was only a Stunning burst with an Intelligence save and extra damage.
+  - Tsunami: Strength save (was Constitution).
+  - Conjure Celestial: Searing Light makes enemies roll a Dexterity save against 6d12 Radiant damage. Healing Light heals allies 4d12 + your spellcasting modifier (they were Blessed before).
+  - Weird: 10d10 Psychic damage, and the target stays Frightened. At the end of each of its turns it repeats the Wisdom save: on a failure it takes 5d10 Psychic damage, on a success the effect ends.
+  - Holy Aura: allies have Advantage on saving throws, and attack rolls against them have Disadvantage (they were Blessed before). It lasts 10 turns.
+  - Earthquake: failing the Dexterity save knocks the creature Prone and breaks its Concentration. The collapse damage is 12d6 Bludgeoning (half on a success).
+
 ## v1.0.12.0 - 2026-11-19
 
 - Fixed: a Fighter 20 could get an extra free attack. After an opportunity attack, your next turn started with Extra Attack (2) already up, and Extra Attack (2) also ran its own chain beside Extra Attack (3). One Attack action now gives exactly four attacks, and an opportunity attack leaves nothing behind for your turn (#81). Thanks to the player who reported it.

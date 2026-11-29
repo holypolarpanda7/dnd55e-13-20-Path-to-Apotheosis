@@ -101,8 +101,32 @@ local function castWithRolls(caster, spell, target)
     Osi.UseSpell(caster, spell, target)
 end
 
+local pendingCrit = {}  -- attacker|target -> true while a critical waits for its hit's damage type
+-- Osiris hands AttackedBy "Name_<guid>" strings and StatusApplied bare guids: key on the guid alone, or the two never meet
+-- (#90: the extra damage always took the 1 s fallback, 2026-11-29 in game)
+local function pairKey(a, b) return string.sub(tostring(a), -36) .. "|" .. string.sub(tostring(b), -36) end
+
+local function overwhelmingStrike(attacker, target, dtype)
+    for passive, ability in pairs(VARIANT_ABILITY) do
+        if passive:find("IrresistibleOffense") and has(attacker, passive) then
+            local e = Ext.Entity.Get(attacker)
+            local score = e and e.Stats and e.Stats.Abilities[ABILITY_INDEX[ability]] or 0
+            Osi.ApplyDamage(target, score, dtype, attacker)
+            Log.Info(string.format("Overwhelming Strike: %s deals %d %s (%s score)", tostring(attacker), score, dtype, ability))
+            return
+        end
+    end
+end
+
 function EB.OnAttacked(defender, attacker, damageType, amount)
-    if attacker and defender then lastDamageType[attacker .. "|" .. defender] = damageType end
+    if attacker and defender then
+        local key = pairKey(attacker, defender)
+        lastDamageType[key] = damageType
+        if pendingCrit[key] then  -- the critical's own hit: deal the extra damage with its damage type (#90)
+            pendingCrit[key] = nil
+            overwhelmingStrike(attacker, defender, damageType)
+        end
+    end
     if not (amount and amount > 0 and attacker and attacker ~= defender and has(defender, "EpicBoon_EnergyResistance")) then return end
     if Osi.HasActiveStatus(defender, "EPIC_ENERGY_RES_" .. string.upper(tostring(damageType))) ~= 1 then return end
     if Osi.IsDead(attacker) == 1 or Osi.IsDead(defender) == 1 then return end
@@ -115,17 +139,18 @@ function EB.OnAttacked(defender, attacker, damageType, amount)
     Log.Info(string.format("Energy Redirection: %s redirects %s damage at %s", tostring(defender), tostring(damageType), tostring(attacker)))
 end
 
+-- EPIC_OVERWHELMING_MARK comes from the OnAttack functor, BEFORE AttackedBy reports that hit's damage type, so
+-- reading lastDamageType here gave the Bludgeoning fallback (or the previous hit's type) - issue #90, 2026-11-27.
+-- Wait for the hit's AttackedBy; fall back after 1 s (e.g. the hit dealt no damage event).
 function EB.OnCritical(attacker, target)
-    for passive, ability in pairs(VARIANT_ABILITY) do
-        if passive:find("IrresistibleOffense") and has(attacker, passive) then
-            local e = Ext.Entity.Get(attacker)
-            local score = e and e.Stats and e.Stats.Abilities[ABILITY_INDEX[ability]] or 0
-            local dtype = lastDamageType[attacker .. "|" .. target] or "Bludgeoning"
-            Osi.ApplyDamage(target, score, dtype, attacker)
-            Log.Info(string.format("Overwhelming Strike: %s deals %d %s (%s score)", tostring(attacker), score, dtype, ability))
-            return
+    local key = pairKey(attacker, target)
+    pendingCrit[key] = true
+    Ext.Timer.WaitFor(1000, function()
+        if pendingCrit[key] then
+            pendingCrit[key] = nil
+            overwhelmingStrike(attacker, target, lastDamageType[key] or "Bludgeoning")
         end
-    end
+    end)
 end
 
 -- ---------------------------------------------------------------- Last Stand, Fate, ability pick
