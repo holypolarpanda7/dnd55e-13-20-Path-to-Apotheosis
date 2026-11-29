@@ -1,0 +1,347 @@
+# PHB 2024 fixes, 2026-11-29 batch (Nexus Befuddlement report, #90, and what bg3_lint_spell_rules found next).
+# Effect checks, not just "the status landed": status_boosts (the status's own Boosts are live), damage types, save
+# abilities, a control where something must NOT end an effect. Scripted casts skip the target's save unless real_rolls.
+# Run: bg3_test_run("apotheosis", "<id>").
+
+[suite]
+name = "PHB 2024 spell fixes (2026-11-29)"
+mode = "script"
+
+[[case]]
+id = "phb-symbol-death"
+title = "Symbol: Death glyph (PHB 2024)"
+spell = "Target_Apo_Symbol_Death"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", hp_change = [-100, -10], damage_type = "Necrotic" },
+  { resource = "SpellSlot", level = 7, change = -1 },
+]
+
+[[case]]
+id = "phb-symbol-death-signature"
+title = "Symbol: Death glyph, Signature Spell copy (free)"
+spell = "Target_Apo_Symbol_Death_EpicSignature"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", hp_change = [-100, -10], damage_type = "Necrotic" },
+  { resource = "SpellSlot", level = 7, change = 0 },
+]
+
+[[case]]
+id = "phb-symbol-discord"
+title = "Symbol: Discord glyph (PHB 2024)"
+spell = "Target_Apo_Symbol_Discord"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["APO_SYMBOL_DISCORD"], status_boosts = ["APO_SYMBOL_DISCORD"] },
+  { resource = "SpellSlot", level = 7, change = -1 },
+]
+
+[[case]]
+id = "phb-symbol-discord-signature"
+title = "Symbol: Discord glyph, Signature Spell copy (free)"
+spell = "Target_Apo_Symbol_Discord_EpicSignature"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["APO_SYMBOL_DISCORD"], status_boosts = ["APO_SYMBOL_DISCORD"] },
+  { resource = "SpellSlot", level = 7, change = 0 },
+]
+
+[[case]]
+id = "phb-symbol-fear"
+title = "Symbol: Fear glyph (PHB 2024)"
+spell = "Target_Apo_Symbol_Fear"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["FRIGHTENED"] },
+  { resource = "SpellSlot", level = 7, change = -1 },
+]
+
+[[case]]
+id = "phb-symbol-fear-signature"
+title = "Symbol: Fear glyph, Signature Spell copy (free)"
+spell = "Target_Apo_Symbol_Fear_EpicSignature"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["FRIGHTENED"] },
+  { resource = "SpellSlot", level = 7, change = 0 },
+]
+
+[[case]]
+id = "phb-symbol-pain"
+title = "Symbol: Pain glyph (PHB 2024)"
+spell = "Target_Apo_Symbol_Pain"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["APO_SYMBOL_PAIN"] },
+  { resource = "SpellSlot", level = 7, change = -1 },
+]
+
+[[case]]
+id = "phb-symbol-pain-signature"
+title = "Symbol: Pain glyph, Signature Spell copy (free)"
+spell = "Target_Apo_Symbol_Pain_EpicSignature"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["APO_SYMBOL_PAIN"] },
+  { resource = "SpellSlot", level = 7, change = 0 },
+]
+
+[[case]]
+id = "phb-symbol-sleep"
+title = "Symbol: Sleep glyph (PHB 2024)"
+spell = "Target_Apo_Symbol_Sleep"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["SLEEPING"] },
+  { resource = "SpellSlot", level = 7, change = -1 },
+]
+
+[[case]]
+id = "phb-symbol-sleep-signature"
+title = "Symbol: Sleep glyph, Signature Spell copy (free)"
+spell = "Target_Apo_Symbol_Sleep_EpicSignature"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["SLEEPING"] },
+  { resource = "SpellSlot", level = 7, change = 0 },
+]
+
+[[case]]
+id = "phb-symbol-stunning"
+title = "Symbol: Stunning glyph (PHB 2024)"
+spell = "Target_Apo_Symbol_Stunning"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["STUNNED"] },
+  { resource = "SpellSlot", level = 7, change = -1 },
+]
+
+[[case]]
+id = "phb-symbol-stunning-signature"
+title = "Symbol: Stunning glyph, Signature Spell copy (free)"
+spell = "Target_Apo_Symbol_Stunning_EpicSignature"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", status_applied = ["STUNNED"] },
+  { resource = "SpellSlot", level = 7, change = 0 },
+]
+
+[[case]]
+id = "phb-befuddlement"
+title = "Befuddlement: 10d12 Psychic and FEEBLEMIND blocks spellcasting"
+spell = "Target_Apo_Befuddlement"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", hp_change = [-120, -10], damage_type = "Psychic" },
+  { target = "A", status_applied = ["FEEBLEMIND"], status_boosts = ["FEEBLEMIND"] },
+  { resource = "SpellSlot", level = 8, change = -1 },
+]
+
+[[case]]
+id = "phb-befuddlement-save"
+title = "Befuddlement: an Intelligence save is rolled (not a spell attack)"
+spell = "Target_Apo_Befuddlement"
+target = "A"
+real_rolls = true
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", saves = { ability = "Intelligence", spell_only = true, n = [1, 9] } },
+]
+
+[[case]]
+id = "phb-befuddlement-cured-heal"
+title = "Heal ends Befuddlement"
+spell = "Target_Heal"
+target = "A"
+setup = [{ target = "A", status = "FEEBLEMIND", turns = -1, by = "host" }]
+spawn = [{ as = "A", template = "wolf", faction = "neutral", hp = 300, distance = 2 }]
+expect = [
+  { target = "A", status_removed = ["FEEBLEMIND"] },
+  { log = "/Befuddlement ended on/" },
+]
+
+[[case]]
+id = "phb-befuddlement-cured-restoration"
+title = "Greater Restoration ends Befuddlement"
+spell = "Target_GreaterRestoration"
+target = "A"
+setup = [{ target = "A", status = "FEEBLEMIND", turns = -1, by = "host" }]
+spawn = [{ as = "A", template = "wolf", faction = "neutral", hp = 300, distance = 2 }]
+expect = [
+  { target = "A", status_removed = ["FEEBLEMIND"] },
+  { log = "/Befuddlement ended on/" },
+]
+
+[[case]]
+id = "phb-befuddlement-remove-curse-control"
+title = "Remove Curse does NOT end Befuddlement (control)"
+spell = "Target_RemoveCurse"
+target = "A"
+setup = [{ target = "A", status = "FEEBLEMIND", turns = -1, by = "host" }]
+spawn = [{ as = "A", template = "wolf", faction = "neutral", hp = 300, distance = 2 }]
+expect = [
+  { target = "A", status_present = ["FEEBLEMIND"] },
+]
+
+[[case]]
+id = "phb-weird"
+title = "Weird: 10d10 Psychic, Frightened, end-of-turn Wisdom save"
+spell = "Target_Apo_Weird"
+target = "A"
+end_turns = 2
+safety_floor = 10
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", hp_change = [-160, -10], damage_type = "Psychic" },
+  { target = "A", status_applied = ["APO_WEIRD_TERROR"] },
+  { target = "A", saves = { ability = "Wisdom", n = [1, 99] } },
+]
+
+[[case]]
+id = "phb-holy-aura"
+title = "Holy Aura: allies get Advantage on saves and attackers Disadvantage"
+spell = "Shout_Apo_HolyAura"
+target = "host"
+spawn = [{ as = "B", template = "wolf", faction = "friendly", hp = 60, distance = 3 }]
+expect = [
+  { target = "B", status_applied = ["APO_HOLY_AURA_WARD"], status_boosts = ["APO_HOLY_AURA_WARD"] },
+  { target = "host", status_applied = ["APO_HOLY_AURA_WARD"], status_boosts = ["APO_HOLY_AURA_WARD"] },
+]
+
+[[case]]
+id = "phb-conjure-celestial"
+title = "Conjure Celestial: Dexterity save, 6d12 Radiant; allies healed"
+spell = "Shout_Apo_ConjureCelestial"
+target = "host"
+end_turns = 2
+setup = [{ target = "B", hp = 5 }]
+safety_floor = 10
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 3 }, { as = "B", template = "wolf", faction = "friendly", hp = 60, distance = 2 }]
+expect = [
+  { target = "A", damage_type = "Radiant", hp_change = [-200, -3] },
+  { target = "A", saves = { ability = "Dexterity", n = [1, 99] } },
+  { target = "A", saves = { ability = "Wisdom", n = [0, 0] } },
+  { target = "B", status_applied = ["APO_CELESTIAL_HEALING"] },
+  { target = "B", hp_change = [8, 120] },  # 2 turns = up to two Healing Lights (4d12 + mod, once per turn)
+  { target = "host", status_applied = ["APO_CELESTIAL_HEALING"] },
+]
+
+[[case]]
+id = "phb-storm-of-vengeance-ticks"
+title = "Storm of Vengeance: later turns stay Constitution/Lightning (no inherited Spirit Guardians tick)"
+spell = "Shout_Apo_StormOfVengeance"
+target = "host"
+end_turns = 2
+safety_floor = 10
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 5 }]
+expect = [
+  { target = "A", damage_type = "Lightning", damage_type_absent = "Radiant" },
+  { target = "A", saves = { ability = "Wisdom", n = [0, 0] } },
+  { target = "A", saves = { ability = "Constitution", n = [2, 99] } },
+  { target = "A", boosts_absent = ["ActionResourceConsumeMultiplier"] },
+]
+
+[[case]]
+id = "phb-control-weather-ticks"
+title = "Control Weather: later turns stay Constitution/Lightning (no inherited Spirit Guardians tick)"
+spell = "Shout_Apo_ControlWeather"
+target = "host"
+end_turns = 2
+safety_floor = 10
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 5 }]
+expect = [
+  { target = "A", damage_type = "Lightning", damage_type_absent = "Radiant" },
+  { target = "A", saves = { ability = "Wisdom", n = [0, 0] } },
+  { target = "A", saves = { ability = "Constitution", n = [2, 99] } },
+  { target = "A", boosts_absent = ["ActionResourceConsumeMultiplier"] },
+]
+
+[[case]]
+id = "phb-tsunami"
+title = "Tsunami: a Strength save (PHB 2024), not Constitution"
+spell = "Zone_Apo_Tsunami"
+target = "A"
+real_rolls = true
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 4 }]
+expect = [
+  { target = "A", saves = { ability = "Strength", spell_only = true, n = [1, 9] } },
+  { target = "A", damage_type = "Bludgeoning" },
+]
+
+[[case]]
+id = "phb-earthquake"
+title = "Earthquake: 12d6 Bludgeoning (collapse) and Prone"
+spell = "Target_Apo_Earthquake"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", hp_change = [-72, -12], damage_type = "Bludgeoning" },
+  { target = "A", status_applied = ["PRONE"] },
+]
+
+[[case]]
+id = "phb-prismatic-wall"
+title = "Prismatic Wall: layers on a creature inside, glare beyond, allies untouched"
+spell = "Target_PrismaticWall"
+target = "host"
+safety_floor = 10
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 3 }, { as = "B", template = "wolf", faction = "hostile", hp = 300, distance = 8 }, { as = "C", template = "wolf", faction = "friendly", hp = 300, distance = 2 }]
+expect = [
+  { target = "A", status_applied = ["APO_PRISMATIC_LAYERS"] },
+  { target = "A", saves = { ability = "Dexterity", n = [7, 99] } },
+  { target = "A", hp_change = [-999, -1] },
+  { target = "B", status_applied = ["APO_PRISMATIC_GLARE"] },
+  { target = "B", saves = { ability = "Constitution", n = [1, 99] } },
+  { target = "C", status_applied_count = { status = "APO_PRISMATIC_LAYERS", count = [0, 0] } },
+]
+
+[[case]]
+id = "phb-gate-celestial"
+title = "Gate: a deva steps through and follows you (not a summon you control)"
+spell = "Target_Gate_Celestial"
+target = "ground"
+distance = 4
+expect = [
+  { target = "host", status_applied = ["APO_GATE_OPEN"] },
+  { log = "/Gate: .* steps through the portal/" },
+  { resource = "SpellSlot", level = 9, change = -1 },
+]
+
+[[case]]
+id = "phb-gate-fiend"
+title = "Gate: a cambion steps through and follows you (not a summon you control)"
+spell = "Target_Gate_Fiend"
+target = "ground"
+distance = 4
+expect = [
+  { target = "host", status_applied = ["APO_GATE_OPEN"] },
+  { log = "/Gate: .* steps through the portal/" },
+  { resource = "SpellSlot", level = 9, change = -1 },
+]
+
+[[case]]
+id = "fix90-overwhelming-strike-type"
+title = "#90 Overwhelming Strike follows the hit's damage type (Fire Bolt crit -> Fire, not Bludgeoning)"
+spell = "Projectile_FireBolt"
+target = "A"
+real_rolls = true
+setup = [{ target = "host", passive = "EpicBoon_IrresistibleOffense_Str" }, { target = "host", boost = "CriticalHit(AttackRoll,Success,Always)" }, { target = "host", boost = "RollBonus(Attack,30)" }]
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+expect = [
+  { target = "A", damage_type = "Fire", damage_type_absent = "Bludgeoning" },
+  { log = "/Overwhelming Strike: .* Fire/" },
+]

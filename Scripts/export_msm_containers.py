@@ -30,6 +30,9 @@ def main():
         return r, {k: v for k, (v, _) in r["fields"].items()}
 
     todo = list(d.get("skipped_containers", [])) + [n for n, v in d["spells"].items() if "children" in v]
+    # a plain spell that has since become a menu (Symbol's six glyphs, 2026-11-29): its free copies need the variants too
+    todo += [n for n, v in d["spells"].items() if "children" not in v and n not in todo
+             and (s.resolve(n, act) or {}).get("fields", {}).get("ContainerSpells", ("",))[0]]
     skipped, moved, plain = [], 0, 0
     for n in todo:
         r, f = fields(n)

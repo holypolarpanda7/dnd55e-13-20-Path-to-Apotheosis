@@ -1,0 +1,41 @@
+# Samurai 15/18 (XGE), added 2026-11-29 when dnd55e 4.14.10.0 brought the Samurai subclass (levels 3-10).
+# The passives are granted in setup, so the cases run on any harness host.
+
+[suite]
+name = "Samurai 13-20"
+mode = "script"
+
+[[case]]
+id = "samurai-15-rapid-strike"
+title = "Rapid Strike: an attack with Advantage forgoes it for an additional attack against the target"
+spell = "Target_MainHandAttack"
+target = "A"
+real_rolls = true
+reactions = ["ApoRapidStrike"]
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "Samurai_15_RapidStrike" }, { target = "host", boost = "Advantage(AttackRoll)" },
+         { target = "host", boost = "RollBonus(Attack,30)" }, { target = "A", boost = "ActionResourceBlock(ReactionActionPoint)" }]
+expect = [
+  { target = "host", status_applied = ["APO_RAPID_STRIKE_USED"] },   # the interrupt's own Properties ran (a Self-scope
+                             # interrupt raises no InterruptUsed event the harness sees, 2026-11-29)
+  { target = "A", status_applied = ["APO_RAPID_STRIKE_MARK"] },
+  { log = "/Rapid Strike: .* makes an additional attack/" },
+  { target = "A", damage_count = { count = [2, 9], by = "host" } },
+]
+
+[[case]]
+id = "samurai-18-strength-before-death"
+title = "Strength Before Death: dropped to 0 HP, you stay up (Reaction spent) and fall after your next turn"
+spell = "Target_Bite_Wolf"
+caster = "A"
+target = "host"
+safety = false
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "Samurai_18_StrengthBeforeDeath" }, { target = "host", hp = 1 },
+         { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [
+  { target = "host", status_applied = ["APO_STRENGTH_BEFORE_DEATH", "APO_STRENGTH_BEFORE_DEATH_SPENT"] },
+  { log = "/Strength Before Death: .* refuses to fall/" },
+  { target = "host", dead = false },
+]
+notes = "The fall after your next turn was checked once with end_turns = 1 (2026-11-29: log 'Strength Before Death: ... falls'); it is left out here because a solo harness host going down ends the game (Game Over box)."

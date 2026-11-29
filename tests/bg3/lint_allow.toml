@@ -5,3 +5,39 @@
 kind = "FEAT"
 name = "EpicBoon_*"
 reason = "PHB 2024 'Level 19+' stated in the data; the engine ignores it, ScriptExtender/Lua/EpicBoonFeatLock.lua enforces it on the client (Feat.FeatRequirements)"
+
+# ---- spell rules lint (bg3_lint_spell_rules, 2026-11-29): deliberate BG3 adaptations of the PHB 2024 text
+[[allow]]
+kind = "NOATTACK"
+name = "Target_Apo_MordenkainensSword"
+reason = "the sword is a summon (Spiritual Weapon greatsword chassis): the melee spell attacks are its own attacks, not the casting spell's"
+
+[[allow]]
+kind = "NOSAVE"
+name = "Shout_Apo_AuraOfEvasion"
+reason = "the rules' Dexterity save is the one the aura improves (Evasion), not one the spell forces"
+
+[[allow]]
+kind = "NOSAVE"
+name = "Target_Apo_Forcecage"
+reason = "the Charisma save is only for teleporting out of the cage; BG3 has no such escape, so the cage holds for its duration"
+
+[[allow]]
+kind = "NOSAVE"
+name = "Shout_Apo_HolyAura"
+reason = "the Constitution save is the Fiend/Undead Blinded rider on melee hits, not modelled; the aura's Advantage/Disadvantage are"
+
+[[allow]]
+kind = "DICE"
+name = "Shout_Apo_StormOfVengeance"
+reason = "turn sequence flattened to one sustained 4d6 Lightning storm (Constitution save); the PHB turn-by-turn storm is GitHub #91"
+
+[[allow]]
+kind = "DICE"
+name = "Target_Apo_Teleport"
+reason = "3d10 Force is the teleport mishap; PTA's Teleport always arrives (no Teleportation Outcome table in BG3)"
+
+[[allow]]
+kind = "DICE"
+name = "Shout_Wish"
+reason = "1d10 Necrotic is Wish's stress for wishes beyond duplicating a spell; PTA's Wish only duplicates spells"

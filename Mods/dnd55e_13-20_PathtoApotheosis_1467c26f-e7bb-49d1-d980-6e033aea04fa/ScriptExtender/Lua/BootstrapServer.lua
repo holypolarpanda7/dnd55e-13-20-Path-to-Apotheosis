@@ -1218,6 +1218,10 @@ if Ext and type(Ext.Require) == "function" then
         Log.Warn("SubclassFeatures bootstrap load failed: " .. tostring(sfOrErr))
     end
 
+    do  -- Gate's portal guest (2026-11-29)
+        local okGt, gtOrErr = pcall(Ext.Require, "Gate.lua")
+        if okGt then Log.Info("Gate loaded at bootstrap") else Log.Warn("Gate bootstrap load failed: " .. tostring(gtOrErr)) end
+    end
     local okPs, psOrErr = pcall(Ext.Require, "PrismaticSpray.lua")
     if okPs and type(psOrErr) == "table" then
         Apotheosis.PrismaticSpray = psOrErr  -- test hooks (VioletResult / ReturnBanished)

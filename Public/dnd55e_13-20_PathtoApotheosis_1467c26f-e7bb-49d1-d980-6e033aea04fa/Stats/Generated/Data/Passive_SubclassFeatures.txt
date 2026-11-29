@@ -179,6 +179,26 @@ data "Icon" "PassiveFeature_HuntersMark"
 data "Properties" "Highlighted"
 data "Boosts" "UnlockInterrupt(Interrupt_ApoVigilantDefender);ActionResource(ApoVigilantDefender,1,0)"
 
+// SubclassFeatures.lua (Rapid Strike) makes the extra attack.
+new entry "Samurai_15_RapidStrike"
+type "PassiveData"
+data "DisplayName" "hfa2cb04349805a60be426aa4f87d9eb5"
+data "Description" "ha4c8f8b122ae51efb2ab960991208ab4"
+data "Icon" "PassiveFeature_ExtraAttack"
+data "Properties" "Highlighted"
+data "Boosts" "UnlockInterrupt(Interrupt_ApoRapidStrike)"
+
+// SubclassFeatures.lua (Strength Before Death).
+new entry "Samurai_18_StrengthBeforeDeath"
+type "PassiveData"
+data "DisplayName" "h2f60cdd65e0852f295604cbc9a07d92a"
+data "Description" "h7a152b0be6f85bbf9766a74b7d826c9c"
+data "Icon" "PassiveFeature_RelentlessEndurance"
+data "Properties" "Highlighted"
+data "Boosts" "IF(not HasStatus('APO_STRENGTH_BEFORE_DEATH_SPENT',context.Source) and HasActionResource('ReactionActionPoint',1,0,false,false,context.Source)):DownedStatus(APO_STRENGTH_BEFORE_DEATH_DOWNED,7)"
+data "StatsFunctorContext" "OnLongRest"
+data "StatsFunctors" "RemoveStatus(SELF,APO_STRENGTH_BEFORE_DEATH_SPENT)"
+
 new entry "ArcaneArcher_15_EverReadyShot"
 type "PassiveData"
 data "DisplayName" "h737b1c0b482b5998a8c9f50cd5db6058"

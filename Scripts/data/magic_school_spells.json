@@ -1269,8 +1269,46 @@
       "school": "Illusion"
     },
     "Target_Apo_Symbol": {
+      "children": [
+        {
+          "id": "Target_Apo_Symbol_Death",
+          "type": "Target",
+          "costs": "ActionPoint:1;SpellSlotsGroup:1:1:7",
+          "flags": "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade"
+        },
+        {
+          "id": "Target_Apo_Symbol_Discord",
+          "type": "Target",
+          "costs": "ActionPoint:1;SpellSlotsGroup:1:1:7",
+          "flags": "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade"
+        },
+        {
+          "id": "Target_Apo_Symbol_Fear",
+          "type": "Target",
+          "costs": "ActionPoint:1;SpellSlotsGroup:1:1:7",
+          "flags": "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade"
+        },
+        {
+          "id": "Target_Apo_Symbol_Pain",
+          "type": "Target",
+          "costs": "ActionPoint:1;SpellSlotsGroup:1:1:7",
+          "flags": "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade"
+        },
+        {
+          "id": "Target_Apo_Symbol_Sleep",
+          "type": "Target",
+          "costs": "ActionPoint:1;SpellSlotsGroup:1:1:7",
+          "flags": "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade"
+        },
+        {
+          "id": "Target_Apo_Symbol_Stunning",
+          "type": "Target",
+          "costs": "ActionPoint:1;SpellSlotsGroup:1:1:7",
+          "flags": "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade"
+        }
+      ],
       "costs": "ActionPoint:1;SpellSlotsGroup:1:1:7",
-      "flags": "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade",
+      "flags": "HasVerbalComponent;HasSomaticComponent;IsSpell;IsHarmful;CanAreaDamageEvade;IsLinkedSpellContainer",
       "level": 7,
       "name": "Symbol",
       "school": "Abjuration"

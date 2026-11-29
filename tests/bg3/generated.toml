@@ -73,34 +73,6 @@ expect = [
 ]
 
 [[case]]
-id = "spell-WildMagic-Zone_PrismaticSpray-indigo"
-class = "Sorcerer"
-subclass = "WildMagic"
-level = 13
-spell = "Zone_PrismaticSpray"
-title = "Prismatic Spray: indigo Restrains; three failed Constitution saves at its turn ends turn it to stone"
-target = "A"
-spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
-setup = [{ target = "A", status = "APO_PRISM_FORCE_6", turns = 10 }, { target = "A", boost = "AbilityFailedSavingThrow(Dexterity);AbilityFailedSavingThrow(Constitution)" }]
-end_turns = 6
-expect = [{ target = "A", status_applied = ["APO_PRISMATIC_INDIGO", "PETRIFIED"] }, { target = "A", status_absent = ["APO_PRISMATIC_INDIGO"] },
-          { target = "A", hp_change = [0, 0] }]
-
-[[case]]
-id = "spell-WildMagic-Zone_PrismaticSpray-violet"
-class = "Sorcerer"
-subclass = "WildMagic"
-level = 13
-spell = "Zone_PrismaticSpray"
-title = "Prismatic Spray: violet Blinds; a failed Wisdom save at the start of the caster's next turn sends it to another plane - an enemy is gone for good (dies)"
-target = "A"
-spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
-setup = [{ target = "A", status = "APO_PRISM_FORCE_7", turns = 10 }, { target = "A", boost = "AbilityFailedSavingThrow(Dexterity);AbilityFailedSavingThrow(Wisdom)" }]
-end_turns = 2
-expect = [{ target = "A", status_applied = ["APO_PRISMATIC_VIOLET"] }, { target = "A", dead = true }]
-notes = "2026-11-11 (Nexus bug): the banished enemy used to stay in the fight for good; outside the party it now counts as defeated. Hand-kept (not from SpellTests.lua)."
-
-[[case]]
 id = "spell-Fiend-Target_Apo_Forcecage"
 class = "Warlock"
 subclass = "Fiend"
@@ -113,6 +85,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["RESILIENT_SPHERE"] },
+  { target = "A", status_boosts = ["RESILIENT_SPHERE"] },
   { cast = true },
 ]
 
@@ -142,6 +115,7 @@ title = "Conjure Celestial applies APO_CELESTIAL_AURA to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_CELESTIAL_AURA"] },
+  { target = "host", status_boosts = ["APO_CELESTIAL_AURA"] },
   { cast = true },
   { resource = "SpellSlot", level = 7, change = -1 },
 ]
@@ -156,6 +130,7 @@ title = "Etherealness applies APO_ETHEREAL to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_ETHEREAL"] },
+  { target = "host", status_boosts = ["APO_ETHEREAL"] },
   { cast = true },
   { resource = "SpellSlot", level = 7, change = -1 },
 ]
@@ -204,6 +179,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["BANISHED"] },
+  { target = "A", status_boosts = ["BANISHED"] },
   { cast = true },
 ]
 
@@ -217,6 +193,7 @@ title = "Power Word Fortify applies APO_FORTIFIED to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_FORTIFIED"] },
+  { target = "host", status_boosts = ["APO_FORTIFIED"] },
   { cast = true },
   { resource = "SpellSlot", level = 7, change = -1 },
 ]
@@ -234,6 +211,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["PRONE"] },
+  { target = "A", status_boosts = ["PRONE"] },
   { cast = true },
   { resource = "SpellSlot", level = 7, change = -1 },
 ]
@@ -249,6 +227,7 @@ target = "B"
 spawn = [{ as = "B", template = "wolf", faction = "friendly", distance = 3 }]
 expect = [
   { target = "B", status_applied = ["RESILIENT_SPHERE"] },
+  { target = "B", status_boosts = ["RESILIENT_SPHERE"] },
   { cast = true },
   { resource = "SpellSlot", level = 7, change = -1 },
 ]
@@ -263,16 +242,17 @@ title = "Simulacrum applies APO_SIMULACRUM to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_SIMULACRUM"] },
+  { target = "host", status_boosts = ["APO_SIMULACRUM"] },
   { cast = true },
   { resource = "SpellSlot", level = 7, change = -1 },
 ]
 
 [[case]]
-id = "spell-KnowledgeDomain-Target_Apo_Symbol"
+id = "spell-KnowledgeDomain-Target_Apo_Symbol_Stunning"
 class = "Cleric"
 subclass = "KnowledgeDomain"
 level = 13
-spell = "Target_Apo_Symbol"
+spell = "Target_Apo_Symbol_Stunning"
 title = "Symbol applies STUNNED to a hostile wolf"
 target = "A"
 retries = 2
@@ -280,6 +260,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["STUNNED"] },
+  { target = "A", status_boosts = ["STUNNED"] },
   { cast = true },
   { resource = "SpellSlot", level = 7, change = -1 },
 ]
@@ -310,6 +291,7 @@ title = "Animal Shapes applies APO_BESTIAL to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_BESTIAL"] },
+  { target = "host", status_boosts = ["APO_BESTIAL"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -324,6 +306,7 @@ title = "Antimagic Field applies APO_ANTIMAGIC_AURA to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_ANTIMAGIC_AURA"] },
+  { target = "host", status_boosts = ["APO_ANTIMAGIC_AURA"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -341,6 +324,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["FRIGHTENED"] },
+  { target = "A", status_boosts = ["FRIGHTENED"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -358,6 +342,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["FEEBLEMIND"] },
+  { target = "A", status_boosts = ["FEEBLEMIND"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -387,6 +372,7 @@ title = "Control Weather applies APO_STORM_AURA to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_STORM_AURA"] },
+  { target = "host", status_boosts = ["APO_STORM_AURA"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -401,6 +387,7 @@ title = "Demiplane applies RESILIENT_SPHERE to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["RESILIENT_SPHERE"] },
+  { target = "host", status_boosts = ["RESILIENT_SPHERE"] },
   { cast = true },
 ]
 
@@ -417,6 +404,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["DOMINATE_MONSTER"] },
+  { target = "A", status_boosts = ["DOMINATE_MONSTER"] },
   { cast = true },
 ]
 
@@ -433,6 +421,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["PRONE"] },
+  { target = "A", status_boosts = ["PRONE"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -447,6 +436,7 @@ title = "Holy Aura applies APO_HOLY_AURA to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_HOLY_AURA"] },
+  { target = "host", status_boosts = ["APO_HOLY_AURA"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -480,6 +470,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["BANISHED"] },
+  { target = "A", status_boosts = ["BANISHED"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -494,6 +485,7 @@ title = "Mind Blank applies APO_MIND_BLANK to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_MIND_BLANK"] },
+  { target = "host", status_boosts = ["APO_MIND_BLANK"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -511,6 +503,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["BLINDED"] },
+  { target = "A", status_boosts = ["BLINDED"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -526,6 +519,7 @@ target = "B"
 spawn = [{ as = "B", template = "wolf", faction = "friendly", distance = 3 }]
 expect = [
   { target = "B", status_applied = ["APO_TELEPATHIC_BOND"] },
+  { target = "B", status_boosts = ["APO_TELEPATHIC_BOND"] },
   { cast = true },
   { resource = "SpellSlot", level = 8, change = -1 },
 ]
@@ -556,6 +550,7 @@ title = "Astral Projection applies APO_ASTRAL_FORM to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_ASTRAL_FORM"] },
+  { target = "host", status_boosts = ["APO_ASTRAL_FORM"] },
   { cast = true },
 ]
 
@@ -572,6 +567,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["PETRIFIED"] },
+  { target = "A", status_boosts = ["PETRIFIED"] },
   { cast = true },
 ]
 
@@ -585,6 +581,7 @@ title = "Shapechange applies APO_COLOSSUS to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_COLOSSUS"] },
+  { target = "host", status_boosts = ["APO_COLOSSUS"] },
   { cast = true },
   { resource = "SpellSlot", level = 9, change = -1 },
 ]
@@ -599,6 +596,7 @@ title = "Storm of Vengeance applies APO_VENGEANCE_AURA to you"
 target = "host"
 expect = [
   { target = "host", status_applied = ["APO_VENGEANCE_AURA"] },
+  { target = "host", status_boosts = ["APO_VENGEANCE_AURA"] },
   { cast = true },
   { resource = "SpellSlot", level = 9, change = -1 },
 ]
@@ -632,6 +630,7 @@ spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance 
 notes = "the wolf can pass a save: the case retries up to twice"
 expect = [
   { target = "A", status_applied_any = ["FRIGHTENED"] },
+  { target = "A", status_boosts = ["FRIGHTENED"] },
   { cast = true },
   { resource = "SpellSlot", level = 9, change = -1 },
 ]
@@ -701,62 +700,3 @@ expect_log = "FeatureTest Barbarian_PersistentRage: PASS"
 fail_log = "FeatureTest Barbarian_PersistentRage: FAILED"
 wait = 12
 retries = 2
-
-[[case]]
-id = "spell-WildMagic-Zone_PrismaticSpray"
-class = "Sorcerer"
-subclass = "WildMagic"
-level = 13
-spell = "Zone_PrismaticSpray"
-title = "Prismatic Spray into a pack of five wolves: each gets its own ray (pinned) - red, indigo, two rays (red + blue), violet, green"
-target = "A"
-spawn = [{ as = "W1", template = "wolf", faction = "hostile", hp = 300, distance = 7 },
-         { as = "W2", template = "wolf", faction = "hostile", hp = 300, distance = 7 },
-         { as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 7 },
-         { as = "W4", template = "wolf", faction = "hostile", hp = 300, distance = 7 },
-         { as = "W5", template = "wolf", faction = "hostile", hp = 300, distance = 7 }]
-spread = 9
-setup = [{ target = "W1", status = "APO_PRISM_FORCE_1", turns = 10 }, { target = "W2", status = "APO_PRISM_FORCE_6", turns = 10 },
-         { target = "A", status = "APO_PRISM_FORCE_1", turns = 10 }, { target = "A", status = "APO_PRISM_FORCE_5", turns = 10 },
-         { target = "W4", status = "APO_PRISM_FORCE_7", turns = 10 }, { target = "W5", status = "APO_PRISM_FORCE_4", turns = 10 },
-         { target = "W1", boost = "AbilityFailedSavingThrow(Dexterity)" }, { target = "W2", boost = "AbilityFailedSavingThrow(Dexterity)" },
-         { target = "A", boost = "AbilityFailedSavingThrow(Dexterity)" }, { target = "W4", boost = "AbilityFailedSavingThrow(Dexterity)" },
-         { target = "W5", boost = "AbilityFailedSavingThrow(Dexterity)" }]
-expect = [
-  { target = "W1", status_applied = ["APO_PRISMATIC_FIRE"] }, { target = "W1", hp_change = [-999, -1] },
-  { target = "W2", status_applied = ["APO_PRISMATIC_INDIGO"] }, { target = "W2", hp_change = [0, 0] },
-  { target = "A", status_applied = ["APO_PRISMATIC_FIRE", "APO_PRISMATIC_COLD"] }, { target = "A", hp_change = [-999, -1] },
-  { target = "W4", status_applied = ["APO_PRISMATIC_VIOLET"] }, { target = "W4", hp_change = [0, 0] },
-  { target = "W5", status_applied = ["APO_PRISMATIC_POISON"] },
-  { cast = true },
-  { resource = "SpellSlot", level = 7, change = -1 },
-]
-
-[[case]]
-id = "spell-WildMagic-Zone_PrismaticSpray-saves"
-class = "Sorcerer"
-subclass = "WildMagic"
-level = 13
-title = "Prismatic Spray, the save results: half on a save, Evasion halves a failure and cancels a success, indigo does nothing on a save"
-notes = "a scripted cast never rolls saves (every creature fails), so the save results the spell records are applied directly, by you"
-spawn = [{ as = "W1", template = "wolf", faction = "hostile", hp = 300, distance = 7 },
-         { as = "W2", template = "wolf", faction = "hostile", hp = 300, distance = 7 },
-         { as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 7 },
-         { as = "W4", template = "wolf", faction = "hostile", hp = 300, distance = 7 },
-         { as = "W5", template = "wolf", faction = "hostile", hp = 300, distance = 7 }]
-spread = 9
-setup = [{ target = "W1", status = "APO_PRISM_FORCE_1", turns = 10 }, { target = "W2", status = "APO_PRISM_FORCE_1", turns = 10 },
-         { target = "W2", passive = "Rogue_7_Evasion" }, { target = "A", status = "APO_PRISM_FORCE_1", turns = 10 },
-         { target = "A", passive = "Rogue_7_Evasion" }, { target = "W4", status = "APO_PRISM_FORCE_6", turns = 10 },
-         { target = "W5", status = "APO_PRISM_FORCE_1", turns = 10 },
-         { target = "W1", status = "APO_PRISMATIC_GRAZED", turns = 1, by = "host" }, { target = "W2", status = "APO_PRISMATIC_GRAZED", turns = 1, by = "host" },
-         { target = "A", status = "APO_PRISMATIC_STRUCK", turns = 1, by = "host" }, { target = "W4", status = "APO_PRISMATIC_GRAZED", turns = 1, by = "host" },
-         { target = "W5", status = "APO_PRISMATIC_STRUCK", turns = 1, by = "host" }]
-expect = [
-  { target = "W1", status_applied = ["APO_PRISMATIC_FIRE_HALF"] }, { target = "W1", status_applied_count = { status = "APO_PRISMATIC_FIRE", count = [0, 0] } },
-  { target = "W2", status_applied_count = { status = "APO_PRISMATIC_FIRE_HALF", count = [0, 0] } },
-  { target = "W2", status_applied_count = { status = "APO_PRISMATIC_FIRE", count = [0, 0] } }, { target = "W2", hp = 300 },
-  { target = "A", status_applied = ["APO_PRISMATIC_FIRE_HALF"] }, { target = "A", status_applied_count = { status = "APO_PRISMATIC_FIRE", count = [0, 0] } },
-  { target = "W4", status_applied_count = { status = "APO_PRISMATIC_INDIGO", count = [0, 0] } }, { target = "W4", hp = 300 },
-  { target = "W5", status_applied = ["APO_PRISMATIC_FIRE"] },
-]

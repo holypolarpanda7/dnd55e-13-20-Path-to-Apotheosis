@@ -58,6 +58,21 @@ data "Cost" "ReactionActionPoint:1;SpellSlotsGroup:1:1:9"
 data "DescriptionParams" "DealDamage(10d10,Fire)"
 data "Properties" "UseSpell(SWAP,Target_HellishRebuke_9,true,true,true)"
 
+new entry "Interrupt_SerpentSting_7"
+type "InterruptData"
+using "Interrupt_SerpentSting_6"
+data "Cost" "BonusActionPoint:1;SpellSlotsGroup:1:1:7"
+
+new entry "Interrupt_SerpentSting_8"
+type "InterruptData"
+using "Interrupt_SerpentSting_6"
+data "Cost" "BonusActionPoint:1;SpellSlotsGroup:1:1:8"
+
+new entry "Interrupt_SerpentSting_9"
+type "InterruptData"
+using "Interrupt_SerpentSting_6"
+data "Cost" "BonusActionPoint:1;SpellSlotsGroup:1:1:9"
+
 new entry "Interrupt_Shield_Wizard_7"
 type "InterruptData"
 using "Interrupt_Shield_Wizard_6"
