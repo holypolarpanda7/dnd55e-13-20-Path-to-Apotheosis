@@ -5,6 +5,7 @@
 --    and Resilient Hex (APO_RESILIENT_HEX only while you concentrate on Hex).
 --  * College of Spirits 14 Mystical Connection: a second Spirits from Beyond roll, offered as a free switch.
 --  * Highway Rider 17 Desperado: at 0 HP, a free Hair Trigger attack with Advantage, then you fall.
+--  * Samurai 15 Rapid Strike: the extra attack after a forgone Advantage; 18 Strength Before Death: stay up through your next turn.
 --  * Heroic Sorcery 18 Heroic Legacy: the damage above 20 is given back right after the hit.
 --  * Fractured 14 Better Half: at 0 HP once per rest, 1 HP + half-max temp HP, and the Rage state swaps.
 --  * Cavalier 18 Vigilant Defender (special Reaction per turn), Drunken Master 17 Intoxicated Frenzy (strikes after
@@ -88,6 +89,32 @@ local function dcGuid(value)  -- a DifficultyClass with this DC (the game ships 
         end
     end
     return best
+end
+
+-- ---------------------------------------------------------------- Samurai 15 Rapid Strike, 18 Strength Before Death (2026-11-29)
+local function attackSpell(c)
+    return Osi.GetEquippedItem(c, "Ranged Main Weapon") ~= nil and "Projectile_MainHandAttack" or "Target_MainHandAttack"
+end
+
+function SF.RapidStrike(target, attacker)  -- APO_RAPID_STRIKE_MARK: the extra attack once the forgone roll has resolved
+    if not attacker then return end
+    Ext.Timer.WaitFor(1200, function()
+        if Osi.IsDead(target) == 1 or Osi.IsDead(attacker) == 1 then return end
+        Log.Info("Rapid Strike: " .. attacker .. " makes an additional attack against " .. target)
+        Osi.UseSpell(attacker, attackSpell(attacker), target)
+    end)
+end
+
+function SF.StrengthBeforeDeath(c)  -- the stand-in kept c up at 1 HP: the Reaction is spent
+    SF.SpendReaction(c)
+    Log.Info("Strength Before Death: " .. c .. " refuses to fall")
+end
+
+function SF.StrengthBeforeDeathEnded(c)
+    if Osi.IsDead(c) == 0 and (Osi.GetHitpoints(c) or 0) <= 1 then
+        Log.Info("Strength Before Death: " .. c .. " falls")
+        dropToZero(c)
+    end
 end
 
 -- ---------------------------------------------------------------- Highway Rider 17 Desperado
@@ -499,6 +526,10 @@ Ext.Osiris.RegisterListener("StatusApplied", 4, "before", guard("StatusApplied",
     if status == "SPIRITS_FROM_BEYOND" then SF.SpiritRollStarted(short(target)) end
 end))
 
+Ext.Osiris.RegisterListener("StatusRemoved", 4, "after", guard("StatusRemoved", function(target, status)
+    if status == "APO_STRENGTH_BEFORE_DEATH" then SF.StrengthBeforeDeathEnded(short(target)) end
+end))
+
 Ext.Osiris.RegisterListener("StatusApplied", 4, "after", guard("StatusApplied", function(target, status, causee)
     target = short(target)
     if status == "APO_UMBRAL_GRAVE_DOWNED" then
@@ -507,6 +538,10 @@ Ext.Osiris.RegisterListener("StatusApplied", 4, "after", guard("StatusApplied", 
         SF.PersistentHunt(target)
     elseif status == "APO_DESPERADO_DOWNED" then
         SF.Desperado(target)
+    elseif status == "APO_RAPID_STRIKE_MARK" then
+        SF.RapidStrike(target, causee and short(causee))
+    elseif status == "APO_STRENGTH_BEFORE_DEATH_DOWNED" then
+        SF.StrengthBeforeDeath(target)
     elseif status == "APO_HEROIC_LEGACY_TRIGGER" then
         SF.HeroicLegacyTriggered(target)
     elseif status == "DOWNED" then

@@ -787,6 +787,14 @@ from = "fighter-base"
 levels = [2, 20]
 
 [[build]]
+id = "fighter-samurai"
+class = "Fighter"
+title = "Fighter - Samurai, levels 2-20 (dnd55e 4.14.10: levels 3-10; PTA 15/18, 2026-11-29)"
+subclass = "Samurai"
+from = "fighter-base"
+levels = [2, 20]
+
+[[build]]
 id = "fighter-psiwarrior"
 class = "Fighter"
 title = "Fighter - PsiWarrior, levels 2-20"

@@ -1071,6 +1071,8 @@
     "58e63bc1-b176-412f-8b30-3cea9a647dbb": "Cavalier",
     "6253e633-263b-48de-8b8c-b4334bcd6f4f": "Watchers",
     "638b865a-87ba-485d-aa75-f8b219934c45": "ChoreographyCollege",
+    "659446a1-0ee1-4ed9-9cdb-7f85a6048fca": "Samurai",
+    "676f7e88-e51e-48b0-8bac-ec69cd1a031c": "MuscleWizard",
     "6a75d401-8aba-40d3-83aa-ae3bb1855448": "TwilightDomain",
     "6dec76d0-df22-411c-8a78-3d6fb843ae50": "NatureDomain",
     "6fb3831e-45d8-4b30-9714-6fe73988921b": "Oathbreaker",
@@ -2914,6 +2916,19 @@
       "parent": "Bard",
       "table_uuid": "6f0b7e21-2421-4aeb-b572-49d794693a90"
     },
+    "MuscleWizard": {
+      "levels": {
+        "14": {
+          "boosts": "",
+          "passives": [
+            "MuscleWizard_14_ICastFist"
+          ],
+          "selectors": ""
+        }
+      },
+      "parent": "Barbarian",
+      "table_uuid": "eaf4acf0-4799-4c8d-8a30-8c5a2aa990e7"
+    },
     "MysticArts": {
       "levels": {
         "13": {
@@ -3273,6 +3288,26 @@
       },
       "parent": "Fighter",
       "table_uuid": "b8a2b9b8-8c2e-47bd-aae9-35e191ec1162"
+    },
+    "Samurai": {
+      "levels": {
+        "15": {
+          "boosts": "",
+          "passives": [
+            "Samurai_15_RapidStrike"
+          ],
+          "selectors": ""
+        },
+        "18": {
+          "boosts": "",
+          "passives": [
+            "Samurai_18_StrengthBeforeDeath"
+          ],
+          "selectors": ""
+        }
+      },
+      "parent": "Fighter",
+      "table_uuid": "ba0802bc-4196-4ff6-99f5-c46147a9a712"
     },
     "Sangromancer": {
       "levels": {

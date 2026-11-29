@@ -4,7 +4,7 @@ Each feature follows the source dnd55e uses for the subclass (texts: References/
   UA 2025 Horror Subclasses: College of Spirits 14, Hollow Warden 15, Shadow Sorcery 14/18, Hexblade 14, Undead 14
   XGE: Storm Sorcery 14/18, Divine Soul 14/18, Conquest 15/20, Arcane Archer 15/18, Kensei/Sun Soul/Drunken Master 17,
        Swashbuckler 13/17, Forge 17, Circle of Dreams 14
-  UA 2025 Subclasses Update: Cavalier 15/18   DMG 2014 (as the base game): Oathbreaker 15/20
+  XGE (dnd55e 4.14.10.0): Samurai 15/18   UA 2025 Subclasses Update: Cavalier 15/18   DMG 2014 (as the base game): Oathbreaker 15/20
   SCAG: Crown 15/20   TCoE: Watchers 15/20, Twilight 17, Spores 14, Swarmkeeper 15   PHB 2014: Tempest 17
 Lua for what stats can't do: SubclassFeatures.lua.
 
@@ -386,6 +386,46 @@ G.interrupt("Interrupt_ApoVigilantDefender", "Vigilant Defender",
             icon="PassiveFeature_HuntersMark")
 node(CAVALIER, "Cavalier", 15, "Cavalier_15_FerociousCharger")
 node(CAVALIER, "Cavalier", 18, "Cavalier_18_VigilantDefender")
+
+# ---------------------------------------------------------------- Fighter: Samurai (XGE), new in dnd55e 4.14.10.0 (2026-11-29)
+SAMURAI = "ba0802bc-4196-4ff6-99f5-c46147a9a712"
+# Rapid Strike (15): forgo Advantage on one attack roll for an extra weapon attack against that target, once per turn. Built on
+# dnd55e's OnPostRoll + InterruptHasAdvantage() pattern (Elven Accuracy, Restore Balance's SetDisadvantage cancels the
+# Advantage); SubclassFeatures.lua makes the extra attack once the roll resolves. Interrupt cooldowns aren't enforced, so a
+# one-turn status keeps it to once per turn.
+G.status("APO_RAPID_STRIKE_USED", "Rapid Strike", "You used Rapid Strike this turn.", {
+    "StackId": "APO_RAPID_STRIKE_USED", "StatusPropertyFlags": "DisableOverhead;DisableCombatlog"})
+G.status("APO_RAPID_STRIKE_MARK", "Rapid Strike", None, {
+    "StackId": "APO_RAPID_STRIKE_MARK", "StatusPropertyFlags": "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"})
+G.interrupt("Interrupt_ApoRapidStrike", "Rapid Strike",
+            "Forgo Advantage on this attack roll to make an additional weapon attack against the same target.", {
+                "InterruptContext": "OnPostRoll", "InterruptContextScope": "Self", "Container": "YesNoDecision",
+                "Conditions": "not Dead(context.Observer) and HasInterruptedAttack() and Self(context.Observer,context.Source) and IsWeaponAttack() and InterruptHasAdvantage() and not AnyEntityIsItem() and not HasStatus('APO_RAPID_STRIKE_USED',context.Observer)",
+                "Properties": "SetDisadvantage();ApplyStatus(OBSERVER_OBSERVER,APO_RAPID_STRIKE_USED,100,1);ApplyStatus(OBSERVER_TARGET,APO_RAPID_STRIKE_MARK,100,1)",
+                "InterruptDefaultValue": "Ask;Enabled"},
+            icon=icon_of("ExtraAttack", "PassiveFeature_ExtraAttack"))
+G.passive("Samurai_15_RapidStrike", "Rapid Strike",
+          "Once per turn, when you make a weapon attack with Advantage, you can forgo the Advantage on that roll to make an additional weapon attack against the same target.", {
+              "Boosts": "UnlockInterrupt(Interrupt_ApoRapidStrike)"},
+          icon=icon_of("ExtraAttack", "PassiveFeature_ExtraAttack"), comment="SubclassFeatures.lua (Rapid Strike) makes the extra attack.")
+# Strength Before Death (18): reduced to 0 HP but not killed, use your Reaction to stay up for an extra turn; once per Long
+# Rest. BG3 can't insert a turn: you stay up at 1 HP until the end of your next turn (the Desperado stand-in), then fall
+# if you are still at 1 HP or lower.
+G.status("APO_STRENGTH_BEFORE_DEATH_SPENT", "Strength Before Death", "Used until your next Long Rest.", {
+    "StackId": "APO_STRENGTH_BEFORE_DEATH_SPENT", "StatusPropertyFlags": "DisableOverhead"})
+G.status("APO_STRENGTH_BEFORE_DEATH", "Strength Before Death",
+         "You refuse to fall: until the end of your next turn you stay up. If you still have 1 Hit Point or fewer then, you fall.", {
+             "StackId": "APO_STRENGTH_BEFORE_DEATH"}, icon=icon_of("RelentlessEndurance", "PassiveFeature_RelentlessEndurance"))
+G.status("APO_STRENGTH_BEFORE_DEATH_DOWNED", "Strength Before Death", None, {
+    "OnApplyFunctors": "ApplyStatus(APO_STRENGTH_BEFORE_DEATH_SPENT,100,-1);ApplyStatus(APO_STRENGTH_BEFORE_DEATH,100,1);RegainHitPoints(1,Guaranteed)"},
+    using="RELENTLESS_ENDURANCE_DOWNED")
+G.passive("Samurai_18_StrengthBeforeDeath", "Strength Before Death",
+          "When you are reduced to 0 Hit Points and not killed outright, you can use your Reaction to delay falling: you stay up until the end of your next turn, then fall if you still have 1 Hit Point or fewer. Once per Long Rest. (BG3 can't insert an extra turn, so it is your next turn.)", {
+              "Boosts": "IF(not HasStatus('APO_STRENGTH_BEFORE_DEATH_SPENT',context.Source) and HasActionResource('ReactionActionPoint',1,0,false,false,context.Source)):DownedStatus(APO_STRENGTH_BEFORE_DEATH_DOWNED,7)",
+              "StatsFunctorContext": "OnLongRest", "StatsFunctors": "RemoveStatus(SELF,APO_STRENGTH_BEFORE_DEATH_SPENT)"},
+          icon=icon_of("RelentlessEndurance", "PassiveFeature_RelentlessEndurance"), comment="SubclassFeatures.lua (Strength Before Death).")
+node(SAMURAI, "Samurai", 15, "Samurai_15_RapidStrike")
+node(SAMURAI, "Samurai", 18, "Samurai_18_StrengthBeforeDeath")
 
 # ---------------------------------------------------------------- Fighter: Arcane Archer (XGE, as the base game)
 ARCHER = "537d34a9-c60d-4f1b-be41-312ab5d8c792"

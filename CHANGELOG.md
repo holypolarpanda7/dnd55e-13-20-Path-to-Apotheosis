@@ -2,7 +2,10 @@
 
 ## v1.0.13.0 - 2026-11-29
 
-- Built against DnD 5.5e All-in-One BEYOND 4.14.10.0 (was 4.14.4.4). PTA's 7th- to 9th-level upcasts are regenerated, including the new Serpent Sting.
+- Built against DnD 5.5e All-in-One BEYOND 4.14.10.1 (was 4.14.4.4). PTA's 7th- to 9th-level upcasts are regenerated, including the new Serpent Sting.
+- Added: Samurai Fighter levels 15 and 18, for the Samurai subclass that DnD 5.5e added (it runs to level 10).
+  - Rapid Strike (15): once per turn, when you make a weapon attack with Advantage, you can give up the Advantage to make an additional weapon attack against the same target.
+  - Strength Before Death (18): when you drop to 0 Hit Points and aren't killed outright, you can use your Reaction to stay up until the end of your next turn. You then fall if you still have 1 Hit Point or fewer. Once per Long Rest.
 - Fixed: Boon of Irresistible Offense's Overwhelming Strike always dealt Bludgeoning damage. It now deals the damage type of the hit that scored the critical (#90). Thanks to the player who reported it.
 - Fixed: Befuddlement (the 2024 Feeblemind) used a spell attack for 4d6 Psychic damage and gave the target +1 Intelligence and Charisma. It now follows the PHB 2024: the target makes an Intelligence save and takes 10d12 Psychic damage on a failure (half on a success). On a failure it also can't cast spells until Greater Restoration or Heal ends the effect. Thanks to the player who reported it on Nexus.
 - Fixed: Gate did nothing when cast. It now opens a portal at a point you can see, and a deva or a cambion (your choice) steps through. It fights on your side by its own judgement (you don't control it) while you keep Concentration.

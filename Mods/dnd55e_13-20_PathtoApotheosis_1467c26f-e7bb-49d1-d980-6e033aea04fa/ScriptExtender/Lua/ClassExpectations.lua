@@ -68,6 +68,8 @@ M.subclass_uuids["5764faec-f81c-4708-a652-15b3459715e8"] = "Soulknife"
 M.subclass_uuids["58e63bc1-b176-412f-8b30-3cea9a647dbb"] = "Cavalier"
 M.subclass_uuids["6253e633-263b-48de-8b8c-b4334bcd6f4f"] = "Watchers"
 M.subclass_uuids["638b865a-87ba-485d-aa75-f8b219934c45"] = "ChoreographyCollege"
+M.subclass_uuids["659446a1-0ee1-4ed9-9cdb-7f85a6048fca"] = "Samurai"
+M.subclass_uuids["676f7e88-e51e-48b0-8bac-ec69cd1a031c"] = "MuscleWizard"
 M.subclass_uuids["6a75d401-8aba-40d3-83aa-ae3bb1855448"] = "TwilightDomain"
 M.subclass_uuids["6dec76d0-df22-411c-8a78-3d6fb843ae50"] = "NatureDomain"
 M.subclass_uuids["6fb3831e-45d8-4b30-9714-6fe73988921b"] = "Oathbreaker"
@@ -2061,6 +2063,15 @@ M.subclasses["MoonCollege"] = {
     },
 }
 
+M.subclasses["MuscleWizard"] = {
+    parent = "Barbarian",
+    levels = {
+        [14] = {
+            passives  = { "MuscleWizard_14_ICastFist" },
+        },
+    },
+}
+
 M.subclasses["MysticArts"] = {
     parent = "Monk",
     levels = {
@@ -2311,6 +2322,18 @@ M.subclasses["RuneKnight"] = {
         },
         [18] = {
             passives  = { "RuneKnight_RunicJuggernaut" },
+        },
+    },
+}
+
+M.subclasses["Samurai"] = {
+    parent = "Fighter",
+    levels = {
+        [15] = {
+            passives  = { "Samurai_15_RapidStrike" },
+        },
+        [18] = {
+            passives  = { "Samurai_18_StrengthBeforeDeath" },
         },
     },
 }

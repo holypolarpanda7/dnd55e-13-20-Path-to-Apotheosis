@@ -3551,6 +3551,22 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="15"/>
+                    <attribute id="Name" type="LSString" value="Samurai"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Samurai_15_RapidStrike"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="TableUUID" type="guid" value="ba0802bc-4196-4ff6-99f5-c46147a9a712"/>
+                    <attribute id="UUID" type="guid" value="b37d8622-dcff-553f-86df-5f4918782123"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="18"/>
+                    <attribute id="Name" type="LSString" value="Samurai"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Samurai_18_StrengthBeforeDeath"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="TableUUID" type="guid" value="ba0802bc-4196-4ff6-99f5-c46147a9a712"/>
+                    <attribute id="UUID" type="guid" value="c4ec3e7f-4afc-5305-8fb6-aed494c6ad75"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="15"/>
                     <attribute id="Name" type="LSString" value="ArcaneArcher"/>
                     <attribute id="PassivesAdded" type="LSString" value="ArcaneArcher_15_EverReadyShot"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>

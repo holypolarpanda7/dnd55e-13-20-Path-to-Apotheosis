@@ -4846,4 +4846,18 @@
   <content contentuid="hdb9082b853085baaa5600c4de644ff10" version="1">Choose Mental Prison as your Boon of Siberys spell.</content>
   <content contentuid="h12503f6fe8375737bbe9849c04d0d24c" version="1">Aberrant Magic: Mental Prison</content>
   <content contentuid="hac794ebdb40a5a95bbb4e976e038e701" version="1">Mental Prison (Aberrant Magic)</content>
+  <content contentuid="h972b5977fabb53c0ae9f63e1eecb5dc4" version="1">Rapid Strike</content>
+  <content contentuid="h9abcc6b377535d2b98ff01945084bdc2" version="1">You used Rapid Strike this turn.</content>
+  <content contentuid="h31ce52c56b9350bca6623cb378feced0" version="1">Rapid Strike</content>
+  <content contentuid="h7bb7477fee22535dac30a2312a1bfcdf" version="1">Rapid Strike</content>
+  <content contentuid="h2dec1f424c8d54f4a95e85f89e59626e" version="1">Forgo Advantage on this attack roll to make an additional weapon attack against the same target.</content>
+  <content contentuid="hfa2cb04349805a60be426aa4f87d9eb5" version="1">Rapid Strike</content>
+  <content contentuid="ha4c8f8b122ae51efb2ab960991208ab4" version="1">Once per turn, when you make a weapon attack with Advantage, you can forgo the Advantage on that roll to make an additional weapon attack against the same target.</content>
+  <content contentuid="h7aa3caa786ab5b86b44e80858b2b7940" version="1">Strength Before Death</content>
+  <content contentuid="h8f0855ee68ff573cbb56d71914308866" version="1">Used until your next Long Rest.</content>
+  <content contentuid="hc511deaa0523513ab9db5d981f41965d" version="1">Strength Before Death</content>
+  <content contentuid="hcf41cccd8f105af8b39c5325e9774a37" version="1">You refuse to fall: until the end of your next turn you stay up. If you still have 1 Hit Point or fewer then, you fall.</content>
+  <content contentuid="h6feeb628666b54d5bf5a7086c0ba0952" version="1">Strength Before Death</content>
+  <content contentuid="h2f60cdd65e0852f295604cbc9a07d92a" version="1">Strength Before Death</content>
+  <content contentuid="h7a152b0be6f85bbf9766a74b7d826c9c" version="1">When you are reduced to 0 Hit Points and not killed outright, you can use your Reaction to delay falling: you stay up until the end of your next turn, then fall if you still have 1 Hit Point or fewer. Once per Long Rest. (BG3 can't insert an extra turn, so it is your next turn.)</content>
 </contentList>
