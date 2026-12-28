@@ -294,7 +294,7 @@ data "Description" "hf7b8c9d10000000000000000000002a"
 data "Icon" "Action_Paladin_AuraOfProtection"
 data "Properties" "Highlighted"
 data "StatsFunctorContext" "OnCreate;OnStatusApplied"
-data "StatsFunctors" "IF(HasStatus('AURA_OF_PROTECTION',context.Source)):ApplyStatus(SELF,APOTHEOSIS_AURA_OF_PROTECTION_30,100,-1);IF(HasStatus('AURA_OF_COURAGE',context.Source)):ApplyStatus(SELF,APOTHEOSIS_AURA_OF_COURAGE_30,100,-1)"
+data "StatsFunctors" "IF(HasStatus('AURA_OF_PROTECTION',context.Source)):ApplyStatus(SELF,APOTHEOSIS_AURA_OF_PROTECTION_30,100,-1);IF(HasStatus('AURA_OF_COURAGE',context.Source)):ApplyStatus(SELF,APOTHEOSIS_AURA_OF_COURAGE_30,100,-1);IF(HasStatus('AURA_OF_DEVOTION',context.Source)):ApplyStatus(SELF,APOTHEOSIS_AURA_OF_DEVOTION_30,100,-1);IF(HasStatus('AURA_OF_WARDING',context.Source)):ApplyStatus(SELF,APOTHEOSIS_AURA_OF_WARDING_30,100,-1);IF(HasStatus('AURA_OF_CONQUEST',context.Source)):ApplyStatus(SELF,APOTHEOSIS_AURA_OF_CONQUEST_30,100,-1);IF(HasStatus('AURA_OF_THE_SENTINEL',context.Source)):ApplyStatus(SELF,APOTHEOSIS_AURA_OF_THE_SENTINEL_30,100,-1)"
 
 // ==============================================================================
 // RANGER - Base Class Passives (Levels 13-20)
@@ -869,14 +869,6 @@ data "Boosts" "UnlockSpell(Shout_Apotheosis_StarryForm)"
 // ==============================================================================
 // MONK SUBCLASS PASSIVES
 // ==============================================================================
-
-new entry "FourElements_17_ElementalEpitome"
-type "PassiveData"
-data "DisplayName" "ha0c1d2e3c00000000000000000000bb"
-data "Description" "ha0c1d2e4c00000000000000000000bc"
-data "Icon" "Apo_Feat_17ElementalEpitome"
-data "Properties" "Highlighted"
-data "Boosts" "ActionResource(KiPoint,3,0);IF(IsSpell()):DamageBonus(WisdomModifier)"
 
 new entry "Mercy_17_HandOfUltimateMercy"
 type "PassiveData"

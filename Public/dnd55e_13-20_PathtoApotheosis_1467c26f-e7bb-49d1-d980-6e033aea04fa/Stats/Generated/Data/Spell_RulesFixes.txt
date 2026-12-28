@@ -235,3 +235,42 @@ type "SpellData"
 using "Shout_SpiritShroud_Cold_6"
 data "SpellType" "Shout"
 data "RootSpellID" "Shout_SpiritShroud_Cold"
+
+// Spellcrux Amulet: level 7-9 slots
+new entry "Shout_MAG_SpellSlotRestoration"
+type "SpellData"
+using "Shout_MAG_SpellSlotRestoration"
+data "ContainerSpells" "Shout_MAG_SpellSlotRestoration_1;Shout_MAG_SpellSlotRestoration_2;Shout_MAG_SpellSlotRestoration_3;Shout_MAG_SpellSlotRestoration_4;Shout_MAG_SpellSlotRestoration_5;Shout_MAG_SpellSlotRestoration_6;Shout_MAG_SpellSlotRestoration_7;Shout_MAG_SpellSlotRestoration_8;Shout_MAG_SpellSlotRestoration_9"
+
+new entry "Shout_MAG_SpellSlotRestoration_7"
+type "SpellData"
+using "Shout_MAG_SpellSlotRestoration_6"
+data "SpellProperties" "RestoreResource(SpellSlot,1,7)"
+data "DescriptionParams" "7"
+data "PowerLevel" "7"
+
+new entry "Shout_MAG_SpellSlotRestoration_8"
+type "SpellData"
+using "Shout_MAG_SpellSlotRestoration_6"
+data "SpellProperties" "RestoreResource(SpellSlot,1,8)"
+data "DescriptionParams" "8"
+data "PowerLevel" "8"
+
+new entry "Shout_MAG_SpellSlotRestoration_9"
+type "SpellData"
+using "Shout_MAG_SpellSlotRestoration_6"
+data "SpellProperties" "RestoreResource(SpellSlot,1,9)"
+data "DescriptionParams" "9"
+data "PowerLevel" "9"
+
+// extended by gen_rules_fixes.py (re-read from dnd55e at each regen)
+new entry "Shout_StepOfTheWind"
+type "SpellData"
+using "Shout_StepOfTheWind"
+data "SpellProperties" "ApplyStatus(DISENGAGE,100,1);ApplyStatus(DASH,100,1);ApplyStatus(STEP_OF_THE_WIND,100,1);IF(HasPassive('Monk_10_HeightenedFocus',context.Source)):ApplyStatus(PATIENT_DEFENSE_TEMPHP,100,-1);IF(HasPassive('FourElements_17_ElementalEpitome',context.Source) and HasStatus('MONK_ELEMENTAL_ATTUNEMENT',context.Source)):ApplyStatus(SELF,APO_DESTRUCTIVE_STRIDE,100,1)"
+
+// extended by gen_rules_fixes.py (re-read from dnd55e at each regen)
+new entry "Shout_Dash_BonusAction_Monk"
+type "SpellData"
+using "Shout_Dash_BonusAction_Monk"
+data "SpellProperties" "ApplyStatus(DASH,100,1);IF(HasPassive('FourElements_17_ElementalEpitome',context.Source) and HasStatus('MONK_ELEMENTAL_ATTUNEMENT',context.Source)):ApplyStatus(SELF,APO_DESTRUCTIVE_STRIDE,100,1)"

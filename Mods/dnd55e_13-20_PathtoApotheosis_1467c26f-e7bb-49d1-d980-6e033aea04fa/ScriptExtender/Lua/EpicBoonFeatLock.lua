@@ -78,7 +78,7 @@ end
 
 local function shownCharacterName()
     local screens = openScreens()
-    for _, w in ipairs({ "CharacterLevelUp", "CharacterPanel" }) do
+    for _, w in ipairs({ "CharacterLevelUp", "CharacterRespec", "CharacterPanel" }) do
         local el = screens[w]
         local ok, nm = pcall(function() return tostring(el.DataContext.CurrentPlayer.SelectedCharacter.Name) end)
         if el and ok and nm and nm ~= "" and nm ~= "nil" then return nm, w end
@@ -126,6 +126,13 @@ local function gatedLevel()
         for _, e in ipairs(nm and party or {}) do
             local okh, h = pcall(function() return e.DisplayName.Name.Handle.Handle end)
             if okh and h == nm and levelOf(e) then return levelOf(e), from end
+        end
+        if nm then                       -- a screen is open but its character wasn't recognised: never lock a level 19 pick on a
+            local top                    -- guess (Nexus bug 2026-12-14: Shadowheart at 19 was locked) - the highest one waiting decides
+            for _, e in ipairs(party) do
+                if pending(e) and levelOf(e) and (not top or levelOf(e) > top) then top = levelOf(e) end
+            end
+            if top then return top, from .. ", character not recognised" end
         end
         for _, e in ipairs(controlled) do
             if pending(e) and levelOf(e) then return levelOf(e), "controlled, level-up waiting" end

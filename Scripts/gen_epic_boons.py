@@ -297,7 +297,9 @@ S.append(entry("EPIC_MERGE_WITH_SHADOWS", "StatusData", {
     using="CLOAK_OF_SHADOWS_MONK"))
 
 boon("EpicBoon_Truesight", "Boon of Truesight", "Truesight: you have Truesight with a range of 60 feet.",
-     {"StatsFunctorContext": "OnCreate;OnLongRest;OnShortRest", "StatsFunctors": "ApplyStatus(SELF,TRUESIGHT,100,-1)"})
+     {"StatsFunctorContext": "OnCreate;OnLongRest;OnShortRest", "StatsFunctors": "RemoveStatus(SELF,TRUESIGHT);ApplyStatus(SELF,EPIC_TRUESIGHT,100,-1)"})
+# the base game's TRUESIGHT has no StackId, so every rest added another copy (Nexus bug 2026-12-13); RemoveStatus clears those
+S.append(entry("EPIC_TRUESIGHT", "StatusData", {"StatusType": "BOOST", "StackId": "EPIC_TRUESIGHT"}, using="TRUESIGHT"))
 
 # ---------------------------------------------------------------- phase 2: Heroes of Faerun + Arcana Unleashed
 # References/Feats/EpicBoons.txt. Script Extender halves in EpicBoons.lua (search "phase 2").
@@ -474,6 +476,7 @@ boon("EpicBoon_IronMind", "Boon of the Iron Mind",
 # (the class spell lists, exported with bg3-data-mcp; container spells are left out). Pickers follow Spell Mastery.
 # The Magic School Mastery spell copies (`using` the original) go in their own file, sorting after every other one.
 SP_LATE = []
+SLOT_CAST = "d136c5d9-0ff0-43da-acce-a74a07f8d6bf"  # cast with spell slots (the base game's racial/feat UnlockSpell)
 MSM = json.load(open(os.path.join(REPO, "Scripts", "data", "magic_school_spells.json"), encoding="utf-8"))
 # Signature pickers are split by spell level: a 44-spell container (ContainerSpells ~2080 chars) hung the game at
 # LoadModule, 43 (2030 chars) loaded - bisected 2026-10-02. The largest shipped container is 42 spells / ~1000 chars.
@@ -563,7 +566,8 @@ for sch in SCHOOLS:
                 "Icon": "PassiveFeature_Generic_Magical", "UseCosts": f"{res_}:1", "TargetConditions": "Self()",
                 "SpellProperties": f"ApplyStatus(SELF,{status_prefix}{sp.upper()},100,-1)"}))
             st(f"{status_prefix}{sp.upper()}", {"DisplayName": h(f"MSM{kind}St{sp}:n", f"{label}: {info['name']}"),
-                                                 "Boosts": f"UnlockSpell({sp});UnlockSpell({sp}_{suffix})",
+                                                 # AddChildren: the higher-slot versions too, as for Siberys (Nexus 2026-12-11)
+                                                 "Boosts": f"UnlockSpell({sp},AddChildren,{SLOT_CAST});UnlockSpell({sp}_{suffix})",
                                                  "StatusPropertyFlags": "DisableOverhead;DisableCombatlog;IgnoreResting", "StatusGroups": "SG_RemoveOnRespec"})
             free_copy(sp, suffix, extra, strip)
 
@@ -576,7 +580,6 @@ for sch in SCHOOLS:
 # base game's ABERRANT_SHAPE unlocks by passive. Pool: Scripts/data/siberys_spells.json (export_siberys_spells.py);
 # container spells aren't offered, as for Magic School Mastery.
 SIB = json.load(open(os.path.join(REPO, "Scripts", "data", "siberys_spells.json"), encoding="utf-8"))
-SLOT_CAST = "d136c5d9-0ff0-43da-acce-a74a07f8d6bf"  # cast with spell slots (the base game's racial/feat UnlockSpell)
 SIB_BANDS = (("L1", "a level 1 Sorcerer spell", lambda v: not v["table"] and v["level"] == 1),
              ("L2", "a level 2 Sorcerer spell", lambda v: not v["table"] and v["level"] == 2),
              ("L34", "a level 3-4 Sorcerer spell", lambda v: not v["table"] and v["level"] in (3, 4)),

@@ -330,7 +330,76 @@ dnd_override("ExtraAttack_Warmagic_2", "PassiveData", {
     "Conditions": f"not {FTR20} and ({dnd('ExtraAttack_Warmagic_2', 'Conditions').rstrip(';')})"},
     "stands aside for ExtraAttack_3, as ExtraAttack_2 does (#81)")
 
-RETIRED_PASSIVES = ["Rogue_SubtleStrikes", "Paladin_CleansingTouch", "Assassin_InfiltrationExpertise", "Artificer_MagicItemSavant",
+# ---------------------------------------------------------------- Nexus reports 2026-12 (v1.0.14.0)
+# Aura Expansion (Paladin 18): Oath of Redemption's Aura of the Guardian is an interrupt with its 10 feet in the condition; the
+# Watchers' aura is a toggle that has to take our 30-foot version away as well. The other oath auras: Passive.txt/Status_BOOST.txt.
+NEAR = "not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target)"
+for lv in (5, 10, 15, 20, 25, 30):
+    c = dnd(f"Interrupt_AuraOfTheGuardian_{lv}", "Conditions")
+    assert c.count(NEAR) == 1, f"Interrupt_AuraOfTheGuardian_{lv}: dnd55e changed its range check"
+    dnd_override(f"Interrupt_AuraOfTheGuardian_{lv}", "InterruptData", {"Conditions": c.replace(
+        NEAR, f"({NEAR} or (HasPassive('Paladin_Aura30ft',context.Observer) and {NEAR.replace('(3,', '(9,')}))")},
+        "30 feet with Aura Expansion (re-read from dnd55e at each regen)")
+dnd_override("Watchers_7_AuraOfTheSentinel", "PassiveData", {
+    "ToggleOffFunctors": dnd("Watchers_7_AuraOfTheSentinel", "ToggleOffFunctors").rstrip(";")
+    + ";RemoveStatus(APOTHEOSIS_AURA_OF_THE_SENTINEL_30)"}, "the Aura Expansion version goes away with the toggle too")
+
+# Spellcrux Amulet: its menu stopped at level 6 slots.
+CRUX = "Shout_MAG_SpellSlotRestoration"
+G.SP.append(G.entry(CRUX, "SpellData", {"ContainerSpells": ";".join(f"{CRUX}_{n}" for n in range(1, 10))}, using=CRUX,
+                    comment="Spellcrux Amulet: level 7-9 slots"))
+for n in (7, 8, 9):
+    G.SP.append(G.entry(f"{CRUX}_{n}", "SpellData", {
+        "SpellProperties": f"RestoreResource(SpellSlot,1,{n})", "DescriptionParams": str(n), "PowerLevel": str(n)}, using=f"{CRUX}_6"))
+
+# Warrior of the Elements 17 Elemental Epitome (PHB 2024) replaces +3 Focus Points and +Wisdom spell damage, which are in no rules
+# text. All of it needs Elemental Attunement. The resistance follows the element toggled on (it stays
+# as it was while Empowered Strikes' Force is on instead). Destructive Stride is a 5-foot aura, so a creature already next to you is hit when you start, not when you next move.
+# A level 17 Monk's Martial Arts die is always a d12.
+EPI = "FourElements_17_ElementalEpitome"
+ATT = "HasStatus('MONK_ELEMENTAL_ATTUNEMENT',context.Source)"
+ELEMENTS = ("Acid", "Cold", "Fire", "Lightning", "Thunder")
+hulk = dnd("HulkingFigure", "StatsFunctors")     # dnd55e's "the strike's own damage type" functor, there with a d4
+assert hulk.count("DealDamage(1d4,") == 7, "HulkingFigure changed: check Empowered Strikes"
+G.passive(EPI, "Elemental Epitome",
+          "While your Elemental Attunement is active you gain these benefits. Damage Resistance: you have Resistance to the element "
+          "(Acid, Cold, Fire, Lightning or Thunder) chosen for your Elemental Strikes; it follows that choice at the start of each of your turns. Destructive Stride: when you use Step of the Wind, "
+          "your Speed increases by 20 feet until the end of the turn, and each enemy you come within 5 feet of takes 1d12 damage of that "
+          "element, once per turn. Empowered Strikes: once per turn, when you hit with an Unarmed Strike, it deals an extra 1d12 damage of "
+          "its type.",
+          {"Properties": "Highlighted;OncePerTurn",
+           "StatsFunctorContext": "OnAttack",
+           "Conditions": f"{ATT} and IsMeleeUnarmedAttack() and HasDamageEffectFlag(DamageFlags.Hit)",
+           "StatsFunctors": hulk.replace("DealDamage(1d4,", "DealDamage(1d12,")}, icon="Apo_Feat_17ElementalEpitome")
+# The resistance is chosen when the attunement starts (Acid: dnd55e's default element) and again at the start of each turn, as the
+# rule says: a status, because a Boost conditional on the toggle would follow every toggle at once, also mid-turn.
+for e in ELEMENTS:
+    G.status(f"APO_EPITOME_{e.upper()}", f"Elemental Epitome: {e}", f"Resistance to {e} damage. At the start of each of your turns it changes to the "
+             "element chosen for your Elemental Strikes.", {"StackId": "APO_EPITOME_RESISTANCE", "StackType": "Overwrite",
+                                                            "Boosts": f"Resistance({e},Resistant)", "StatusGroups": "SG_RemoveOnRespec"},
+             icon=f"GenericIcon_DamageType_{e}")
+dnd_override("MONK_ELEMENTAL_ATTUNEMENT", "StatusData", {
+    "OnApplyFunctors": f"IF(HasPassive('{EPI}')):ApplyStatus(APO_EPITOME_ACID,100,-1)",
+    "TickType": "StartTurn",
+    "TickFunctors": ";".join(f"IF(HasPassive('{EPI}') and HasPassive('ElementalAttunement_{e}') and not HasStatus('APO_EPITOME_{e.upper()}')):"
+                             f"ApplyStatus(APO_EPITOME_{e.upper()},100,-1)" for e in ELEMENTS),
+    "OnRemoveFunctors": ";".join(f"RemoveStatus(APO_EPITOME_{e.upper()})" for e in ELEMENTS)}, "Elemental Epitome's resistance (Monk 17)")
+HIDE = "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+G.status("APO_STRIDE_STRUCK", "Destructive Stride", None, {"StatusPropertyFlags": HIDE})
+G.status("APO_STRIDE_NEAR", "Destructive Stride", None, {
+    "StatusPropertyFlags": HIDE,
+    "OnApplyFunctors": ";".join(
+        [f"IF(not HasStatus('APO_STRIDE_STRUCK') and HasPassive('ElementalAttunement_{e}',context.Source)):DealDamage(1d12,{e})" for e in ELEMENTS]
+        + ["ApplyStatus(APO_STRIDE_STRUCK,100,1)"])})
+G.status("APO_DESTRUCTIVE_STRIDE", "Destructive Stride",
+         "+20 feet Speed until the end of the turn. Each enemy you come within 5 feet of takes 1d12 damage of your chosen element, once per turn.", {
+             "Boosts": "ActionResource(Movement,6,0)", "TickType": "EndTurn", "AuraRadius": "1.5",
+             "AuraStatuses": "IF(Enemy() and not Dead()):ApplyStatus(APO_STRIDE_NEAR,100,0)"}, icon="Action_Monk_StepOfTheWind_Dash")
+for sp in ("Shout_StepOfTheWind", "Shout_Dash_BonusAction_Monk"):   # with and without a Focus Point: both are Step of the Wind
+    extend(sp, "SpellProperties", "SpellData",
+           f"IF(HasPassive('{EPI}',context.Source) and {ATT}):ApplyStatus(SELF,APO_DESTRUCTIVE_STRIDE,100,1)")
+
+RETIRED_PASSIVES = ["FourElements_17_ElementalEpitome", "Rogue_SubtleStrikes", "Paladin_CleansingTouch", "Assassin_InfiltrationExpertise", "Artificer_MagicItemSavant",
                     "Fiend_14_HurlThroughHell", "EldritchKnight_ImprovedWarMagic",
                     "Banneret_InspiringSurge_Improved", "DeadThree_UnholyInfiltration", "DeadThree_11_MurderousIntent"]
 RETIRED_SPELLS = ["Shout_Apotheosis_CleansingTouch", "Shout_Apotheosis_InspiringSurge"]

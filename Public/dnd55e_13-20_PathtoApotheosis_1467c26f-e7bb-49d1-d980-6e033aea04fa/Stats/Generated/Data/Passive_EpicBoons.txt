@@ -129,7 +129,7 @@ data "Description" "hcad4f457a2375abea65d0f233146f8ea"
 data "Icon" "PassiveFeature_Generic_Magical"
 data "Properties" "Highlighted"
 data "StatsFunctorContext" "OnCreate;OnLongRest;OnShortRest"
-data "StatsFunctors" "ApplyStatus(SELF,TRUESIGHT,100,-1)"
+data "StatsFunctors" "RemoveStatus(SELF,TRUESIGHT);ApplyStatus(SELF,EPIC_TRUESIGHT,100,-1)"
 
 new entry "EpicBoon_Bloodshed"
 type "PassiveData"

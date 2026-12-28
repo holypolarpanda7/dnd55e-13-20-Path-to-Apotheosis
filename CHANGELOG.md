@@ -16,6 +16,13 @@
 - Changed: the Spell Mastery (Wizard 18) selection now closes by itself after one level 1 and one level 2 pick, even if Script Extender isn't running (#95). Thanks to the player who reported it.
 - Fixed: a companion who left the party and came back could gain Experience again when the XP multiplier was above 1 (#96). Thanks to the player who reported it.
 - Fixed: Raise Dead and Resurrection never gave the -4 penalty to D20 Tests that drops by 1 after each Long Rest.
+- Fixed: characters made on an older DnD 5.5e could crash the game when they leveled up or respecced, because DnD 5.5e 4.15 removed some choice lists (Human Skillful, Elf Keen Senses, Barbarian Primal Knowledge and others). PTA now supplies those lists. Thanks to the player who reported it.
+- Fixed: Aura Expansion (Paladin 18) only widened Aura of Protection and Aura of Courage. It now also covers Aura of the Guardian and the auras of Devotion, Warding, Conquest and the Sentinel. Thanks to the player who reported it.
+- Fixed: Elemental Epitome (Way of the Four Elements 17) now follows the PHB 2024: resistance to the element of your Elemental Strikes, Destructive Stride and Empowered Strikes. It replaces the earlier homebrew version. Thanks to the player who reported it.
+- Fixed: spells chosen with the Magic School Mastery boon couldn't be cast with a higher-level slot. Thanks to the player who reported it.
+- Fixed: the Spellcrux Amulet couldn't restore spell slots of levels 7 to 9. Thanks to the player who reported it.
+- Fixed: Boon of Truesight added another copy of its status every time it was refreshed. Extra copies on existing characters are removed. Thanks to the player who reported it.
+- Fixed: the Epic Boon choice could stay locked at level 19 when the game's level-up screen didn't tell PTA which character was leveling. Thanks to the player who reported it.
 
 ## v1.0.13.0 - 2026-11-29
 

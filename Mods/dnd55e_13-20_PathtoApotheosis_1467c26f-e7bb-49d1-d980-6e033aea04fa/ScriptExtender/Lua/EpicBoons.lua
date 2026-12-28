@@ -199,8 +199,9 @@ function EB.Validate(c)
         end
     end
     -- standing statuses that don't get used up
-    if has(c, "EpicBoon_Truesight") and Osi.HasActiveStatus(c, "TRUESIGHT") ~= 1 then
-        Osi.ApplyStatus(c, "TRUESIGHT", -1, 1)
+    if has(c, "EpicBoon_Truesight") and Osi.HasActiveStatus(c, "EPIC_TRUESIGHT") ~= 1 then
+        Osi.RemoveStatus(c, "TRUESIGHT")   -- copies stacked by 1.0.13 and older
+        Osi.ApplyStatus(c, "EPIC_TRUESIGHT", -1, 1)
     end
     if has(c, "EpicBoon_PoisonMastery") and Osi.HasActiveStatus(c, "EPIC_PERFECT_POISONER") ~= 1 then
         Osi.ApplyStatus(c, "EPIC_PERFECT_POISONER", -1, 1)

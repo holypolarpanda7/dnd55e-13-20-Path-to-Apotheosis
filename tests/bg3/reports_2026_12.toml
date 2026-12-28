@@ -152,3 +152,116 @@ safety = false
 spawn = [{ as = "B", companion = "shadowheart", distance = 2 }]
 setup = [{ target = "host", boost = "UnlockSpell(Shout_Wish_GreaterDivineIntervention)" }, { target = "B", dead = true }]
 expect = [{ target = "B", dead = false }]
+
+# ---------------------------------------------------------------- Nexus reports, December 2026
+[[case]]
+id = "n-truesight-no-stacking"
+title = "Nexus 2026-12-13: Boon of Truesight clears stacked copies of the old status and keeps one of its own"
+setup = [{ target = "host", status = "TRUESIGHT", turns = -1 }, { target = "host", status = "TRUESIGHT", turns = -1 }]
+grant_passive = "EpicBoon_Truesight"
+expect = [{ target = "host", status_present = ["EPIC_TRUESIGHT"] }, { target = "host", status_absent = ["TRUESIGHT"] }]
+
+[[case]]
+id = "n-aura-expansion-devotion"
+title = "Nexus 2026-12-02: Aura Expansion widens Aura of Devotion to 30 feet (an ally 7 m away is covered)"
+spawn = [{ as = "A", template = "wolf", faction = "friendly", hp = 300, distance = 7 }]
+setup = [{ target = "host", passive = "Paladin_Aura30ft" }, { target = "host", boost = "UnlockSpell(Shout_AuraOf_Devotion)" }]
+spell = "Shout_AuraOf_Devotion"
+wait = 5
+expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_DEVOTION_30"] }, { target = "A", status_present = ["AURA_OF_DEVOTION_BUFF"] }]
+
+[[case]]
+id = "n-aura-expansion-warding"
+title = "Aura Expansion widens Aura of Warding to 30 feet"
+spawn = [{ as = "A", template = "wolf", faction = "friendly", hp = 300, distance = 7 }]
+setup = [{ target = "host", passive = "Paladin_Aura30ft" }, { target = "host", boost = "UnlockSpell(Shout_AuraOf_Warding)" }]
+spell = "Shout_AuraOf_Warding"
+wait = 5
+expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_WARDING_30"] }, { target = "A", status_present = ["AURA_OF_WARDING_BUFF"] }]
+
+[[case]]
+id = "n-aura-expansion-conquest"
+title = "Aura Expansion widens Aura of Conquest to 30 feet (a Frightened enemy 7 m away is caught)"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 7 }]
+setup = [{ target = "host", passive = "Paladin_Aura30ft" }, { target = "host", boost = "UnlockSpell(Shout_AuraOfConquest)" }, { target = "A", status = "FRIGHTENED", turns = 10 }]
+spell = "Shout_AuraOfConquest"
+wait = 5
+expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_CONQUEST_30"] }, { target = "A", status_applied = ["AURA_OF_CONQUEST_DEBUFF"] }]
+
+[[case]]
+id = "n-aura-expansion-sentinel"
+title = "Aura Expansion widens Aura of the Sentinel to 30 feet"
+spawn = [{ as = "A", template = "wolf", faction = "friendly", hp = 300, distance = 7 }]
+setup = [{ target = "host", passive = "Paladin_Aura30ft" }, { target = "host", status = "AURA_OF_THE_SENTINEL", turns = -1 }]
+wait = 5
+expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_THE_SENTINEL_30"] }, { target = "A", status_present = ["AURA_OF_THE_SENTINEL_BUFF"] }]
+
+[[case]]
+id = "n-spellcrux-level-9"
+title = "Nexus 2026-12-11: the Spellcrux Amulet's menu restores a level 9 slot"
+setup = [{ target = "host", boost = "UnlockSpell(Shout_MAG_SpellSlotRestoration)" }]
+spell = "Shout_MAG_SpellSlotRestoration_9"
+mode = "script"
+expect = [{ cast = true }]
+notes = "Run on a level 17+ full caster with its level 9 slot spent; the slot count is read by hand."
+
+[[case]]
+id = "n-elemental-epitome-strike"
+title = "Nexus 2026-12-15: Elemental Epitome's Empowered Strikes add a Martial Arts die of the chosen element"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "FourElements_17_ElementalEpitome" }, { target = "host", status = "MONK_ELEMENTAL_ATTUNEMENT", turns = 100 }, { target = "host", boost = "RollBonus(Attack,30)" }]
+mode = "ui"
+spell = "Target_UnarmedAttack"
+target = "A"
+wait = 10
+settle = 5
+expect = [{ target = "A", damage_type = "Acid" }]
+
+[[case]]
+id = "n-elemental-epitome-stride"
+title = "Elemental Epitome's Destructive Stride: Step of the Wind hurts an enemy within 5 feet once"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "FourElements_17_ElementalEpitome" }, { target = "host", status = "MONK_ELEMENTAL_ATTUNEMENT", turns = 100 }, { target = "host", boost = "UnlockSpell(Shout_StepOfTheWind)" }]
+spell = "Shout_StepOfTheWind"
+wait = 5
+expect = [{ target = "host", status_present = ["APO_DESTRUCTIVE_STRIDE"] }, { target = "A", status_present = ["APO_STRIDE_STRUCK"] }, { target = "A", damage_type = "Acid" }, { target = "A", hp_change = [-12, -1] }]
+
+[[case]]
+id = "n-elemental-epitome-resistance"
+title = "Elemental Epitome's Damage Resistance: one element, half damage of that type, gone with the attunement"
+setup = [{ target = "host", passive = "FourElements_17_ElementalEpitome" }, { target = "host", status = "MONK_ELEMENTAL_ATTUNEMENT", turns = 100 }]
+expect = [{ target = "host", status_present = ["APO_EPITOME_ACID"] }, { target = "host", status_absent = ["APO_EPITOME_FIRE"] }]
+
+[[case]]
+id = "n-msm-signature-upcast"
+mode = "ui"
+title = "Nexus 2026-12-11: a Signature Arcanum spell can be cast with a higher slot and spends it (Fireball at level 7)"
+spell = "Projectile_Fireball"
+slot_level = 7
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 9 }]
+setup = [{ target = "host", status = "EPIC_MSM_SIG_PROJECTILE_FIREBALL", turns = -1 }]
+expect = [{ cast = true }, { resource = "SpellSlot", level = 7, change = -1 }, { target = "A", hp_change = [-72, -6] }]
+notes = "Run on wiz-evoker L20 (doesn't know Fireball from its class)."
+
+[[case]]
+id = "n-msm-signature-upcast-menu"
+mode = "ui"
+title = "A Signature Arcanum spell with a menu can be upcast too (Spirit Guardians, Radiant, at level 7)"
+spell = "Shout_SpiritGuardians_Radiant"
+slot_level = 7
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+setup = [{ target = "host", status = "EPIC_MSM_SIG_SHOUT_SPIRITGUARDIANS", turns = -1 }]
+expect = [{ cast = true }, { resource = "SpellSlot", level = 7, change = -1 }, { target = "host", status_applied = ["SPIRIT_GUARDIANS_RADIANT_AURA_7"] }]
+notes = "Run on wiz-evoker L20."
+
+[[case]]
+id = "n-control-class-menu-upcast"
+mode = "ui"
+title = "Control for the Signature Arcanum menu case: a class-learned menu spell at level 7 (Chromatic Orb, Fire)"
+spell = "Projectile_ChromaticOrb_Fire"
+slot_level = 7
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 9 }]
+expect = [{ cast = true }, { resource = "SpellSlot", level = 7, change = -1 }]
+notes = "Run on wiz-evoker L20."

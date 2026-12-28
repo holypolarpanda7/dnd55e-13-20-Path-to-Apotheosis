@@ -63,3 +63,39 @@ data "Properties" "ApplyStatus(APO_HURL_SAVE,100,0);ApplyStatus(OBSERVER_OBSERVE
 data "Cost" "WarlockSpellSlot:1:5"
 data "Stack" "ApoHurlThroughHell"
 data "InterruptDefaultValue" "Ask;Enabled"
+
+// 30 feet with Aura Expansion (re-read from dnd55e at each regen)
+new entry "Interrupt_AuraOfTheGuardian_5"
+type "InterruptData"
+using "Interrupt_AuraOfTheGuardian_5"
+data "Conditions" "IsAbleToReact(context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and (not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target) or (HasPassive('Paladin_Aura30ft',context.Observer) and not DistanceToEntityGreaterThan(9, context.ObserverPosition, context.Target))) and not AnyEntityIsItem();"
+
+// 30 feet with Aura Expansion (re-read from dnd55e at each regen)
+new entry "Interrupt_AuraOfTheGuardian_10"
+type "InterruptData"
+using "Interrupt_AuraOfTheGuardian_10"
+data "Conditions" "IsAbleToReact(context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and (not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target) or (HasPassive('Paladin_Aura30ft',context.Observer) and not DistanceToEntityGreaterThan(9, context.ObserverPosition, context.Target))) and not AnyEntityIsItem();"
+
+// 30 feet with Aura Expansion (re-read from dnd55e at each regen)
+new entry "Interrupt_AuraOfTheGuardian_15"
+type "InterruptData"
+using "Interrupt_AuraOfTheGuardian_15"
+data "Conditions" "IsAbleToReact(context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and (not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target) or (HasPassive('Paladin_Aura30ft',context.Observer) and not DistanceToEntityGreaterThan(9, context.ObserverPosition, context.Target))) and not AnyEntityIsItem();"
+
+// 30 feet with Aura Expansion (re-read from dnd55e at each regen)
+new entry "Interrupt_AuraOfTheGuardian_20"
+type "InterruptData"
+using "Interrupt_AuraOfTheGuardian_20"
+data "Conditions" "IsAbleToReact(context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and (not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target) or (HasPassive('Paladin_Aura30ft',context.Observer) and not DistanceToEntityGreaterThan(9, context.ObserverPosition, context.Target))) and not AnyEntityIsItem();"
+
+// 30 feet with Aura Expansion (re-read from dnd55e at each regen)
+new entry "Interrupt_AuraOfTheGuardian_25"
+type "InterruptData"
+using "Interrupt_AuraOfTheGuardian_25"
+data "Conditions" "IsAbleToReact(context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and (not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target) or (HasPassive('Paladin_Aura30ft',context.Observer) and not DistanceToEntityGreaterThan(9, context.ObserverPosition, context.Target))) and not AnyEntityIsItem();"
+
+// 30 feet with Aura Expansion (re-read from dnd55e at each regen)
+new entry "Interrupt_AuraOfTheGuardian_30"
+type "InterruptData"
+using "Interrupt_AuraOfTheGuardian_30"
+data "Conditions" "IsAbleToReact(context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and (not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target) or (HasPassive('Paladin_Aura30ft',context.Observer) and not DistanceToEntityGreaterThan(9, context.ObserverPosition, context.Target))) and not AnyEntityIsItem();"

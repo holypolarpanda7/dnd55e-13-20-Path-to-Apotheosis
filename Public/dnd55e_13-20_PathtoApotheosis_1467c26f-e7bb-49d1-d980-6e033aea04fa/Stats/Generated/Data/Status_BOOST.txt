@@ -1327,6 +1327,34 @@ data "StatusType" "BOOST"
 using "AURA_OF_COURAGE"
 data "AuraRadius" "9"
 
+// The oath auras are part of Aura of Protection in the PHB 2024, so they grow with it (Nexus bug 2026-12-02). Alacrity, Elemental
+// Shielding, Clarity, Hate and Deathly Endurance already travel inside AURA_OF_PROTECTION; Guardian is in gen_rules_fixes.py.
+new entry "APOTHEOSIS_AURA_OF_DEVOTION_30"
+type "StatusData"
+data "StatusType" "BOOST"
+using "AURA_OF_DEVOTION"
+data "AuraRadius" "9"
+
+new entry "APOTHEOSIS_AURA_OF_WARDING_30"
+type "StatusData"
+data "StatusType" "BOOST"
+using "AURA_OF_WARDING"
+data "AuraRadius" "9"
+
+new entry "APOTHEOSIS_AURA_OF_CONQUEST_30"
+type "StatusData"
+data "StatusType" "BOOST"
+using "AURA_OF_CONQUEST"
+data "DescriptionParams" "DealDamage(ClassLevel(Paladin)/2,Psychic);Distance(9)"
+data "AuraRadius" "9"
+
+new entry "APOTHEOSIS_AURA_OF_THE_SENTINEL_30"
+type "StatusData"
+data "StatusType" "BOOST"
+using "AURA_OF_THE_SENTINEL"
+data "DescriptionParams" "Distance(9)"
+data "AuraRadius" "9"
+
 // APOTHEOSIS_SMITE_PROTECTION (Devotion L15 - Smite of Protection): temporary HP gained when the
 // paladin deals Radiant damage with a weapon attack (Divine Smite). Refreshed via StackType Overwrite.
 new entry "APOTHEOSIS_SMITE_PROTECTION"
