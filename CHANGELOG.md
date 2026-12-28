@@ -13,6 +13,7 @@
 - Fixed: Way of Mercy Hand of Ultimate Mercy (17), Resurrection, True Resurrection and Wish's revive couldn't bring back a dead companion (#102). They now work like Revivify: choose the companion, then the place where they rise. Thanks to the player who reported it.
 - Fixed: Spirit Shroud couldn't be cast with a higher-level slot (#103). Thanks to the player who reported it.
 - Fixed: Fiend Warlock Hurl Through Hell (14) now follows the PHB 2024. When you hit a creature with an attack roll, you are asked whether to use it. On a failed Charisma save the target takes 8d10 Psychic damage (unless it is a Fiend) and is gone until the end of your next turn. Once per Long Rest, or again for a Pact Magic slot (#104). Thanks to the player who reported it.
+- Changed: the Spell Mastery (Wizard 18) selection now closes by itself after one level 1 and one level 2 pick, even if Script Extender isn't running (#95). Thanks to the player who reported it.
 - Fixed: a companion who left the party and came back could gain Experience again when the XP multiplier was above 1 (#96). Thanks to the player who reported it.
 - Fixed: Raise Dead and Resurrection never gave the -4 penalty to D20 Tests that drops by 1 after each Long Rest.
 

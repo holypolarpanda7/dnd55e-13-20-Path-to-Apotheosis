@@ -134,3 +134,21 @@ target = "A"
 spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
 setup = [{ target = "host", passive = "OathOfRedemption_20_EmissaryOfRedemption" }]
 expect = [{ target = "A", status_applied = ["APO_EMISSARY_FORFEIT"] }]
+
+[[case]]
+id = "r95-spell-mastery-closes"
+title = "#95 Spell Mastery: one level 1 and one level 2 pick close the selection (the block comes from the stats, not only from Lua)"
+setup = [{ target = "host", passive = "SpellMastery" }]
+casts = [{ spell = "Shout_SpellMastery" }, { spell = "Shout_SM_Grease", wait = 3 }, { spell = "Shout_SM_Blur", wait = 3 }]
+expect = [{ target = "host", status_present = ["SM_UNLOCK_GREASE", "SM_UNLOCK_BLUR", "SPELL_MASTERY_BLOCK", "SM_PICKED_L1", "SM_PICKED_L2"], status_absent = ["SPELL_MASTERY_SELECTION"] }]
+
+[[case]]
+id = "r102-wish-revive"
+mode = "ui"
+title = "#102 Greater Divine Intervention: Wish's revive brings back a dead companion"
+spell = "Target_Wish_Revive"
+target = "B"
+safety = false
+spawn = [{ as = "B", companion = "shadowheart", distance = 2 }]
+setup = [{ target = "host", boost = "UnlockSpell(Shout_Wish_GreaterDivineIntervention)" }, { target = "B", dead = true }]
+expect = [{ target = "B", dead = false }]

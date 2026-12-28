@@ -291,9 +291,26 @@ data "StatusPropertyFlags" "IgnoreResting;DisableOverhead;DisableCombatlog;Disab
 data "StatusGroups" "SG_RemoveOnRespec"
 
 // Block status - applied after selections are made
+// #95: the panel closes from the stats alone, so it can't stay open when SpellMastery.lua doesn't run. SM_PICKED_L1/_L2 = this level was
+// picked in this selection (its other pickers disappear); both picked, or a swap (Lua), applies the block, which closes the selection.
+new entry "SM_PICKED_L1"
+type "StatusData"
+data "StatusType" "BOOST"
+data "StackId" "SM_PICKED_L1"
+data "StatusPropertyFlags" "IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator;ApplyToDead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "SM_PICKED_L2"
+type "StatusData"
+data "StatusType" "BOOST"
+using "SM_PICKED_L1"
+data "StackId" "SM_PICKED_L2"
+
 new entry "SPELL_MASTERY_BLOCK"
 type "StatusData"
 data "StatusType" "BOOST"
+data "OnApplyFunctors" "RemoveStatus(SPELL_MASTERY_SELECTION)"
+data "OnRemoveFunctors" "RemoveStatus(SM_PICKED_L1);RemoveStatus(SM_PICKED_L2)"
 data "StackId" "SPELL_MASTERY_BLOCK"
 data "StackType" "Overwrite"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
