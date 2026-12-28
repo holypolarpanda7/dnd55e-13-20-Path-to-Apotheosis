@@ -3253,6 +3253,38 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="13"/>
+                    <attribute id="Name" type="LSString" value="OathbreakerCopy"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(4402d9f3-444c-5213-bce9-d6050c0eaccc,OathSpells,,,AlwaysPrepared)"/>
+                    <attribute id="TableUUID" type="guid" value="112380bd-fa2e-44a7-ac27-a21c10986423"/>
+                    <attribute id="UUID" type="guid" value="6b247a9d-d7fb-5378-b0ad-162ee3d094ec"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="17"/>
+                    <attribute id="Name" type="LSString" value="OathbreakerCopy"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(65aa1420-9754-50de-b50d-f27628c6198e,OathSpells,,,AlwaysPrepared)"/>
+                    <attribute id="TableUUID" type="guid" value="112380bd-fa2e-44a7-ac27-a21c10986423"/>
+                    <attribute id="UUID" type="guid" value="2e0d4a49-1b56-532c-9159-707d8f4f2701"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="13"/>
+                    <attribute id="Name" type="LSString" value="OathOfRedemption"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(7d28003a-6742-5ca1-99c9-17384d1a4c98,OathSpells,,,AlwaysPrepared)"/>
+                    <attribute id="TableUUID" type="guid" value="e733b1ef-3f7e-4c3f-9843-617c1cb4f8c6"/>
+                    <attribute id="UUID" type="guid" value="794df9f4-1437-573b-acde-3dee18347d5d"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="17"/>
+                    <attribute id="Name" type="LSString" value="OathOfRedemption"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="AddSpells(0b188fc3-6b68-558c-bbca-df1e597ef38d,OathSpells,,,AlwaysPrepared)"/>
+                    <attribute id="TableUUID" type="guid" value="e733b1ef-3f7e-4c3f-9843-617c1cb4f8c6"/>
+                    <attribute id="UUID" type="guid" value="b8b9eb87-6c94-5205-bf9d-88e6b496e504"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="13"/>
                     <attribute id="Name" type="LSString" value="NobleGenie"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="Selectors" type="LSString" value="AddSpells(4d0f1df4-2e68-5e80-9625-856465bddff2,OathSpells,,,AlwaysPrepared)"/>
@@ -3532,6 +3564,47 @@
                     <attribute id="ProgressionType" type="uint8" value="1"/>
                     <attribute id="TableUUID" type="guid" value="f0d6f933-4532-463f-b378-a1e8b0164325"/>
                     <attribute id="UUID" type="guid" value="cf285e1f-21cc-5731-bf28-db6d03e6fe50"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="15"/>
+                    <attribute id="Name" type="LSString" value="OathbreakerCopy"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Oathbreaker_15_SupernaturalResistance"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="TableUUID" type="guid" value="112380bd-fa2e-44a7-ac27-a21c10986423"/>
+                    <attribute id="UUID" type="guid" value="1e6b1541-46b0-5072-a04b-617364e57b91"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="20"/>
+                    <attribute id="Name" type="LSString" value="OathbreakerCopy"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Oathbreaker_20_DreadLord"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="TableUUID" type="guid" value="112380bd-fa2e-44a7-ac27-a21c10986423"/>
+                    <attribute id="UUID" type="guid" value="d3e57384-7c5f-5d58-a048-9f2e281de8eb"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="15"/>
+                    <attribute id="Name" type="LSString" value="OathOfRedemption"/>
+                    <attribute id="PassivesAdded" type="LSString" value="OathOfRedemption_15_ProtectiveSpirit"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="TableUUID" type="guid" value="e733b1ef-3f7e-4c3f-9843-617c1cb4f8c6"/>
+                    <attribute id="UUID" type="guid" value="96b1e3ed-2cc0-5acd-aad9-b2bb906d559b"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="20"/>
+                    <attribute id="Name" type="LSString" value="OathOfRedemption"/>
+                    <attribute id="PassivesAdded" type="LSString" value="OathOfRedemption_20_EmissaryOfRedemption"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="TableUUID" type="guid" value="e733b1ef-3f7e-4c3f-9843-617c1cb4f8c6"/>
+                    <attribute id="UUID" type="guid" value="eda2ac16-ec21-57d6-be2c-07ac859f7a83"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="17"/>
+                    <attribute id="Name" type="LSString" value="ArcanaDomain"/>
+                    <attribute id="PassivesAdded" type="LSString" value="ArcanaDomain_17_MagicalMastery"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="Selectors" type="LSString" value="SelectSpells(00160001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00170001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00180001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00190001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared)"/>
+                    <attribute id="TableUUID" type="guid" value="db686235-9aa5-4ab0-b471-5e33b3b94609"/>
+                    <attribute id="UUID" type="guid" value="2eef520c-7385-5861-8379-431d9a0f9c74"/>
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="15"/>

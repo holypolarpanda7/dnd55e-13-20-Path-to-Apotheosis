@@ -307,32 +307,27 @@ data "Sheathing" "Sheathed"
 // ====== MONK 13-20 TARGET SPELLS ======
 
 // Hand of Ultimate Mercy (Mercy Monk L17): spend 5 Ki to revive a dead creature at full health.
+// #102: was a plain Target spell with Character() - corpses fail it ("target must not be inanimate"). Now the base game's Revivify
+// targeting; PHB 2024: 5 Focus Points, 4d10 + Wisdom modifier HP, ends Blinded/Paralyzed/Poisoned/Stunned, once per Long Rest.
 new entry "Target_Apotheosis_HandOfUltimateMercy"
 type "SpellData"
-data "SpellType" "Target"
-data "Level" "0"
-data "SpellSchool" "Abjuration"
-data "SpellProperties" "Resurrect(100,100)"
-data "TargetRadius" "2.5"
-data "TargetConditions" "Dead() and Character() and not Tagged('UNDEAD')"
+using "Teleportation_Revivify"
+data "SpellType" "Teleportation"
+data "Level" ""
+data "SpellSchool" "None"
 data "Icon" "Mercy_HandOfHealing"
 data "DisplayName" "hb1d2e3f4c00000000000000000000bd"
 data "Description" "hb1d2e3f5c00000000000000000000be"
-data "CastTextEvent" "Cast"
+data "DescriptionParams" "RegainHitPoints(4d10+WisdomModifier)"
+data "ExtraDescription" ""
+data "TooltipUpcastDescription" ""
 data "UseCosts" "ActionPoint:1;KiPoint:5"
-data "VerbalIntent" "Utility"
-data "SpellFlags" "HasVerbalComponent;HasSomaticComponent;IsSpell"
+data "Cooldown" "OncePerRest"
+data "OriginTargetConditions" "not Tagged('BLOCK_RESURRECTION') and not Self() and not Item() and Dead() and Tagged('PLAYABLE') and not Tagged('UNDEAD')"
+data "OriginSpellProperties" "RegainHitPoints(1);Resurrect(100,1);ApplyStatus(APO_ULTIMATE_MERCY,100,2);RemoveStatus(SG_Blinded);RemoveStatus(SG_Paralyzed);RemoveStatus(SG_Poisoned);RemoveStatus(SG_Stunned);ApplyStatus(RESURRECTING,100,1)"
+data "SpellFlags" "RangeIgnoreVerticalThreshold;HasSomaticComponent;IgnorePreviouslyPickedEntities;CannotTargetItems"
 
 // Quivering Palm (Open Hand Monk L17): spend 3 Ki to set up lethal vibrations; CON save or take massive Force damage.
-// visual kit from Target_Heal (a spell with no SpellAnimation never resolves - #14)
-data "SpellAnimation" "414bbf02-2918-4f01-83fb-1ddc7a588d88,,;,,;8252328a-66dd-4dc0-bbe0-00eea3204922,,;982d842b-5d44-4ef6-ab33-14d5ae514a50,,;0c5dcc83-fa78-41da-b6a5-440b5ea30936,,;,,;bea988a0-2ec5-40d8-a67e-ffbd7454bc53,,;bcc3b0d9-f04f-4448-aab0-e0ad641167cc,,;bf924cc6-8b39-4c3b-b1c0-eda264cf6150,,"
-data "PrepareEffect" "96a51ac8-2e7e-4718-bb62-dcfd18964a02"
-data "CastEffect" "d80fd679-8993-4a19-b732-29c7d03dd5ff"
-data "TargetEffect" "c169922f-8636-46ce-aa1a-4c86a6cc7d08"
-data "CastSound" "Spell_Cast_Healing_Heal_L6to8"
-data "TargetSound" "Spell_Impact_Healing_Heal_L6to8"
-data "HitAnimationType" "MagicalNonDamage"
-
 new entry "Target_Apotheosis_ChemicalMastery"
 type "SpellData"
 data "SpellType" "Target"

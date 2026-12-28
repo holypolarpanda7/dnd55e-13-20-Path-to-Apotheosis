@@ -41,3 +41,8 @@ reason = "3d10 Force is the teleport mishap; PTA's Teleport always arrives (no T
 kind = "DICE"
 name = "Shout_Wish"
 reason = "1d10 Necrotic is Wish's stress for wishes beyond duplicating a spell; PTA's Wish only duplicates spells"
+
+[[allow]]
+kind = "HONOUR"
+name = "MAG_Fire_IncreaseSlashingDamageToBurning_Passive"
+reason = "a base-game item passive that the Honour ruleset rebuilds and dnd55e only retexts; not Path to Apotheosis content"

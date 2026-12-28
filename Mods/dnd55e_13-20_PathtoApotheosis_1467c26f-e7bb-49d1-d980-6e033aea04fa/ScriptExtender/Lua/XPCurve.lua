@@ -20,6 +20,7 @@ local START = Ext.Require("XPTable.lua")   -- total XP at which level L starts (
 
 local mult = 1.0
 local sub                       -- Ext.Entity subscription while the multiplier is not 1
+local joinSub                   -- subscription: a character joins the party
 local baseline = {}             -- entity uuid -> the total XP we expect it to have (our own corrections included)
 
 local function levelForTotal(total)
@@ -78,10 +79,23 @@ local function isCatchUp(uuid, base, total)
     return top > 0 and base < top * 0.5 and total >= top * 0.9
 end
 
+-- A companion called back from camp is first put at the start of its level and then given its progress again as a gain
+-- (#96: 662 XP re-granted, scaled to 662 + 232). Whatever arrives in the moments around a join is not earned XP either.
+local JOIN_WINDOW_MS = 5000
+local joinedAt = {}             -- entity uuid -> Ext.Utils.MonotonicTime() of the last join
+
 local function onExperience(entity)
     local uuid = uuidOf(entity)
-    if not uuid or not entity.PartyMember then return end
+    if not uuid then return end
+    if not entity.PartyMember then baseline[uuid] = nil return end   -- not in the party: nothing to compare with later
     local total = entity.Experience.TotalExperience
+    if joinedAt[uuid] and Ext.Utils.MonotonicTime() - joinedAt[uuid] < JOIN_WINDOW_MS then
+        if baseline[uuid] and total > baseline[uuid] then
+            Log.Info(("XPCurve: %s joined the party (%d -> %d), not scaled"):format(uuid, baseline[uuid], total))
+        end
+        baseline[uuid] = total
+        return
+    end
     local base = baseline[uuid]
     if base == nil or total == base then baseline[uuid] = total return end
     local gain = total - base
@@ -106,6 +120,7 @@ end
 
 local function stop()
     if sub then Ext.Entity.Unsubscribe(sub); sub = nil end
+    if joinSub then Ext.Entity.Unsubscribe(joinSub); joinSub = nil end
     baseline = {}
 end
 
@@ -115,6 +130,10 @@ local function start()
         if e.Experience and uuidOf(e) then baseline[uuidOf(e)] = e.Experience.TotalExperience end
     end
     sub = Ext.Entity.Subscribe("Experience", onExperience)
+    joinSub = Ext.Entity.OnCreate("PartyMember", function(entity)
+        local uuid = uuidOf(entity)
+        if uuid then joinedAt[uuid] = Ext.Utils.MonotonicTime() end
+    end)
     Log.Info(("XPCurve: XP gains scaled x%.2f"):format(mult))
 end
 
@@ -141,7 +160,16 @@ function XC.Init()
     -- a character joining later starts with a fresh baseline
     Ext.Osiris.RegisterListener("CharacterJoinedParty", 1, "after", function(uuid)
         local e = Ext.Entity.Get(uuid)
-        if sub and e and e.Experience then baseline[uuid] = e.Experience.TotalExperience end
+        local id = e and uuidOf(e)
+        if sub and id and e.Experience then
+            joinedAt[id] = Ext.Utils.MonotonicTime()
+            baseline[id] = e.Experience.TotalExperience
+        end
+    end)
+    Ext.Osiris.RegisterListener("CharacterLeftParty", 1, "after", function(uuid)
+        local e = Ext.Entity.Get(uuid)
+        local id = e and uuidOf(e)
+        if id then baseline[id] = nil end
     end)
 end
 

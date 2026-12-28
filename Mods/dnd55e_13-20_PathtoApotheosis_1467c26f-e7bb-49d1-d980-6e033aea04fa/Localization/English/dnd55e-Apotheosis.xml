@@ -190,7 +190,7 @@
   <content contentuid="ha0c1d2e3c00000000000000000000bb" version="1">Elemental Epitome</content>
   <content contentuid="ha0c1d2e4c00000000000000000000bc" version="1">You have achieved mastery over the elements. Your Ki reserves increase by 3 Ki Points, and your spells deal additional damage equal to your Wisdom modifier.</content>
   <content contentuid="hb1d2e3f4c00000000000000000000bd" version="1">Hand of Ultimate Mercy</content>
-  <content contentuid="hb1d2e3f5c00000000000000000000be" version="1">Spend 5 Ki Points to touch a dead creature and restore it to life at full health.</content>
+  <content contentuid="hb1d2e3f5c00000000000000000000be" version="1">Touch the corpse of a creature and expend 5 Focus Points: it returns to life with [1]. The Blinded, Paralyzed, Poisoned and Stunned conditions end on it. Once per Long Rest.</content>
   <content contentuid="hc2e3f4a5c00000000000000000000bf" version="1">Quivering Palm</content>
   <content contentuid="hc2e3f4a6c00000000000000000000c0" version="1">Spend 3 Ki Points to set up lethal vibrations in a creature's body. It must succeed on a Constitution Saving Throw or take 10d12 Force damage (half on a success). Recharges on a Short Rest.</content>
   <content contentuid="hd3f4a5b6c00000000000000000000c1" version="1">Cloak of Shadows</content>
@@ -418,7 +418,7 @@
   <content contentuid="h9lvltpoly009g0001g0001g0001g000000000009" version="1">Transformed by True Polymorph. You concentrated for the full duration: this lasts until it is dispelled.</content>
   <content contentuid="h9lvltpoly010g0001g0001g0001g000000000010" version="1">Temporary hit points from your True Polymorph form. When they run out, you return to your true form.</content>
   <content contentuid="h9lvlmeteor01g0001g0001g0001g000000000001" version="1">Meteor Swarm</content>
-  <content contentuid="h9lvlmeteor02g0001g0001g0001g000000000002" version="1">Blazing orbs of fire plummet to the ground at four different points you can see, creating massive explosions. Each creature in a 40-foot-radius sphere centered on each point must make a Dexterity saving throw, taking 20d6 fire damage and 20d6 bludgeoning damage on a failed save, or half as much on a successful one.</content>
+  <content contentuid="h9lvlmeteor02g0001g0001g0001g000000000002" version="1">Blazing orbs of fire plummet to the ground at four different points you can see, creating massive explosions. Each creature in a 40-foot-radius sphere centered on each point must make a Dexterity saving throw, taking 20d6 fire damage and 20d6 bludgeoning damage on a failed save, or half as much on a successful one. A creature in more than one of the areas is affected only once.</content>
   <content contentuid="h9lvlgate0001g0001g0001g0001g000000000001" version="1">Gate</content>
   <content contentuid="h9lvlgate0002g0001g0001g0001g000000000002" version="1">You conjure a portal at a point you can see and call an extraplanar being through it: a deva or a cambion. You gain no special power over it: it fights on your side by its own judgement while you keep Concentration, then the portal takes it back.</content>
   <content contentuid="h9lvlgate0003g0001g0001g0001g000000000003" version="1">Gate: Deva</content>
@@ -556,7 +556,7 @@
   <content contentuid="hrg0001a0000000000000000000000003" version="1">Regenerating [1] at the start of each turn.</content>
 
   <content contentuid="hres0001a000000000000000000000001" version="1">Resurrection</content>
-  <content contentuid="hres0001a000000000000000000000002" version="1">Return a dead creature to life with 1 Hit Point. The creature must have died within the last century.</content>
+  <content contentuid="hres0001a000000000000000000000002" version="1">Return a dead creature to life with all its Hit Points. The creature must have died within the last century. Coming back is an ordeal: it has a -4 penalty to D20 Tests, reduced by 1 each time it finishes a Long Rest.</content>
 
   <content contentuid="hpji0001a000000000000000000000001" version="1">Project Image</content>
   <content contentuid="hpji0001a000000000000000000000002" version="1">Create an illusory duplicate of yourself at any location within range. You can see and hear through the duplicate and cast spells as if you were in its space. Requires Concentration.</content>
@@ -4860,4 +4860,30 @@
   <content contentuid="h6feeb628666b54d5bf5a7086c0ba0952" version="1">Strength Before Death</content>
   <content contentuid="h2f60cdd65e0852f295604cbc9a07d92a" version="1">Strength Before Death</content>
   <content contentuid="h7a152b0be6f85bbf9766a74b7d826c9c" version="1">When you are reduced to 0 Hit Points and not killed outright, you can use your Reaction to delay falling: you stay up until the end of your next turn, then fall if you still have 1 Hit Point or fewer. Once per Long Rest. (BG3 can't insert an extra turn, so it is your next turn.)</content>
+  <content contentuid="hc447d2e5dead5c75854a41d0729c9905" version="1">Protective Spirit</content>
+  <content contentuid="h11c9e3abddef5f8db4584b24431713ba" version="1">When you end your turn in combat with fewer than half of your Hit Points and you aren't Incapacitated, you regain 1d6 + half your Paladin level Hit Points.</content>
+  <content contentuid="h91b0bd02aa5b53e2aa2d8fcea2a795aa" version="1">Emissary of Redemption: forfeited</content>
+  <content contentuid="h8cb6de3163915cc195cc2136c31461b5" version="1">You attacked this creature, cast a spell on it or damaged it: Emissary of Redemption doesn't work against it until you finish a Long Rest.</content>
+  <content contentuid="hfee0c516ad7153d09a015784af907116" version="1">Emissary of Redemption</content>
+  <content contentuid="hfc1b3d88fdf85b69949ab9a76a3fdb29" version="1">Emissary of Redemption</content>
+  <content contentuid="hee3aaba6a64c5e9db80e1a4bc2438502" version="1">You have Resistance to all damage dealt by other creatures, and a creature that hits you with an attack takes Radiant damage equal to half the damage you take from it. If you attack a creature, cast a spell on it or damage it by other means, neither benefit works against it until you finish a Long Rest.</content>
+  <content contentuid="hf8865a980e4c54a388427f4ec5d00365" version="1">Magical Mastery</content>
+  <content contentuid="hf961ee6727015054927249763b60ba26" version="1">You learn four Wizard spells, one each of levels 6, 7, 8 and 9, and always have them prepared.</content>
+  <content contentuid="h7ce01bfb06d65affaebb927bf6a8805c" version="1">Restored</content>
+  <content contentuid="hcf3971e104315f658974ba95ffc3ace0" version="1">Hurl Through Hell</content>
+  <content contentuid="hb05886b43ade56279ee5d423b816c3a1" version="1">Once per turn when you hit a creature with an attack roll, you can transport it through the Lower Planes. It makes a Charisma saving throw or disappears: it takes 8d10 Psychic damage if it isn't a Fiend and is Incapacitated until the end of your next turn, when it returns. Once per Long Rest, or again by expending a Pact Magic spell slot.</content>
+  <content contentuid="h5dfff5d4deb95075a38e137ed1c5bae7" version="1">Hurl Through Hell</content>
+  <content contentuid="hd3a2b203f37c51fb932bbf3163c9e508" version="1">Hurl Through Hell</content>
+  <content contentuid="hfc8a1b799deb5712a25a5bcffb5c9023" version="1">Hurled Through Hell</content>
+  <content contentuid="hfc72035bad1e51208a4abc611173948f" version="1">Hurtling through the Lower Planes: Incapacitated, and gone until the end of the Warlock's next turn.</content>
+  <content contentuid="ha3a62f8095e75b5b9a06a0c6ef0571e1" version="1">Hurl Through Hell</content>
+  <content contentuid="haf5e8621d80d55e2bce5ed2b8e512218" version="1">Transport the creature you hit through the Lower Planes: Charisma saving throw or 8d10 Psychic damage and gone until the end of your next turn.</content>
+  <content contentuid="hfb6b71ac66095479a30ebe0c19b53784" version="1">Hurl Through Hell (Pact Magic slot)</content>
+  <content contentuid="h01625ca5d19f5d8aa1f7742e01f92997" version="1">Transport the creature you hit through the Lower Planes: Charisma saving throw or 8d10 Psychic damage and gone until the end of your next turn. Expends a Pact Magic spell slot.</content>
+  <content contentuid="h436f0dcd41c85023ac44e336ba033507" version="1">Improved War Magic</content>
+  <content contentuid="h3ef07f64a3a150a1ae4d7fc8ed9d5b54" version="1">Improved War Magic</content>
+  <content contentuid="hbf3d8327e9605fdbb5efc1469692c737" version="1">When you take the Attack action on your turn, you can replace two of the attacks with a casting of one of your level 1 or level 2 Wizard spells that has a casting time of an action. (While you have two or more attacks left, those spells cost no action; if you cast one first, you keep the attacks past the two it replaces. The spell slot is spent as usual.)</content>
+  <content contentuid="h82ecb62b66d6597797cfa309f7964471" version="1">Improved War Magic</content>
+  <content contentuid="h9d060b04b40d529690af4b31c082c370" version="1">Hand of Ultimate Mercy</content>
+  <content contentuid="h874901248c5a5be6a82cf906c6025b49" version="1">Hand of Ultimate Mercy</content>
 </contentList>

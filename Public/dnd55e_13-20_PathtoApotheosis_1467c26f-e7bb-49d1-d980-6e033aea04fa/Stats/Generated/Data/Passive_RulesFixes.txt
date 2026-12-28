@@ -79,3 +79,33 @@ data "Properties" "Highlighted"
 data "StatsFunctorContext" "OnShortRest"
 data "StatsFunctors" "RestoreResource(Bloodthirst,1,0)"
 data "Boosts" "IF(IsWeaponAttack()):MinimumRollResult(Damage,3)"
+
+// #100: blanked by the Honour ruleset, never set again by dnd55e
+new entry "Lifedrinker"
+type "PassiveData"
+using "Lifedrinker"
+data "StatsFunctorContext" "OnAttack"
+
+new entry "Fiend_14_HurlThroughHell"
+type "PassiveData"
+data "DisplayName" "hcf3971e104315f658974ba95ffc3ace0"
+data "Description" "hb05886b43ade56279ee5d423b816c3a1"
+data "Icon" "PassiveFeature_DarkOnesBlessing"
+data "Properties" "Highlighted"
+data "Boosts" "UnlockInterrupt(Interrupt_ApoHurlThroughHell);UnlockInterrupt(Interrupt_ApoHurlThroughHell_Slot)"
+
+new entry "EldritchKnight_ImprovedWarMagic"
+type "PassiveData"
+data "DisplayName" "h3ef07f64a3a150a1ae4d7fc8ed9d5b54"
+data "Description" "hbf3d8327e9605fdbb5efc1469692c737"
+data "Icon" "Apo_Feat_ImprovedWarMagic"
+data "Properties" "Highlighted"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "TurnBased(context.Source) and not Tagged('EXTRA_ATTACK_BLOCKED',context.Source) and ((IsSpell() and not ExtraAttackSpellCheck() and (SpellLevelEqualTo(1) or SpellLevelEqualTo(2)) and HasUseCosts('ActionPoint')) or (ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true)))"
+data "StatsFunctors" "IF(ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true)):RemoveStatus(SELF,APO_IWM_USED);IF(not ExtraAttackSpellCheck() and not HasUseCosts('ActionPoint', true) and HasStatus('EXTRA_ATTACK_2',context.Source)):RemoveStatus(SELF,EXTRA_ATTACK_2);IF(not ExtraAttackSpellCheck() and not HasUseCosts('ActionPoint', true) and HasStatus('EXTRA_ATTACK_3',context.Source)):ApplyStatus(SELF,APO_IWM_STEP,100,1);IF(not ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true) and not HasPassive('ExtraAttack_3',context.Source)):ApplyStatus(SELF,EXTRA_ATTACK_Q,100,1);IF(not ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true) and HasPassive('ExtraAttack_3',context.Source)):ApplyStatus(SELF,EXTRA_ATTACK_2,100,1);IF(not ExtraAttackSpellCheck()):ApplyStatus(SELF,APO_IWM_USED,100,1)"
+
+// stands aside for ExtraAttack_3, as ExtraAttack_2 does (#81)
+new entry "ExtraAttack_Warmagic_2"
+type "PassiveData"
+using "ExtraAttack_Warmagic_2"
+data "Conditions" "not HasPassive('ExtraAttack_3',context.Source) and ((context.HasContextFlag(StatsFunctorContext.OnCast) and (IsCantrip() or ExtraAttackSpellCheck()) and HasUseCosts('ActionPoint', true) and not Tagged('EXTRA_ATTACK_BLOCKED',context.Source) and not HasStatus('SLAYER_PLAYER',context.Source) and not HasStatus('SLAYER_PLAYER_10',context.Source) and TurnBased(context.Source)) or (context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and StatusId('INITIAL_ATTACK_TECHNICAL') and TurnBased()) or (context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('EXTRA_ATTACK_2_Q')))"

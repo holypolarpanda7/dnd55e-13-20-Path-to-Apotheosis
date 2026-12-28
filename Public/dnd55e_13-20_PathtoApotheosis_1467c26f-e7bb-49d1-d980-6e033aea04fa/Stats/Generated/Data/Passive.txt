@@ -44,8 +44,8 @@ data "Properties" "Highlighted"
 data "StatsFunctorContext" "OnCast;OnStatusRemoved;OnStatusApplied"
 // Fighter 20: a third extra attack (4 per Attack action). Mirrors base ExtraAttack_2: queue EXTRA_ATTACK_3_Q (beats EXTRA_ATTACK_2_Q),
 // which becomes dnd55e's EXTRA_ATTACK_3 (priority 60); that steps down to EXTRA_ATTACK_2 -> EXTRA_ATTACK.
-data "Conditions" "(context.HasContextFlag(StatsFunctorContext.OnCast) and ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true) and not Tagged('EXTRA_ATTACK_BLOCKED',context.Source) and not HasStatus('SLAYER_PLAYER',context.Source) and not HasStatus('SLAYER_PLAYER_10',context.Source) and TurnBased(context.Source)) or (context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and StatusId('INITIAL_ATTACK_TECHNICAL') and TurnBased()) or (context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('EXTRA_ATTACK_3_Q'))"
-data "StatsFunctors" "IF(context.HasContextFlag(StatsFunctorContext.OnCast)):ApplyStatus(SELF,EXTRA_ATTACK_3_Q,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved)):ApplyStatus(EXTRA_ATTACK_3_Q,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and not HasHigherPriorityExtraAttackQueued('EXTRA_ATTACK_3_Q') and not HasAnyExtraAttack()):ApplyStatus(EXTRA_ATTACK_3, 100, 1)"
+data "Conditions" "(context.HasContextFlag(StatsFunctorContext.OnCast) and (ExtraAttackSpellCheck() or (IsCantrip() and HasPassive('WarMagic',context.Source))) and HasUseCosts('ActionPoint', true) and not Tagged('EXTRA_ATTACK_BLOCKED',context.Source) and not HasStatus('SLAYER_PLAYER',context.Source) and not HasStatus('SLAYER_PLAYER_10',context.Source) and TurnBased(context.Source)) or (context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and StatusId('INITIAL_ATTACK_TECHNICAL') and TurnBased()) or (context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('EXTRA_ATTACK_3_Q'))"
+data "StatsFunctors" "IF(context.HasContextFlag(StatsFunctorContext.OnCast) and not IsCantrip() and HasStatus('ACTION_SURGE',context.Source)):RemoveStatus(SELF,WAR_MAGIC_BLOCK);IF(context.HasContextFlag(StatsFunctorContext.OnCast)):ApplyStatus(SELF,EXTRA_ATTACK_3_Q,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved)):ApplyStatus(EXTRA_ATTACK_3_Q,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and not HasHigherPriorityExtraAttackQueued('EXTRA_ATTACK_3_Q') and not HasAnyExtraAttack()):ApplyStatus(EXTRA_ATTACK_3, 100, 1)"
 
 // #81 (2026-11-19): base ExtraAttack_2 stands aside for ExtraAttack_3. The base khn helpers HasHigherPriorityExtraAttackQueued /
 // HasAnyExtraAttack list only base statuses, so they never see EXTRA_ATTACK_3_Q / EXTRA_ATTACK_3 and a Fighter 20 ran both chains
@@ -508,16 +508,6 @@ data "Properties" "Highlighted"
 data "StatsFunctorContext" "OnCreate;OnLongRest"
 data "StatsFunctors" "ApplyStatus(SELF,CHAMPION_SURVIVOR,-1)"
 
-new entry "EldritchKnight_ImprovedWarMagic"
-type "PassiveData"
-data "DisplayName" "hd5f6a7b8a0000000000000000000061"
-data "Description" "hd5f6a7b9a0000000000000000000062"
-data "Icon" "Apo_Feat_ImprovedWarMagic"
-data "Properties" "Highlighted"
-data "StatsFunctorContext" "OnCast;OnStatusRemoved;OnStatusApplied"
-data "Conditions" "((context.HasContextFlag(StatsFunctorContext.OnCast) and IsSpell() and not IsWeaponAttack() and not IsRecastSpell() and HasUseCosts('ActionPoint', true) and not Tagged('EXTRA_ATTACK_BLOCKED',context.Source) and TurnBased(context.Source)) or (context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and StatusId('INITIAL_ATTACK_WAR_MAGIC_TECHNICAL') and TurnBased()) or (context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('EXTRA_ATTACK_WAR_MAGIC_Q'))) and not HasStatus('TAD_MIND_SANCTUARY',context.Source) and HasActionResource('BonusActionPoint', 1, 0, false, false, context.Source);"
-data "StatsFunctors" "IF(context.HasContextFlag(StatsFunctorContext.OnCast)):ApplyStatus(SELF,EXTRA_ATTACK_WAR_MAGIC_Q,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusRemoved)):ApplyStatus(EXTRA_ATTACK_WAR_MAGIC_Q,100,1);IF(context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and not HasHigherPriorityExtraAttackQueued('EXTRA_ATTACK_WAR_MAGIC_Q') and not HasAnyExtraAttack()):ApplyStatus(EXTRA_ATTACK_WAR_MAGIC, 100, 1)"
-
 new entry "BattleMaster_UltimateCombatSuperiority"
 type "PassiveData"
 using "ImprovedCombatSuperiority"
@@ -757,20 +747,7 @@ data "StatsFunctors" "ApplyStatus(SELF,SEARING_VENGEANCE,100,-1)"
 // Psychic. OnDamage context fires on the weapon hit; functors target the damaged
 // creature (same convention as ThunderboltStrike). Gated by the HurlThroughHellCharge
 // resource (max 1, ReplenishType ShortRest).
-new entry "Fiend_14_HurlThroughHell"
-type "PassiveData"
-data "DisplayName" "hb9d0e1f2b00000000000000000000a5"
-data "Description" "hb9d0e1f3b00000000000000000000a6"
-data "Icon" "PassiveFeature_DarkOnesBlessing"
-data "Properties" "Highlighted"
-data "StatsFunctorContext" "OnDamage"
-data "Conditions" "IsWeaponAttack() and HasActionResource('HurlThroughHellCharge',1,0,false) and not HasStatus('BANISHED',context.Target)"
-data "StatsFunctors" "UseActionResource(SELF,HurlThroughHellCharge,1);DealDamage(10d10,Psychic,Magical);ApplyStatus(BANISHED,100,1)"
 
-// Create Thrall (Great Old One, L14): once per Long Rest, touch a creature and bend
-// it to your will - on a failed Wisdom save it is Dominated, fighting for you.
-// Granted as a castable touch spell (Target_Apotheosis_CreateThrall) modeled on
-// Dominate Person but costing no spell slot.
 new entry "GreatOldOne_14_CreateThrall"
 type "PassiveData"
 data "DisplayName" "hc0e1f2a3b00000000000000000000a7"

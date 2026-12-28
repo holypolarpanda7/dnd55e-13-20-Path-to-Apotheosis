@@ -70,6 +70,7 @@ M.subclass_uuids["6253e633-263b-48de-8b8c-b4334bcd6f4f"] = "Watchers"
 M.subclass_uuids["638b865a-87ba-485d-aa75-f8b219934c45"] = "ChoreographyCollege"
 M.subclass_uuids["659446a1-0ee1-4ed9-9cdb-7f85a6048fca"] = "Samurai"
 M.subclass_uuids["676f7e88-e51e-48b0-8bac-ec69cd1a031c"] = "MuscleWizard"
+M.subclass_uuids["689fba44-2b9a-4729-9ab3-635572216c25"] = "OathOfRedemption"
 M.subclass_uuids["6a75d401-8aba-40d3-83aa-ae3bb1855448"] = "TwilightDomain"
 M.subclass_uuids["6dec76d0-df22-411c-8a78-3d6fb843ae50"] = "NatureDomain"
 M.subclass_uuids["6fb3831e-45d8-4b30-9714-6fe73988921b"] = "Oathbreaker"
@@ -87,6 +88,7 @@ M.subclass_uuids["8866db28-7dda-4fd6-93ed-20eca16314f0"] = "Fiend"
 M.subclass_uuids["886e988c-1d77-43ad-a0a9-f1e48c56d29b"] = "ClockworkSorcery"
 M.subclass_uuids["89bacf1b-8f15-4972-ada7-bf59c7c78441"] = "TempestDomain"
 M.subclass_uuids["8fb57960-eb92-48f5-b99d-ab36519e4d4f"] = "Hexblade"
+M.subclass_uuids["8fcd6b2a-c167-4865-84a9-30a10c064dd0"] = "ArcanaDomain"
 M.subclass_uuids["926bed98-903f-45db-8df1-b8a57742c622"] = "ShadowDomain"
 M.subclass_uuids["94def2b4-eabb-4da2-baae-6dc366e87d82"] = "BladeOfRadiance"
 M.subclass_uuids["9b1afbf5-2133-4042-b39e-dfbade27a60b"] = "Artillerist"
@@ -107,6 +109,7 @@ M.subclass_uuids["b81df0a8-5ecb-43b5-abd9-39b9a244561c"] = "Glory"
 M.subclass_uuids["b927a22a-d64b-48d6-bc7c-38c5f7f6a061"] = "DeathDomain"
 M.subclass_uuids["b9ccf90e-b35b-4b73-b896-8ed2d32ae8c6"] = "WarDomain"
 M.subclass_uuids["ba0844e2-726c-4e39-b6f7-c46733df19c4"] = "ArchitectOfRuin"
+M.subclass_uuids["bac7d141-5f49-43f6-bcdc-e45650ed4bc9"] = "OathbreakerCopy"
 M.subclass_uuids["bebbfa54-1ad1-4459-b11b-8755e8633c5a"] = "DevourerGuild"
 M.subclass_uuids["bf46d73f-d406-4cb8-9a1d-e6e758ca02c7"] = "Shadow"
 M.subclass_uuids["bfad935f-cefd-4e18-bb9c-e052fcb0229e"] = "MindDomain"
@@ -946,6 +949,16 @@ M.subclasses["ArachnoidStalker"] = {
     levels = {
         [13] = {
             passives  = { "ArachnoidStalker_13_WebWalker" },
+        },
+    },
+}
+
+M.subclasses["ArcanaDomain"] = {
+    parent = "Cleric",
+    levels = {
+        [17] = {
+            passives  = { "ArcanaDomain_17_MagicalMastery" },
+            selectors = "SelectSpells(00160001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00170001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00180001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00190001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared)",
         },
     },
 }
@@ -2181,6 +2194,26 @@ M.subclasses["NobleGenies"] = {
     },
 }
 
+M.subclasses["OathOfRedemption"] = {
+    parent = "Paladin",
+    levels = {
+        [13] = {
+            passives  = {},
+            selectors = "AddSpells(7d28003a-6742-5ca1-99c9-17384d1a4c98,OathSpells,,,AlwaysPrepared)",
+        },
+        [15] = {
+            passives  = { "OathOfRedemption_15_ProtectiveSpirit" },
+        },
+        [17] = {
+            passives  = {},
+            selectors = "AddSpells(0b188fc3-6b68-558c-bbca-df1e597ef38d,OathSpells,,,AlwaysPrepared)",
+        },
+        [20] = {
+            passives  = { "OathOfRedemption_20_EmissaryOfRedemption" },
+        },
+    },
+}
+
 M.subclasses["Oathbreaker"] = {
     parent = "Paladin",
     levels = {
@@ -2194,6 +2227,26 @@ M.subclasses["Oathbreaker"] = {
         [17] = {
             passives  = {},
             selectors = "AddSpells(3d9b8c00-8bcf-51b9-b729-9b519a3dcd49,OathSpells,,,AlwaysPrepared)",
+        },
+        [20] = {
+            passives  = { "Oathbreaker_20_DreadLord" },
+        },
+    },
+}
+
+M.subclasses["OathbreakerCopy"] = {
+    parent = "Paladin",
+    levels = {
+        [13] = {
+            passives  = {},
+            selectors = "AddSpells(4402d9f3-444c-5213-bce9-d6050c0eaccc,OathSpells,,,AlwaysPrepared)",
+        },
+        [15] = {
+            passives  = { "Oathbreaker_15_SupernaturalResistance" },
+        },
+        [17] = {
+            passives  = {},
+            selectors = "AddSpells(65aa1420-9754-50de-b50d-f27628c6198e,OathSpells,,,AlwaysPrepared)",
         },
         [20] = {
             passives  = { "Oathbreaker_20_DreadLord" },

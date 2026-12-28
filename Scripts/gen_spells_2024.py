@@ -88,7 +88,8 @@ G.spell("Teleportation_RaiseDead", "Raise Dead",
 for n in (4, 3, 2, 1):
     G.status(f"RAISE_DEAD_ORDEAL_{n}", "Back from the Dead", f"-{n} to D20 Tests. The penalty drops by 1 after each Long Rest.", {
         "Boosts": f"RollBonus(Attack,-{n});RollBonus(SavingThrow,-{n});RollBonus(SkillCheck,-{n});RollBonus(RawAbility,-{n})",
-        "OnRemoveFunctors": f"ApplyStatus(RAISE_DEAD_ORDEAL_{n - 1},100,-1)" if n > 1 else None, "StackId": "RAISE_DEAD_ORDEAL"},
+        "OnRemoveFunctors": f"ApplyStatus(RAISE_DEAD_ORDEAL_{n - 1},100,-1)" if n > 1 else None, "StackId": "RAISE_DEAD_ORDEAL",
+        "StatusPropertyFlags": "ApplyToDead"},
         icon="Spell_Necromancy_Revivify", comment="Removed by a Long Rest (no IgnoreResting); the next step replaces it.")
 
 # ---------------------------------------------------------------- Artificer 5th

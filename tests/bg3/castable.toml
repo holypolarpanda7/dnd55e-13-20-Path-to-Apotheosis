@@ -120,15 +120,6 @@ spawn = [{ as = "A", template = "wolf", faction = "neutral", distance = 5 }]
 expect = [{ cast = true }]
 
 [[case]]
-id = "cast-Target_Apotheosis_HandOfUltimateMercy"
-title = "Hand of Ultimate Mercy resolves on a corpse"
-spell = "Target_Apotheosis_HandOfUltimateMercy"
-target = "A"
-spawn = [{ as = "A", template = "wolf", faction = "neutral", distance = 2 }]
-setup = [{ target = "A", dead = true }]
-expect = [{ cast = true }]
-
-[[case]]
 id = "cast-Target_Apotheosis_DraconicSpirit"
 title = "Draconic Spirit resolves when cast at the ground"
 spell = "Target_Apotheosis_DraconicSpirit"

@@ -501,13 +501,13 @@ SPELLS = [
              "TooltipStatusApply": "ApplyStatus(APO_VENGEANCE_AURA,100,5)",
              "Icon": "Apo_Spell_StormOfVengeance",  # Icons/src (ComfyUI + BG3 icon LoRA, 2026-10-04)
          }),
-    dict(entry="Target_Apo_TrueResurrection", using="Target_Resurrection",
+    dict(entry="Target_Apo_TrueResurrection", using="Target_Resurrection", type="Teleportation",
          level=9, school="Necromancy", hid=9009, classes=["clr", "dru"],
          name="True Resurrection",
          desc="You restore a dead companion to life whole and unmarred: full hit points and a lingering blessing.",
          design="Resurrection at 100% HP plus 3-turn Bless - death undone without a scar.",
          fields={"Icon": "Apo_Spell_TrueResurrection", 
-             "SpellProperties": "Resurrect(100);ApplyStatus(BLESS,100,3)",
+             "OriginSpellProperties": "RegainHitPoints(1);Resurrect(100,100);RemoveStatus(SG_Condition);ApplyStatus(BLESS,100,3);ApplyStatus(RESURRECTING,100,1)",
          }),
     dict(entry="Target_Apo_Weird", using="Target_FlameStrike",
          level=9, school="Illusion", hid=9011, classes=["wlk", "wiz"],
@@ -718,7 +718,7 @@ def emit_spells() -> str:
         sptype = s["entry"].split("_", 1)[0]
         out.append(f'new entry "{s["entry"]}"')
         out.append('type "SpellData"')
-        out.append(f'data "SpellType" "{ {"Projectile": "Projectile", "Shout": "Shout", "Target": "Target", "Zone": "Zone"}[sptype] }"')
+        out.append(f'data "SpellType" "{s.get("type", sptype)}"')   # type: when the entry's name prefix isn't its spell type
         out.append(f'using "{s["using"]}"')
         out.append(f'data "Level" "{s["level"]}"')
         out.append(f'data "SpellSchool" "{s["school"]}"')

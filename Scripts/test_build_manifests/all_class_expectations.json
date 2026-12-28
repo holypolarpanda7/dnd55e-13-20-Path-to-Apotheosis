@@ -1073,6 +1073,7 @@
     "638b865a-87ba-485d-aa75-f8b219934c45": "ChoreographyCollege",
     "659446a1-0ee1-4ed9-9cdb-7f85a6048fca": "Samurai",
     "676f7e88-e51e-48b0-8bac-ec69cd1a031c": "MuscleWizard",
+    "689fba44-2b9a-4729-9ab3-635572216c25": "OathOfRedemption",
     "6a75d401-8aba-40d3-83aa-ae3bb1855448": "TwilightDomain",
     "6dec76d0-df22-411c-8a78-3d6fb843ae50": "NatureDomain",
     "6fb3831e-45d8-4b30-9714-6fe73988921b": "Oathbreaker",
@@ -1090,6 +1091,7 @@
     "886e988c-1d77-43ad-a0a9-f1e48c56d29b": "ClockworkSorcery",
     "89bacf1b-8f15-4972-ada7-bf59c7c78441": "TempestDomain",
     "8fb57960-eb92-48f5-b99d-ab36519e4d4f": "Hexblade",
+    "8fcd6b2a-c167-4865-84a9-30a10c064dd0": "ArcanaDomain",
     "926bed98-903f-45db-8df1-b8a57742c622": "ShadowDomain",
     "94def2b4-eabb-4da2-baae-6dc366e87d82": "BladeOfRadiance",
     "9b1afbf5-2133-4042-b39e-dfbade27a60b": "Artillerist",
@@ -1110,6 +1112,7 @@
     "b927a22a-d64b-48d6-bc7c-38c5f7f6a061": "DeathDomain",
     "b9ccf90e-b35b-4b73-b896-8ed2d32ae8c6": "WarDomain",
     "ba0844e2-726c-4e39-b6f7-c46733df19c4": "ArchitectOfRuin",
+    "bac7d141-5f49-43f6-bcdc-e45650ed4bc9": "OathbreakerCopy",
     "bebbfa54-1ad1-4459-b11b-8755e8633c5a": "DevourerGuild",
     "bf46d73f-d406-4cb8-9a1d-e6e758ca02c7": "Shadow",
     "bfad935f-cefd-4e18-bb9c-e052fcb0229e": "MindDomain",
@@ -1292,6 +1295,19 @@
       },
       "parent": "Rogue",
       "table_uuid": "d69b2fcd-c3e9-40c7-b857-23c9c5dcd668"
+    },
+    "ArcanaDomain": {
+      "levels": {
+        "17": {
+          "boosts": "",
+          "passives": [
+            "ArcanaDomain_17_MagicalMastery"
+          ],
+          "selectors": "SelectSpells(00160001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00170001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00180001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared);SelectSpells(00190001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared)"
+        }
+      },
+      "parent": "Cleric",
+      "table_uuid": "db686235-9aa5-4ab0-b471-5e33b3b94609"
     },
     "ArcaneArcher": {
       "levels": {
@@ -3074,6 +3090,36 @@
       "parent": "Paladin",
       "table_uuid": "86ae831e-aa1b-4f18-b3d2-6c60fc32ff3c"
     },
+    "OathOfRedemption": {
+      "levels": {
+        "13": {
+          "boosts": "",
+          "passives": [],
+          "selectors": "AddSpells(7d28003a-6742-5ca1-99c9-17384d1a4c98,OathSpells,,,AlwaysPrepared)"
+        },
+        "15": {
+          "boosts": "",
+          "passives": [
+            "OathOfRedemption_15_ProtectiveSpirit"
+          ],
+          "selectors": ""
+        },
+        "17": {
+          "boosts": "",
+          "passives": [],
+          "selectors": "AddSpells(0b188fc3-6b68-558c-bbca-df1e597ef38d,OathSpells,,,AlwaysPrepared)"
+        },
+        "20": {
+          "boosts": "",
+          "passives": [
+            "OathOfRedemption_20_EmissaryOfRedemption"
+          ],
+          "selectors": ""
+        }
+      },
+      "parent": "Paladin",
+      "table_uuid": "e733b1ef-3f7e-4c3f-9843-617c1cb4f8c6"
+    },
     "Oathbreaker": {
       "levels": {
         "13": {
@@ -3103,6 +3149,36 @@
       },
       "parent": "Paladin",
       "table_uuid": "f0d6f933-4532-463f-b378-a1e8b0164325"
+    },
+    "OathbreakerCopy": {
+      "levels": {
+        "13": {
+          "boosts": "",
+          "passives": [],
+          "selectors": "AddSpells(4402d9f3-444c-5213-bce9-d6050c0eaccc,OathSpells,,,AlwaysPrepared)"
+        },
+        "15": {
+          "boosts": "",
+          "passives": [
+            "Oathbreaker_15_SupernaturalResistance"
+          ],
+          "selectors": ""
+        },
+        "17": {
+          "boosts": "",
+          "passives": [],
+          "selectors": "AddSpells(65aa1420-9754-50de-b50d-f27628c6198e,OathSpells,,,AlwaysPrepared)"
+        },
+        "20": {
+          "boosts": "",
+          "passives": [
+            "Oathbreaker_20_DreadLord"
+          ],
+          "selectors": ""
+        }
+      },
+      "parent": "Paladin",
+      "table_uuid": "112380bd-fa2e-44a7-ac27-a21c10986423"
     },
     "OccultistGuild": {
       "levels": {

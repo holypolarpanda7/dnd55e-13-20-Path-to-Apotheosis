@@ -3,7 +3,7 @@
 dnd55e stops at level 12, so the last two rows of every Oath / Ranger / Artificer subclass spell table were never
 granted. Sources (the edition dnd55e follows for each subclass, matched by its level 3-9 rows):
   PHB 2024: Devotion, Glory, Ancients, Vengeance, Fey Wanderer, Gloom Stalker
-  XGE: Conquest   SCAG: Crown   TCoE: Watchers, Swarmkeeper   DMG 2014: Oathbreaker (dnd55e's level 9 matches it)
+  XGE: Conquest, Redemption   SCAG: Crown   TCoE: Watchers, Swarmkeeper   DMG 2014: Oathbreaker (dnd55e's level 9 matches it)
   UA 2025 Forgotten Realms: Noble Genies, Winter Walker   UA 2025 Horror: Hollow Warden
   TCoE / Eberron: Forge of the Artificer (same 13/17 rows): Alchemist, Armorer, Artillerist, Battle Smith
 Spells BG3 doesn't have (no base, dnd55e or Apotheosis version) are listed in MISSING and skipped.
@@ -28,6 +28,8 @@ SUBCLASSES = [
     ("Crown", "e3a25a7a-e793-4b99-9d4a-0fbc17fcc1ff", "Paladin", {13: ["Target_Banishment", "Target_GuardianOfFaith"], 17: ["Shout_CircleOfPower", "Target_Geas"]}),
     ("Watchers", "403102da-744a-4f16-b392-c1da7e9bbf2c", "Paladin", {13: ["Shout_AuraOfPurity", "Target_Banishment"], 17: ["Target_HoldMonster", "Target_Scrying"]}),
     ("Oathbreaker", "f0d6f933-4532-463f-b378-a1e8b0164325", "Paladin", {13: ["Target_Blight", "Target_Confusion"], 17: ["Target_Contagion", "Target_DominatePerson"]}),
+    ("OathbreakerCopy", "112380bd-fa2e-44a7-ac27-a21c10986423", "Paladin", {13: ["Target_Blight", "Target_Confusion"], 17: ["Target_Contagion", "Target_DominatePerson"]}),
+    ("OathOfRedemption", "e733b1ef-3f7e-4c3f-9843-617c1cb4f8c6", "Paladin", {13: ["Target_ResilientSphere", "Target_Stoneskin"], 17: ["Target_HoldMonster"]}),
     ("NobleGenie", "86ae831e-aa1b-4f18-b3d2-6c60fc32ff3c", "Paladin", {13: ["Target_ConjureElementals_Minor_Container", "Target_SummonElemental"], 17: ["Target_Smite_Banishing"]}),
     ("FeyWanderer", "4c844e73-f3c4-4490-9c65-d6d9f8007e8d", "Ranger", {13: ["Teleportation_DimensionDoor"], 17: []}),
     ("GloomStalker", "caa60bb8-8ca3-4871-b034-e10a6bc8ca29", "Ranger", {13: ["Target_Invisibility_Greater"], 17: ["Target_Seeming"]}),
@@ -42,6 +44,7 @@ SUBCLASSES = [
 MISSING = {  # in the source table but not in BG3 (base, dnd55e or Apotheosis) - documented gaps
     "Devotion": ["Commune (17)"], "Glory": ["Compulsion (13)", "Legend Lore (17)", "Yolande's Regal Presence (17)"],
     "Ancients": ["Commune with Nature (17)", "Tree Stride (17)"], "NobleGenie": ["Contact Other Plane (17)"],
+    "OathOfRedemption": ["Wall of Force (17)"],
     "FeyWanderer": ["Mislead (17)"], "HollowWarden": ["Hallucinatory Terrain (13)"],
     "Armorer": ["Passwall (17)", "Wall of Force (17)"], "Artillerist": ["Wall of Force (17)"],
 }

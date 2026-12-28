@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.14.0 - unreleased
+
+- Built against DnD 5.5e All-in-One BEYOND 4.16.0.0 (was 4.14.10.1). PTA's 7th- to 9th-level upcasts are regenerated on the new version.
+- Added: Oath of Redemption Paladin levels 13 to 20: oath spells at 13 and 17, Protective Spirit (15) and Emissary of Redemption (20).
+- Added: Arcana Domain Cleric level 17, Magical Mastery: choose one Wizard spell each of levels 6, 7, 8 and 9. They are always prepared.
+- Added: a Paladin who chooses Oathbreaker on the level-up screen now gets its features and spells of levels 13 to 20.
+- Fixed: Meteor Swarm hit the same creature once for every meteor. A creature in more than one area is now hit once: 20d6 Fire and 20d6 Bludgeoning damage, half on a success (#98). Thanks to the players who reported it.
+- Fixed: Greater Restoration potions and the restoration shrines didn't bring back spell slots of levels 7 to 9 or PTA's own resources (#99). Thanks to the player who reported it.
+- Fixed: Lifedrinker (Warlock) dealt no extra damage (#100). Thanks to the player who reported it.
+- Fixed: Eldritch Knight Improved War Magic (18) now follows the PHB 2024. In the Attack action you can replace two attacks with a level 1 or 2 spell that takes an action. After an attack, that spell costs no action; if you cast it first, you keep your other attacks (#101). Thanks to the player who reported it.
+- Fixed: Way of Mercy Hand of Ultimate Mercy (17), Resurrection, True Resurrection and Wish's revive couldn't bring back a dead companion (#102). They now work like Revivify: choose the companion, then the place where they rise. Thanks to the player who reported it.
+- Fixed: Spirit Shroud couldn't be cast with a higher-level slot (#103). Thanks to the player who reported it.
+- Fixed: Fiend Warlock Hurl Through Hell (14) now follows the PHB 2024. When you hit a creature with an attack roll, you are asked whether to use it. On a failed Charisma save the target takes 8d10 Psychic damage (unless it is a Fiend) and is gone until the end of your next turn. Once per Long Rest, or again for a Pact Magic slot (#104). Thanks to the player who reported it.
+- Fixed: a companion who left the party and came back could gain Experience again when the XP multiplier was above 1 (#96). Thanks to the player who reported it.
+- Fixed: Raise Dead and Resurrection never gave the -4 penalty to D20 Tests that drops by 1 after each Long Rest.
+
 ## v1.0.13.0 - 2026-11-29
 
 - Built against DnD 5.5e All-in-One BEYOND 4.14.10.1 (was 4.14.4.4). PTA's 7th- to 9th-level upcasts are regenerated, including the new Serpent Sting.

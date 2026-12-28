@@ -352,6 +352,45 @@ G.passive("Oathbreaker_20_DreadLord", "Dread Lord",
           icon="Spell_Evocation_Darkness")
 node(OATHBREAKER, "Oathbreaker", 15, "Oathbreaker_15_SupernaturalResistance")
 node(OATHBREAKER, "Oathbreaker", 20, "Oathbreaker_20_DreadLord")
+OATHBREAKER_PICK = "112380bd-fa2e-44a7-ac27-a21c10986423"   # dnd55e's copy that can be chosen at level 3 (4.16.0.0)
+node(OATHBREAKER_PICK, "OathbreakerCopy", 15, "Oathbreaker_15_SupernaturalResistance")
+node(OATHBREAKER_PICK, "OathbreakerCopy", 20, "Oathbreaker_20_DreadLord")
+
+# ---------------------------------------------------------------- Paladin: Oath of Redemption (XGE; dnd55e 4.16.0.0)
+REDEMPTION = "e733b1ef-3f7e-4c3f-9843-617c1cb4f8c6"
+# Hand of Ultimate Mercy (#102): healing in the spell itself is lost on a corpse (it rose with 1 HP), so SubclassFeatures.lua
+# applies the heal when the marked creature has risen.
+G.status("APO_ULTIMATE_MERCY", "Hand of Ultimate Mercy", None,
+         {"StatusPropertyFlags": "ApplyToDead;DisableOverhead;DisableCombatlog;DisablePortraitIndicator"})
+G.status("APO_ULTIMATE_MERCY_HEAL", "Hand of Ultimate Mercy", None,
+         {"OnApplyFunctors": "RegainHitPoints(4d10+WisdomModifier)",
+          "StatusPropertyFlags": "DisableOverhead;DisablePortraitIndicator"})
+G.passive("OathOfRedemption_15_ProtectiveSpirit", "Protective Spirit",
+          "When you end your turn in combat with fewer than half of your Hit Points and you aren't Incapacitated, you regain 1d6 + half your Paladin level Hit Points.",
+          {}, icon="PassiveFeature_Generic_Magical",
+          comment="the heal: SubclassFeatures.lua (end of your turn; half the Paladin level isn't available to stats).")
+G.status("APO_EMISSARY_FORFEIT", "Emissary of Redemption: forfeited",
+         "You attacked this creature, cast a spell on it or damaged it: Emissary of Redemption doesn't work against it until you finish a Long Rest.",
+         {"StackId": "APO_EMISSARY_FORFEIT", "StatusPropertyFlags": "IgnoreResting;DisableOverhead;DisableCombatlog"},
+         icon="PassiveFeature_Generic_Magical")
+G.status("APO_EMISSARY_REBUKED", "Emissary of Redemption", None, {
+    "StatusPropertyFlags": "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"})
+G.passive("OathOfRedemption_20_EmissaryOfRedemption", "Emissary of Redemption",
+          "You have Resistance to all damage dealt by other creatures, and a creature that hits you with an attack takes Radiant damage equal to half the damage you take from it. If you attack a creature, cast a spell on it or damage it by other means, neither benefit works against it until you finish a Long Rest.", {
+              "Boosts": ";".join(f"IF(not HasStatus('APO_EMISSARY_FORFEIT',context.Source)):Resistance({t},Resistant)" for t in ALL_TYPES),
+              "StatsFunctorContext": "OnAttacked",
+              "Conditions": "IsAttack() and HasDamageEffectFlag(DamageFlags.Hit) and not Self() and not HasStatus('APO_EMISSARY_FORFEIT',context.Source)",
+              "StatsFunctors": "ApplyStatus(SWAP,APO_EMISSARY_REBUKED,100,1);DealDamage(SWAP,DamageDone/2,Radiant,Magical,,0,,true,true)"},
+          icon="PassiveFeature_Generic_Magical", comment="SubclassFeatures.lua marks the creatures you act against (APO_EMISSARY_FORFEIT).")
+node(REDEMPTION, "OathOfRedemption", 15, "OathOfRedemption_15_ProtectiveSpirit")
+node(REDEMPTION, "OathOfRedemption", 20, "OathOfRedemption_20_EmissaryOfRedemption")
+
+# ---------------------------------------------------------------- Cleric: Arcana Domain (Arcana Unleashed; dnd55e 4.16.0.0)
+ARCANA = "db686235-9aa5-4ab0-b471-5e33b3b94609"
+G.passive("ArcanaDomain_17_MagicalMastery", "Magical Mastery",
+          "You learn four Wizard spells, one each of levels 6, 7, 8 and 9, and always have them prepared.", {}, icon=icon_of("ArcanaDomain_3_ModifyMagic"))
+node(ARCANA, "ArcanaDomain", 17, "ArcanaDomain_17_MagicalMastery",   # lists: SpellLists.lsx, ArcanaMastery_WizardL6-L9
+     selectors=";".join(f"SelectSpells(001{n}0001-aaaa-0001-0001-000000000001,1,0,,,,AlwaysPrepared)" for n in (6, 7, 8, 9)))
 
 # ---------------------------------------------------------------- Fighter: Cavalier (UA 2025 Subclasses Update)
 CAVALIER = "ef6183fe-474b-440b-bd03-6e5cecc7e001"
@@ -610,7 +649,7 @@ MYSTIC = "8514c075-f719-4540-a8c6-08b516a302d8"
 SORC3, SORC4 = "dcbaf2ae-1f45-453e-ab83-cd154f8277a4", "5fe40622-1d3e-4cc1-8d89-e66fe51d8c5c"
 G.passive("MysticArts_17_ImprovedMysticFightingStyle", "Improved Mystic Fighting Style",
           "When you cast a level 1 or 2 Sorcerer spell with your action on your turn, you can still make an attack as part of the Attack action (BG3's Improved War Magic).",
-          {}, using="EldritchKnight_ImprovedWarMagic", icon=icon_of("EldritchKnight_ImprovedWarMagic"))
+          {}, using="BattleMagic", icon="Apo_Feat_ImprovedWarMagic")
 node(MYSTIC, "MysticArts", 13, boosts="ActionResource(SpellSlot,2,3)", selectors=f"SelectSpells({SORC3},1,1)")
 node(MYSTIC, "MysticArts", 14, selectors=f"SelectSpells({SORC3},1,1)")
 node(MYSTIC, "MysticArts", 15, selectors=f"SelectSpells({SORC3},0,1)")

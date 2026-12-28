@@ -79,6 +79,7 @@ data "StatusType" "BOOST"
 data "StackId" "RAISE_DEAD_ORDEAL"
 data "Boosts" "RollBonus(Attack,-4);RollBonus(SavingThrow,-4);RollBonus(SkillCheck,-4);RollBonus(RawAbility,-4)"
 data "OnRemoveFunctors" "ApplyStatus(RAISE_DEAD_ORDEAL_3,100,-1)"
+data "StatusPropertyFlags" "ApplyToDead"
 
 // Removed by a Long Rest (no IgnoreResting); the next step replaces it.
 new entry "RAISE_DEAD_ORDEAL_3"
@@ -90,6 +91,7 @@ data "StatusType" "BOOST"
 data "StackId" "RAISE_DEAD_ORDEAL"
 data "Boosts" "RollBonus(Attack,-3);RollBonus(SavingThrow,-3);RollBonus(SkillCheck,-3);RollBonus(RawAbility,-3)"
 data "OnRemoveFunctors" "ApplyStatus(RAISE_DEAD_ORDEAL_2,100,-1)"
+data "StatusPropertyFlags" "ApplyToDead"
 
 // Removed by a Long Rest (no IgnoreResting); the next step replaces it.
 new entry "RAISE_DEAD_ORDEAL_2"
@@ -101,6 +103,7 @@ data "StatusType" "BOOST"
 data "StackId" "RAISE_DEAD_ORDEAL"
 data "Boosts" "RollBonus(Attack,-2);RollBonus(SavingThrow,-2);RollBonus(SkillCheck,-2);RollBonus(RawAbility,-2)"
 data "OnRemoveFunctors" "ApplyStatus(RAISE_DEAD_ORDEAL_1,100,-1)"
+data "StatusPropertyFlags" "ApplyToDead"
 
 // Removed by a Long Rest (no IgnoreResting); the next step replaces it.
 new entry "RAISE_DEAD_ORDEAL_1"
@@ -111,6 +114,7 @@ data "Icon" "Spell_Necromancy_Revivify"
 data "StatusType" "BOOST"
 data "StackId" "RAISE_DEAD_ORDEAL"
 data "Boosts" "RollBonus(Attack,-1);RollBonus(SavingThrow,-1);RollBonus(SkillCheck,-1);RollBonus(RawAbility,-1)"
+data "StatusPropertyFlags" "ApplyToDead"
 
 new entry "SKILL_EMPOWERMENT_ACROBATICS"
 type "StatusData"
