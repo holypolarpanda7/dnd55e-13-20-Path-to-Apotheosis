@@ -405,6 +405,15 @@ RETIRED_PASSIVES = ["FourElements_17_ElementalEpitome", "Rogue_SubtleStrikes", "
 RETIRED_SPELLS = ["Shout_Apotheosis_CleansingTouch", "Shout_Apotheosis_InspiringSurge"]
 
 
+# Multiclass half casters round up (PHB 2024). dnd55e's MulticlassSpellSlotFix adds the slots the engine's rounding loses, up to
+# caster level 12: continue it with the 13-20 table (Paladin 1 / Wizard 12 = caster level 13 had no level 7 slot, 2026-12-28).
+from gen_multiclass_slots import SLOTS as MULTICLASS_SLOTS  # noqa: E402
+dnd_override("MulticlassSpellSlotFix", "PassiveData", {
+    "Boosts": dnd("MulticlassSpellSlotFix", "Boosts").rstrip(";") + ";"
+              + ";".join(f"IF(HalfCasterSlotFix({n})):ActionResource(SpellSlot,1,{lv})" for n, lv in MULTICLASS_SLOTS.items())},
+             "half-caster rounding for caster levels 13-20")
+
+
 def write():
     drop_entries("Passive.txt", RETIRED_PASSIVES)
     drop_entries("Spell_Shout.txt", RETIRED_SPELLS)
