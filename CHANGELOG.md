@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.14.0 - 2026-12-28
+
+- Spellcrux 7-9 and Aura of the Guardian cases (pass in game 2026-12-28); mod pages: DnD 5.5e 4.16.0.0 (2026-12-28)
+- College of Fools 14 Last Laugh; Deflect Energy per PHB 2024 (2026-12-28)
+- Multiclass half casters: continue dnd55e's slot rounding fix for caster levels 13-20 (2026-12-28)
+- Fix the Nexus reports of December 2026 (2026-12-28)
+- Spell Mastery: keep the stats' block instead of reapplying it (for #95) (2026-12-28)
+- Spell Mastery's selection closes from the stats, without Script Extender (for #95) (2026-12-28)
+- Build on dnd55e 4.16.0.0; fix the reports #96 and #98-#104; Redemption, Arcana and Oathbreaker 13-20 (2026-12-28)
+- nexus/page.toml: version 1.0.13.0 (#93) (2026-11-29)
+
 ## v1.0.14.0 - unreleased
 
 - Needs DnD 5.5e All-in-One BEYOND 4.16.0.0 or later (was 4.14.10.1). PTA's 7th- to 9th-level upcasts are regenerated on the new version.
