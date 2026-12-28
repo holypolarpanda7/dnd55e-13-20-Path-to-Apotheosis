@@ -197,13 +197,31 @@ wait = 5
 expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_THE_SENTINEL_30"] }, { target = "A", status_present = ["AURA_OF_THE_SENTINEL_BUFF"] }]
 
 [[case]]
+id = "n-spellcrux-level-7"
+title = "Nexus 2026-12-11: the Spellcrux Amulet's menu restores a level 7 slot"
+setup = [{ target = "host", boost = "UnlockSpell(Shout_MAG_SpellSlotRestoration)" }, { target = "host", resource = "SpellSlot", level = 7, amount = 0 }]
+spell = "Shout_MAG_SpellSlotRestoration_7"
+mode = "script"
+expect = [{ cast = true }, { resource = "SpellSlot", level = 7, amount_change = 1 }]
+notes = "Run on a level 17+ full caster."
+
+[[case]]
+id = "n-spellcrux-level-8"
+title = "Nexus 2026-12-11: the Spellcrux Amulet's menu restores a level 8 slot"
+setup = [{ target = "host", boost = "UnlockSpell(Shout_MAG_SpellSlotRestoration)" }, { target = "host", resource = "SpellSlot", level = 8, amount = 0 }]
+spell = "Shout_MAG_SpellSlotRestoration_8"
+mode = "script"
+expect = [{ cast = true }, { resource = "SpellSlot", level = 8, amount_change = 1 }]
+notes = "Run on a level 17+ full caster."
+
+[[case]]
 id = "n-spellcrux-level-9"
 title = "Nexus 2026-12-11: the Spellcrux Amulet's menu restores a level 9 slot"
-setup = [{ target = "host", boost = "UnlockSpell(Shout_MAG_SpellSlotRestoration)" }]
+setup = [{ target = "host", boost = "UnlockSpell(Shout_MAG_SpellSlotRestoration)" }, { target = "host", resource = "SpellSlot", level = 9, amount = 0 }]
 spell = "Shout_MAG_SpellSlotRestoration_9"
 mode = "script"
-expect = [{ cast = true }]
-notes = "Run on a level 17+ full caster with its level 9 slot spent; the slot count is read by hand."
+expect = [{ cast = true }, { resource = "SpellSlot", level = 9, amount_change = 1 }]
+notes = "Run on a level 17+ full caster."
 
 [[case]]
 id = "n-elemental-epitome-strike"
@@ -353,3 +371,19 @@ ai_rounds = 2
 spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
 setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
 expect = [{ cast_only = "A" }, { target = "host", status_applied = ["INTERRUPT_DEFLECT_MISSILES_HIT"] }]
+
+# --- Aura Expansion on Aura of the Guardian (a reaction, not an aura status) - run on "paladin-oathofredemption L20"
+[[case]]
+id = "n-aura-expansion-guardian"
+title = "Aura Expansion: Aura of the Guardian protects an ally 7 m away"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+target = "B"
+reactions = ["Interrupt_AuraOfTheGuardian_30"]
+sanctuary = false
+ai_rounds = 4
+spawn = [{ as = "B", template = "wolf", faction = "friendly", hp = 300, distance = 7 }, { as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 8.5 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "B", status_applied = ["AURA_OF_THE_GUARDIAN_30"] }]
+notes = "On the L15 save (no Aura Expansion yet) this must FAIL: the ally is out of the 10 foot range."

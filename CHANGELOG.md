@@ -2,7 +2,7 @@
 
 ## v1.0.14.0 - unreleased
 
-- Built against DnD 5.5e All-in-One BEYOND 4.16.0.0 (was 4.14.10.1). PTA's 7th- to 9th-level upcasts are regenerated on the new version.
+- Needs DnD 5.5e All-in-One BEYOND 4.16.0.0 or later (was 4.14.10.1). PTA's 7th- to 9th-level upcasts are regenerated on the new version.
 - Added: Oath of Redemption Paladin levels 13 to 20: oath spells at 13 and 17, Protective Spirit (15) and Emissary of Redemption (20).
 - Added: Arcana Domain Cleric level 17, Magical Mastery: choose one Wizard spell each of levels 6, 7, 8 and 9. They are always prepared.
 - Added: College of Fools Bard level 14, Last Laugh.
