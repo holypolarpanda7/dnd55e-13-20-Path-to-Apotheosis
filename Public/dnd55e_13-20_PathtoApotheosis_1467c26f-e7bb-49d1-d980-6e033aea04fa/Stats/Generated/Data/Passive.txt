@@ -229,7 +229,6 @@ data "DisplayName" "hc8e9f0a100000000000000000000017"
 data "Description" "hc8e9f0a200000000000000000000018"
 data "Icon" "PassiveFeature_DeflectMissiles"
 data "Properties" "Highlighted"
-data "Boosts" "Resistance(Acid,Resistant);Resistance(Cold,Resistant);Resistance(Fire,Resistant);Resistance(Lightning,Resistant);Resistance(Thunder,Resistant)"
 
 new entry "Monk_SuperiorDefense"
 type "PassiveData"

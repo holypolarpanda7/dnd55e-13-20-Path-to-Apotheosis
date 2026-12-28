@@ -149,6 +149,47 @@ G.passive("UndeadPatron_14_SuperiorDread", "Superior Dread",
           icon="Spell_Necromancy_VampiricTouch")
 node(UNDEAD, "UndeadPatron", 14, "UndeadPatron_14_SuperiorDread")
 
+# ================================================================ Bard: College of Fools (Grim Hollow Player's Guide 2024)
+# Last Laugh: the reaction is offered after a hit that leaves you Bloodied (OnCastHit, like Hellish Rebuke), so damage without a
+# hit (surfaces, damage over time) doesn't offer it. The three dice prompts share a Stack: one per hit.
+FOOLS = "e00ce21a-c5ba-4897-91ea-c76bd72972af"
+LAUGH_ICON = "Spell_Enchantment_Tasha'sHideousLaughter"
+LAUGH_HIT = ("IsAbleToReact(context.Observer) and Self(context.Target,context.Observer) and not Self(context.Source,context.Observer) "
+             "and HasDamageEffectFlag(DamageFlags.Hit) and not AnyEntityIsItem()")
+G.passive("Fools_14_LastLaugh", "Last Laugh",
+          "When a hit leaves you Bloodied, or damages you while you are Bloodied, you can use your Reaction to regain all your Bardic "
+          "Inspiration. For 1 minute you have Resistance to all damage, and when a creature within 60 feet hits you with an attack roll "
+          "you can expend up to three Bardic Inspiration dice: it makes a Charisma saving throw or takes Psychic damage equal to the "
+          "dice rolled plus your Charisma modifier. Once per Long Rest.",
+          {"Boosts": "UnlockInterrupt(Interrupt_Fools_LastLaugh);" + limited(
+              "FoolsLastLaugh", "Last Laugh", "Regain all Bardic Inspiration and laugh off damage for 1 minute. Returns on a Long Rest.", "Rest")},
+          icon=LAUGH_ICON)
+G.interrupt("Interrupt_Fools_LastLaugh", "Last Laugh",
+            "Regain all your Bardic Inspiration. For 1 minute you have Resistance to all damage and can expend dice to hurt creatures that hit you.", {
+                "InterruptContext": "OnCastHit", "InterruptContextScope": "Self", "Container": "YesNoDecision",
+                "Conditions": f"{LAUGH_HIT} and HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50,context.Observer)",
+                "Properties": "RestoreResource(OBSERVER_OBSERVER,BardicInspiration,100%,0);ApplyStatus(OBSERVER_OBSERVER,APO_LAST_LAUGH,100,10)",
+                "Cost": "ReactionActionPoint:1;FoolsLastLaugh:1", "InterruptDefaultValue": "Ask;Enabled"}, icon=LAUGH_ICON)
+G.status("APO_LAST_LAUGH", "Last Laugh",
+         "Resistance to all damage. When a creature within 60 feet hits you with an attack roll, you can expend up to three Bardic "
+         "Inspiration dice to deal Psychic damage to it.",
+         {"StackId": "APO_LAST_LAUGH", "StatusGroups": "SG_RemoveOnRespec", "Boosts": "Resistance(All,Resistant);"
+          + ";".join(f"UnlockInterrupt(Interrupt_Fools_LastLaugh_{n})" for n in (1, 2, 3))}, icon=LAUGH_ICON)
+for n, word in ((1, "one die"), (2, "two dice"), (3, "three dice")):
+    G.status(f"APO_LAST_LAUGH_SAVE_{n}", "Last Laugh", None, {
+        "OnApplyRoll": "not SavingThrow(Ability.Charisma, SourceSpellDC())",
+        "OnApplySuccess": "DealDamage(" + "+".join(["LevelMapValue(BardicInspiration)"] * n) + "+CharismaModifier,Psychic,Magical)",
+        "StatusPropertyFlags": "DisableOverhead;DisablePortraitIndicator"})
+    G.interrupt(f"Interrupt_Fools_LastLaugh_{n}", f"Last Laugh ({word})",
+                f"Expend {n} Bardic Inspiration: the creature that hit you makes a Charisma saving throw or takes Psychic damage equal to {word} plus "
+                "your Charisma modifier.", {
+                    "InterruptContext": "OnCastHit", "InterruptContextScope": "Self", "Container": "YesNoDecision",
+                    "Conditions": f"{LAUGH_HIT.replace('IsAbleToReact(context.Observer) and ', '')} and IsAttack() and "
+                                  "not DistanceToEntityGreaterThan(18,context.ObserverPosition,context.Source)",
+                    "Properties": f"ApplyStatus(OBSERVER_SOURCE,APO_LAST_LAUGH_SAVE_{n},100,0)",
+                    "Cost": f"BardicInspiration:{n}", "Stack": "ApoLastLaugh", "InterruptDefaultValue": "Ask;Enabled"}, icon=LAUGH_ICON)
+node(FOOLS, "FoolsCollege", 14, "Fools_14_LastLaugh")
+
 # ================================================================ Bard: College of Spirits (UA 2025 Horror)
 SPIRITS = "3669d6ce-d951-4491-8c23-fe2fa922357c"
 SPIRIT_NAMES = ["Beloved", "Sharpshooter", "Avenger", "Renegade", "Fortune Teller", "Wayfarer", "Trickster", "Shade",

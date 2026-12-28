@@ -265,3 +265,91 @@ target = "A"
 spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 9 }]
 expect = [{ cast = true }, { resource = "SpellSlot", level = 7, change = -1 }]
 notes = "Run on wiz-evoker L20."
+
+# --- College of Fools 14 Last Laugh (Grim Hollow Player's Guide 2024) - run on "bard-foolscollege L15"
+[[case]]
+id = "fools-14-last-laugh"
+title = "Last Laugh: a hit while Bloodied refills Bardic Inspiration and starts the laugh"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_Fools_LastLaugh"]
+ai_rounds = 4
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "host", hp = 150 }, { target = "host", resource = "BardicInspiration", amount = 0 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", status_applied = ["APO_LAST_LAUGH"] }, { resource = "BardicInspiration", level = 0, amount_change = 5 }, { resource = "FoolsLastLaugh", level = 0, amount_change = -1 }]
+
+[[case]]
+id = "fools-14-last-laugh-healthy"
+title = "Last Laugh isn't offered above half Hit Points"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_Fools_LastLaugh"]
+ai_rounds = 1
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", max_hp = 300 }, { target = "host", hp = "full" }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", status_absent = ["APO_LAST_LAUGH"] }]
+
+[[case]]
+id = "fools-14-last-laugh-dice"
+title = "Last Laugh: three dice against the creature that hit you (failed Charisma save, Psychic damage)"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_Fools_LastLaugh_3"]
+ai_rounds = 1
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", max_hp = 300 }, { target = "host", status = "APO_LAST_LAUGH", turns = 10 }, { target = "A", boost = "RollBonus(Attack,30)" }, { target = "A", boost = "AbilityFailedSavingThrow(Charisma)" }]
+expect = [{ cast_only = "A" }, { target = "A", damage_type = "Psychic" }, { resource = "BardicInspiration", level = 0, amount_change = -3 }]
+
+# --- Monk 13 Deflect Energy (PHB 2024) - run on "monk-sunsoul L18"
+[[case]]
+id = "monk-13-deflect-energy"
+title = "Deflect Energy: Deflect Attacks works on a spell attack (Fire Bolt)"
+mode = "ai"
+spell = "Projectile_FireBolt"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_55_DeflectMissiles"]
+ai_rounds = 2
+spawn = [{ as = "A", template = "52540830-11e2-4f7a-9647-f2b84aa3d7d7", faction = "hostile", hp = 300, distance = 6 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", status_applied = ["INTERRUPT_DEFLECT_MISSILES_HIT"] }]
+notes = "The Hobgoblin Devastator knows Fire Bolt natively (reactions don't fire on script-added spells)."
+
+[[case]]
+id = "monk-13-deflect-energy-control"
+title = "Without Deflect Energy a spell attack can't be deflected (the level 3 feature)"
+mode = "ai"
+spell = "Projectile_FireBolt"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_55_DeflectMissiles"]
+ai_rounds = 1
+spawn = [{ as = "A", template = "52540830-11e2-4f7a-9647-f2b84aa3d7d7", faction = "hostile", hp = 300, distance = 6 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", hp_change = [-60, -1] }]
+notes = "Run on a Monk of level 3-12, e.g. monk-sunsoul L10."
+
+[[case]]
+id = "monk-3-deflect-attacks-bite"
+title = "Deflect Attacks still works on a weapon attack"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_55_DeflectMissiles"]
+ai_rounds = 2
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", status_applied = ["INTERRUPT_DEFLECT_MISSILES_HIT"] }]

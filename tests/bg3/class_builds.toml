@@ -1099,3 +1099,11 @@ title = "Paladin - OathOfRedemption, levels 2-20"
 subclass = "OathOfRedemption"
 from = "paladin-base"
 levels = [2, 20]
+
+[[build]]
+id = "bard-foolscollege"
+class = "Bard"
+title = "Bard - FoolsCollege, levels 2-20"
+subclass = "FoolsCollege"
+from = "bard-base"
+levels = [2, 20]

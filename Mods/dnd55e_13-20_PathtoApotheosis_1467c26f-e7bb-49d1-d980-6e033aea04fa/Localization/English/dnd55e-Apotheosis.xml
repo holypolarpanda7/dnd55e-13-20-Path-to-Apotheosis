@@ -23,7 +23,7 @@
   <content contentuid="hb7d8e9f000000000000000000000015" version="1">Primal Champion</content>
   <content contentuid="hb7d8e9f100000000000000000000016" version="1">You embody primal power. Your Strength and Constitution scores increase by 4, to a maximum of 25.</content>
   <content contentuid="hc8e9f0a100000000000000000000017" version="1">Deflect Energy</content>
-  <content contentuid="hc8e9f0a200000000000000000000018" version="1">Your mastery of deflecting attacks hardens you against energy. You gain Resistance to Acid, Cold, Fire, Lightning, and Thunder damage.</content>
+  <content contentuid="hc8e9f0a200000000000000000000018" version="1">You can use Deflect Attacks, and redirect the attack, against attacks that deal any damage type, including spell attacks.</content>
   <content contentuid="hd9f0a1b200000000000000000000019" version="1">Perfect Focus</content>
   <content contentuid="hd9f0a1b30000000000000000000001a" version="1">Your focus runs deep. Your Ki reserves increase by 2 Ki Points.</content>
   <content contentuid="he0a1b2c30000000000000000000001b" version="1">Superior Defense</content>
@@ -4902,4 +4902,21 @@
   <content contentuid="hf547e64cf6d458dba284358f994febed" version="1">Resistance to Lightning damage. At the start of each of your turns it changes to the element chosen for your Elemental Strikes.</content>
   <content contentuid="h3f5de988ebc550f38e5dcb2c82e3ac88" version="1">Elemental Epitome: Thunder</content>
   <content contentuid="hf2142f5474ed54fda78b234ba3ea26bc" version="1">Resistance to Thunder damage. At the start of each of your turns it changes to the element chosen for your Elemental Strikes.</content>
+  <content contentuid="h03ecdea96d5f565d9c639cb45dd8872d" version="1">Last Laugh</content>
+  <content contentuid="h673fe3bbd89758a898a5afd351419091" version="1">Regain all Bardic Inspiration and laugh off damage for 1 minute. Returns on a Long Rest.</content>
+  <content contentuid="hf3feacf361e952518ddf8f006bb9a988" version="1">Last Laugh</content>
+  <content contentuid="h7c45ff7c995c5e34a5d2e7aafe7acb71" version="1">When a hit leaves you Bloodied, or damages you while you are Bloodied, you can use your Reaction to regain all your Bardic Inspiration. For 1 minute you have Resistance to all damage, and when a creature within 60 feet hits you with an attack roll you can expend up to three Bardic Inspiration dice: it makes a Charisma saving throw or takes Psychic damage equal to the dice rolled plus your Charisma modifier. Once per Long Rest.</content>
+  <content contentuid="h9f0f3ec8f01c5ec8b29310fa6f6a850c" version="1">Last Laugh</content>
+  <content contentuid="had755fc2fbdc554ba04f875517397492" version="1">Regain all your Bardic Inspiration. For 1 minute you have Resistance to all damage and can expend dice to hurt creatures that hit you.</content>
+  <content contentuid="h7d89fb87ba615f16b9f0688a2177a86e" version="1">Last Laugh</content>
+  <content contentuid="h3279a92681eb5a9d9765b6fc83e07ec7" version="1">Resistance to all damage. When a creature within 60 feet hits you with an attack roll, you can expend up to three Bardic Inspiration dice to deal Psychic damage to it.</content>
+  <content contentuid="hbcbb32bc5a9d57828ef082e41e86bbeb" version="1">Last Laugh</content>
+  <content contentuid="h31856f2ea8bc544bab93d74d3319cda3" version="1">Last Laugh (one die)</content>
+  <content contentuid="hd5095d7b7f0c53a099d05ee5795e6f04" version="1">Expend 1 Bardic Inspiration: the creature that hit you makes a Charisma saving throw or takes Psychic damage equal to one die plus your Charisma modifier.</content>
+  <content contentuid="hbffc1c34171d5816b93fc1c12c873cd0" version="1">Last Laugh</content>
+  <content contentuid="h1a5cb445c0b358728a5c3ae2ebd7f977" version="1">Last Laugh (two dice)</content>
+  <content contentuid="h333856b5da915273b43d4180f5f89fa5" version="1">Expend 2 Bardic Inspiration: the creature that hit you makes a Charisma saving throw or takes Psychic damage equal to two dice plus your Charisma modifier.</content>
+  <content contentuid="h1b4156d2052a5ab7b7213f6296017d62" version="1">Last Laugh</content>
+  <content contentuid="hc66b829ac8925b469b0360ed69ccb96b" version="1">Last Laugh (three dice)</content>
+  <content contentuid="h03a5cc2f5f715c228fc677babd8760b9" version="1">Expend 3 Bardic Inspiration: the creature that hit you makes a Charisma saving throw or takes Psychic damage equal to three dice plus your Charisma modifier.</content>
 </contentList>

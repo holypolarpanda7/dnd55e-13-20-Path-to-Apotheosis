@@ -3487,6 +3487,14 @@
                 </node>
                 <node id="Progression">
                     <attribute id="Level" type="uint8" value="14"/>
+                    <attribute id="Name" type="LSString" value="FoolsCollege"/>
+                    <attribute id="PassivesAdded" type="LSString" value="Fools_14_LastLaugh"/>
+                    <attribute id="ProgressionType" type="uint8" value="1"/>
+                    <attribute id="TableUUID" type="guid" value="e00ce21a-c5ba-4897-91ea-c76bd72972af"/>
+                    <attribute id="UUID" type="guid" value="e3b78d9e-9446-5b0f-b687-ce78edf3527e"/>
+                </node>
+                <node id="Progression">
+                    <attribute id="Level" type="uint8" value="14"/>
                     <attribute id="Name" type="LSString" value="SpiritsCollege"/>
                     <attribute id="PassivesAdded" type="LSString" value="Spirits_14_MysticalConnection"/>
                     <attribute id="ProgressionType" type="uint8" value="1"/>

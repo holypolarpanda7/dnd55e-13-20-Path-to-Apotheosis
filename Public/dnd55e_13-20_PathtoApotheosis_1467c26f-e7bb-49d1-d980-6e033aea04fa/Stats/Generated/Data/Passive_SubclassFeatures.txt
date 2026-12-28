@@ -72,6 +72,14 @@ data "StatsFunctorContext" "OnDamage"
 data "Conditions" "HasStatus('FORM_OF_DREAD',context.Source) and HasDamageDoneForType(DamageType.Necrotic)"
 data "StatsFunctors" "ApplyStatus(SELF,APO_VITALITY_SIPHON,100,0)"
 
+new entry "Fools_14_LastLaugh"
+type "PassiveData"
+data "DisplayName" "hf3feacf361e952518ddf8f006bb9a988"
+data "Description" "h7c45ff7c995c5e34a5d2e7aafe7acb71"
+data "Icon" "Spell_Enchantment_Tasha'sHideousLaughter"
+data "Properties" "Highlighted"
+data "Boosts" "UnlockInterrupt(Interrupt_Fools_LastLaugh);ActionResource(FoolsLastLaugh,1,0)"
+
 // SubclassFeatures.lua rolls the second spirit (the die dnd55e uses, d12 from Bard 15) and, on a switch, removes only the spirit just rolled (#77).
 new entry "Spirits_14_MysticalConnection"
 type "PassiveData"

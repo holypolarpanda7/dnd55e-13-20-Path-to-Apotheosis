@@ -59,6 +59,7 @@ ALIASES = {
 MEMORY = {
     ("Barbarian", "Path of Wild Magic"): ("Tasha's Cauldron of Everything", {14: ["Controlled Surge"]}),
     ("Barbarian", "Shadow Gnawer"): ("Book of Ebon Tides (Open Design 2022)", {14: ["Corrosive Haze"]}),
+    ("Bard", "College of Fools"): ("Grim Hollow Player's Guide 2024", {14: ["Last Laugh"]}),
     ("Cleric", "Death Domain"): ("Dungeon Master's Guide 2014", {17: ["Improved Reaper"]}),
     ("Cleric", "Nature Domain"): ("Player's Handbook 2014", {17: ["Master of Nature"]}),
     ("Cleric", "Tempest Domain"): ("Player's Handbook 2014", {17: ["Stormborn"]}),
@@ -301,6 +302,10 @@ def main():
     open(os.path.join(OUT, "local", "subclasses.toml"), "w", encoding="utf-8", newline="\n").write("\n".join(out))
     al = ["# Mod subclass (ClassDescription Name) -> the rules subclass name, where they differ. Scripts/gen_subclass_rules.py", "",
           "[subclass]"] + [f"{k} = {json.dumps(v[1])}" for k, v in sorted(ALIASES.items())]
+    old = open(os.path.join(OUT, "aliases.toml"), encoding="utf-8").read() if os.path.exists(os.path.join(OUT, "aliases.toml")) else ""
+    hand = old.find("# Rules feature name ->")          # the hand-kept [feature] section after the generated one stays
+    if hand >= 0:
+        al += ["", old[hand:].rstrip("\n")]
     open(os.path.join(OUT, "aliases.toml"), "w", encoding="utf-8", newline="\n").write("\n".join(al) + "\n")
     print(f"{len(rows)} subclass features 13-20: {report}")
 

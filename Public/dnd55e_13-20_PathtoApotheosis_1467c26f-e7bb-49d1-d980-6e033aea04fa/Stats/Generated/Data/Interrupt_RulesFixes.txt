@@ -99,3 +99,15 @@ new entry "Interrupt_AuraOfTheGuardian_30"
 type "InterruptData"
 using "Interrupt_AuraOfTheGuardian_30"
 data "Conditions" "IsAbleToReact(context.Observer) and Ally(context.Target,context.Observer) and not Self(context.Target,context.Observer) and not Dead(context.Target) and (not DistanceToEntityGreaterThan(3, context.ObserverPosition, context.Target) or (HasPassive('Paladin_Aura30ft',context.Observer) and not DistanceToEntityGreaterThan(9, context.ObserverPosition, context.Target))) and not AnyEntityIsItem();"
+
+// Monk 13 Deflect Energy
+new entry "Interrupt_55_DeflectMissiles"
+type "InterruptData"
+using "Interrupt_55_DeflectMissiles"
+data "Conditions" "IsAbleToReact(context.Observer) and Self(context.Target,context.Observer) and IsAttack() and (not IsSpellAttack() or HasPassive('Monk_DeflectEnergy',context.Observer)) and not HasStatus('SG_Polymorph_BeastShape') and not AnyEntityIsItem();"
+
+// Monk 13 Deflect Energy
+new entry "Interrupt_55_DeflectMissiles_Return"
+type "InterruptData"
+using "Interrupt_55_DeflectMissiles_Return"
+data "Conditions" "IsAbleToReact(context.Observer) and Self(context.Target,context.Observer) and (IsAttackType(AttackType.MeleeWeaponAttack) or IsAttackType(AttackType.RangedWeaponAttack) or IsAttackType(AttackType.MeleeUnarmedAttack) or IsAttackType(AttackType.RangedUnarmedAttack) or (IsSpellAttack() and HasPassive('Monk_DeflectEnergy',context.Observer))) and not (IsCriticalMiss() or IsMiss()) and HasActionResource('DeflectMissiles_Charge', 1, 0, false, false, context.Observer) and not AnyEntityIsItem();"

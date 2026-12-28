@@ -405,6 +405,21 @@ RETIRED_PASSIVES = ["FourElements_17_ElementalEpitome", "Rogue_SubtleStrikes", "
 RETIRED_SPELLS = ["Shout_Apotheosis_CleansingTouch", "Shout_Apotheosis_InspiringSurge"]
 
 
+# Monk 13 Deflect Energy (PHB 2024): Deflect Attacks works against attacks of any damage type. dnd55e's Deflect Attacks leaves
+# out spell attacks; the passive (Passive.txt) is the marker that lets them in, for the reduction and for the redirection.
+DEFLECT_ENERGY = "HasPassive('Monk_DeflectEnergy',context.Observer)"
+
+
+def swap_condition(entry, old, new, comment):
+    cond = dnd(entry, "Conditions")
+    assert cond and cond.count(old) == 1, f"{entry}: dnd55e changed its Conditions, review: {cond}"
+    dnd_override(entry, "InterruptData", {"Conditions": cond.replace(old, new)}, comment)
+
+
+swap_condition("Interrupt_55_DeflectMissiles", "not IsSpellAttack()", f"(not IsSpellAttack() or {DEFLECT_ENERGY})", "Monk 13 Deflect Energy")
+swap_condition("Interrupt_55_DeflectMissiles_Return", "IsAttackType(AttackType.RangedUnarmedAttack))",
+               f"IsAttackType(AttackType.RangedUnarmedAttack) or (IsSpellAttack() and {DEFLECT_ENERGY}))", "Monk 13 Deflect Energy")
+
 # Multiclass half casters round up (PHB 2024). dnd55e's MulticlassSpellSlotFix adds the slots the engine's rounding loses, up to
 # caster level 12: continue it with the 13-20 table (Paladin 1 / Wizard 12 = caster level 13 had no level 7 slot, 2026-12-28).
 from gen_multiclass_slots import SLOTS as MULTICLASS_SLOTS  # noqa: E402
