@@ -23,7 +23,7 @@
   <content contentuid="hb7d8e9f000000000000000000000015" version="1">Primal Champion</content>
   <content contentuid="hb7d8e9f100000000000000000000016" version="1">You embody primal power. Your Strength and Constitution scores increase by 4, to a maximum of 25.</content>
   <content contentuid="hc8e9f0a100000000000000000000017" version="1">Deflect Energy</content>
-  <content contentuid="hc8e9f0a200000000000000000000018" version="1">Your mastery of deflecting attacks hardens you against energy. You gain Resistance to Acid, Cold, Fire, Lightning, and Thunder damage.</content>
+  <content contentuid="hc8e9f0a200000000000000000000018" version="1">You can use Deflect Attacks, and redirect the attack, against attacks that deal any damage type, including spell attacks.</content>
   <content contentuid="hd9f0a1b200000000000000000000019" version="1">Perfect Focus</content>
   <content contentuid="hd9f0a1b30000000000000000000001a" version="1">Your focus runs deep. Your Ki reserves increase by 2 Ki Points.</content>
   <content contentuid="he0a1b2c30000000000000000000001b" version="1">Superior Defense</content>
@@ -41,7 +41,7 @@
   <content contentuid="he6a7b8c900000000000000000000027" version="1">Aura Expansion (30 ft)</content>
   <content contentuid="he6a7b8ca00000000000000000000028" version="1">Your paladin auras now extend to 30 feet instead of 10 feet.</content>
   <content contentuid="hf7b8c9d000000000000000000000029" version="2">Aura Expansion</content>
-  <content contentuid="hf7b8c9d10000000000000000000002a" version="2">Your Aura of Protection is now a 30-foot (9m) Emanation. Your Aura of Courage expands to match.</content>
+  <content contentuid="hf7b8c9d10000000000000000000002a" version="2">The aura around you grows from 10 feet to 30 feet: Aura of Protection, Aura of Courage and the aura of your Sacred Oath.</content>
   <content contentuid="ha8c9d0e10000000000000000000002b" version="1">Relentless Hunter</content>
   <content contentuid="ha8c9d0e20000000000000000000002c" version="1">You gain a bonus to Initiative rolls and cannot be surprised while conscious.</content>
   <content contentuid="hb9d0e1f20000000000000000000002d" version="1">Feral Senses</content>
@@ -190,7 +190,7 @@
   <content contentuid="ha0c1d2e3c00000000000000000000bb" version="1">Elemental Epitome</content>
   <content contentuid="ha0c1d2e4c00000000000000000000bc" version="1">You have achieved mastery over the elements. Your Ki reserves increase by 3 Ki Points, and your spells deal additional damage equal to your Wisdom modifier.</content>
   <content contentuid="hb1d2e3f4c00000000000000000000bd" version="1">Hand of Ultimate Mercy</content>
-  <content contentuid="hb1d2e3f5c00000000000000000000be" version="1">Spend 5 Ki Points to touch a dead creature and restore it to life at full health.</content>
+  <content contentuid="hb1d2e3f5c00000000000000000000be" version="1">Touch the corpse of a creature and expend 5 Focus Points: it returns to life with [1]. The Blinded, Paralyzed, Poisoned and Stunned conditions end on it. Once per Long Rest.</content>
   <content contentuid="hc2e3f4a5c00000000000000000000bf" version="1">Quivering Palm</content>
   <content contentuid="hc2e3f4a6c00000000000000000000c0" version="1">Spend 3 Ki Points to set up lethal vibrations in a creature's body. It must succeed on a Constitution Saving Throw or take 10d12 Force damage (half on a success). Recharges on a Short Rest.</content>
   <content contentuid="hd3f4a5b6c00000000000000000000c1" version="1">Cloak of Shadows</content>
@@ -418,7 +418,7 @@
   <content contentuid="h9lvltpoly009g0001g0001g0001g000000000009" version="1">Transformed by True Polymorph. You concentrated for the full duration: this lasts until it is dispelled.</content>
   <content contentuid="h9lvltpoly010g0001g0001g0001g000000000010" version="1">Temporary hit points from your True Polymorph form. When they run out, you return to your true form.</content>
   <content contentuid="h9lvlmeteor01g0001g0001g0001g000000000001" version="1">Meteor Swarm</content>
-  <content contentuid="h9lvlmeteor02g0001g0001g0001g000000000002" version="1">Blazing orbs of fire plummet to the ground at four different points you can see, creating massive explosions. Each creature in a 40-foot-radius sphere centered on each point must make a Dexterity saving throw, taking 20d6 fire damage and 20d6 bludgeoning damage on a failed save, or half as much on a successful one.</content>
+  <content contentuid="h9lvlmeteor02g0001g0001g0001g000000000002" version="1">Blazing orbs of fire plummet to the ground at four different points you can see, creating massive explosions. Each creature in a 40-foot-radius sphere centered on each point must make a Dexterity saving throw, taking 20d6 fire damage and 20d6 bludgeoning damage on a failed save, or half as much on a successful one. A creature in more than one of the areas is affected only once.</content>
   <content contentuid="h9lvlgate0001g0001g0001g0001g000000000001" version="1">Gate</content>
   <content contentuid="h9lvlgate0002g0001g0001g0001g000000000002" version="1">You conjure a portal at a point you can see and call an extraplanar being through it: a deva or a cambion. You gain no special power over it: it fights on your side by its own judgement while you keep Concentration, then the portal takes it back.</content>
   <content contentuid="h9lvlgate0003g0001g0001g0001g000000000003" version="1">Gate: Deva</content>
@@ -556,7 +556,7 @@
   <content contentuid="hrg0001a0000000000000000000000003" version="1">Regenerating [1] at the start of each turn.</content>
 
   <content contentuid="hres0001a000000000000000000000001" version="1">Resurrection</content>
-  <content contentuid="hres0001a000000000000000000000002" version="1">Return a dead creature to life with 1 Hit Point. The creature must have died within the last century.</content>
+  <content contentuid="hres0001a000000000000000000000002" version="1">Return a dead creature to life with all its Hit Points. The creature must have died within the last century. Coming back is an ordeal: it has a -4 penalty to D20 Tests, reduced by 1 each time it finishes a Long Rest.</content>
 
   <content contentuid="hpji0001a000000000000000000000001" version="1">Project Image</content>
   <content contentuid="hpji0001a000000000000000000000002" version="1">Create an illusory duplicate of yourself at any location within range. You can see and hear through the duplicate and cast spells as if you were in its space. Requires Concentration.</content>
@@ -4860,4 +4860,63 @@
   <content contentuid="h6feeb628666b54d5bf5a7086c0ba0952" version="1">Strength Before Death</content>
   <content contentuid="h2f60cdd65e0852f295604cbc9a07d92a" version="1">Strength Before Death</content>
   <content contentuid="h7a152b0be6f85bbf9766a74b7d826c9c" version="1">When you are reduced to 0 Hit Points and not killed outright, you can use your Reaction to delay falling: you stay up until the end of your next turn, then fall if you still have 1 Hit Point or fewer. Once per Long Rest. (BG3 can't insert an extra turn, so it is your next turn.)</content>
+  <content contentuid="hc447d2e5dead5c75854a41d0729c9905" version="1">Protective Spirit</content>
+  <content contentuid="h11c9e3abddef5f8db4584b24431713ba" version="1">When you end your turn in combat with fewer than half of your Hit Points and you aren't Incapacitated, you regain 1d6 + half your Paladin level Hit Points.</content>
+  <content contentuid="h91b0bd02aa5b53e2aa2d8fcea2a795aa" version="1">Emissary of Redemption: forfeited</content>
+  <content contentuid="h8cb6de3163915cc195cc2136c31461b5" version="1">You attacked this creature, cast a spell on it or damaged it: Emissary of Redemption doesn't work against it until you finish a Long Rest.</content>
+  <content contentuid="hfee0c516ad7153d09a015784af907116" version="1">Emissary of Redemption</content>
+  <content contentuid="hfc1b3d88fdf85b69949ab9a76a3fdb29" version="1">Emissary of Redemption</content>
+  <content contentuid="hee3aaba6a64c5e9db80e1a4bc2438502" version="1">You have Resistance to all damage dealt by other creatures, and a creature that hits you with an attack takes Radiant damage equal to half the damage you take from it. If you attack a creature, cast a spell on it or damage it by other means, neither benefit works against it until you finish a Long Rest.</content>
+  <content contentuid="hf8865a980e4c54a388427f4ec5d00365" version="1">Magical Mastery</content>
+  <content contentuid="hf961ee6727015054927249763b60ba26" version="1">You learn four Wizard spells, one each of levels 6, 7, 8 and 9, and always have them prepared.</content>
+  <content contentuid="h7ce01bfb06d65affaebb927bf6a8805c" version="1">Restored</content>
+  <content contentuid="hcf3971e104315f658974ba95ffc3ace0" version="1">Hurl Through Hell</content>
+  <content contentuid="hb05886b43ade56279ee5d423b816c3a1" version="1">Once per turn when you hit a creature with an attack roll, you can transport it through the Lower Planes. It makes a Charisma saving throw or disappears: it takes 8d10 Psychic damage if it isn't a Fiend and is Incapacitated until the end of your next turn, when it returns. Once per Long Rest, or again by expending a Pact Magic spell slot.</content>
+  <content contentuid="h5dfff5d4deb95075a38e137ed1c5bae7" version="1">Hurl Through Hell</content>
+  <content contentuid="hd3a2b203f37c51fb932bbf3163c9e508" version="1">Hurl Through Hell</content>
+  <content contentuid="hfc8a1b799deb5712a25a5bcffb5c9023" version="1">Hurled Through Hell</content>
+  <content contentuid="hfc72035bad1e51208a4abc611173948f" version="1">Hurtling through the Lower Planes: Incapacitated, and gone until the end of the Warlock's next turn.</content>
+  <content contentuid="ha3a62f8095e75b5b9a06a0c6ef0571e1" version="1">Hurl Through Hell</content>
+  <content contentuid="haf5e8621d80d55e2bce5ed2b8e512218" version="1">Transport the creature you hit through the Lower Planes: Charisma saving throw or 8d10 Psychic damage and gone until the end of your next turn.</content>
+  <content contentuid="hfb6b71ac66095479a30ebe0c19b53784" version="1">Hurl Through Hell (Pact Magic slot)</content>
+  <content contentuid="h01625ca5d19f5d8aa1f7742e01f92997" version="1">Transport the creature you hit through the Lower Planes: Charisma saving throw or 8d10 Psychic damage and gone until the end of your next turn. Expends a Pact Magic spell slot.</content>
+  <content contentuid="h436f0dcd41c85023ac44e336ba033507" version="1">Improved War Magic</content>
+  <content contentuid="h3ef07f64a3a150a1ae4d7fc8ed9d5b54" version="1">Improved War Magic</content>
+  <content contentuid="hbf3d8327e9605fdbb5efc1469692c737" version="1">When you take the Attack action on your turn, you can replace two of the attacks with a casting of one of your level 1 or level 2 Wizard spells that has a casting time of an action. (While you have two or more attacks left, those spells cost no action; if you cast one first, you keep the attacks past the two it replaces. The spell slot is spent as usual.)</content>
+  <content contentuid="h82ecb62b66d6597797cfa309f7964471" version="1">Improved War Magic</content>
+  <content contentuid="h9d060b04b40d529690af4b31c082c370" version="1">Hand of Ultimate Mercy</content>
+  <content contentuid="h874901248c5a5be6a82cf906c6025b49" version="1">Hand of Ultimate Mercy</content>
+  <content contentuid="h34cc448cdebb51779a3e4f4c152a27e7" version="1">Elemental Epitome</content>
+  <content contentuid="h5df7d3f493a95baf934fb238db186e9b" version="1">While your Elemental Attunement is active you gain these benefits. Damage Resistance: you have Resistance to the element (Acid, Cold, Fire, Lightning or Thunder) chosen for your Elemental Strikes; it follows that choice at the start of each of your turns. Destructive Stride: when you use Step of the Wind, your Speed increases by 20 feet until the end of the turn, and each enemy you come within 5 feet of takes 1d12 damage of that element, once per turn. Empowered Strikes: once per turn, when you hit with an Unarmed Strike, it deals an extra 1d12 damage of its type.</content>
+  <content contentuid="h1fd86418d6365f8696fa7f66cb6e1c38" version="1">Destructive Stride</content>
+  <content contentuid="h09628a68241152aa9aab116547e67727" version="1">Destructive Stride</content>
+  <content contentuid="h04c004ef7e0b5359809d11c458659cac" version="1">Destructive Stride</content>
+  <content contentuid="h375fc72a192d50e3adfc02afcfdb550b" version="1">+20 feet Speed until the end of the turn. Each enemy you come within 5 feet of takes 1d12 damage of your chosen element, once per turn.</content>
+  <content contentuid="h0a72185480d4546485c421cda79fe395" version="1">Elemental Epitome: Acid</content>
+  <content contentuid="h8c74eb6540715801bad3cb47dfe72e52" version="1">Resistance to Acid damage. At the start of each of your turns it changes to the element chosen for your Elemental Strikes.</content>
+  <content contentuid="h6728707f8f515a47b9b7322488340ff8" version="1">Elemental Epitome: Cold</content>
+  <content contentuid="hcf00aff19f80588587afc9ad36d8885d" version="1">Resistance to Cold damage. At the start of each of your turns it changes to the element chosen for your Elemental Strikes.</content>
+  <content contentuid="h37b017e0303e50bd89ed8449b700ac91" version="1">Elemental Epitome: Fire</content>
+  <content contentuid="h82422c07322e57f9810488597cbf315b" version="1">Resistance to Fire damage. At the start of each of your turns it changes to the element chosen for your Elemental Strikes.</content>
+  <content contentuid="h4f597d99cb965b1d82522ab164224001" version="1">Elemental Epitome: Lightning</content>
+  <content contentuid="hf547e64cf6d458dba284358f994febed" version="1">Resistance to Lightning damage. At the start of each of your turns it changes to the element chosen for your Elemental Strikes.</content>
+  <content contentuid="h3f5de988ebc550f38e5dcb2c82e3ac88" version="1">Elemental Epitome: Thunder</content>
+  <content contentuid="hf2142f5474ed54fda78b234ba3ea26bc" version="1">Resistance to Thunder damage. At the start of each of your turns it changes to the element chosen for your Elemental Strikes.</content>
+  <content contentuid="h03ecdea96d5f565d9c639cb45dd8872d" version="1">Last Laugh</content>
+  <content contentuid="h673fe3bbd89758a898a5afd351419091" version="1">Regain all Bardic Inspiration and laugh off damage for 1 minute. Returns on a Long Rest.</content>
+  <content contentuid="hf3feacf361e952518ddf8f006bb9a988" version="1">Last Laugh</content>
+  <content contentuid="h7c45ff7c995c5e34a5d2e7aafe7acb71" version="1">When a hit leaves you Bloodied, or damages you while you are Bloodied, you can use your Reaction to regain all your Bardic Inspiration. For 1 minute you have Resistance to all damage, and when a creature within 60 feet hits you with an attack roll you can expend up to three Bardic Inspiration dice: it makes a Charisma saving throw or takes Psychic damage equal to the dice rolled plus your Charisma modifier. Once per Long Rest.</content>
+  <content contentuid="h9f0f3ec8f01c5ec8b29310fa6f6a850c" version="1">Last Laugh</content>
+  <content contentuid="had755fc2fbdc554ba04f875517397492" version="1">Regain all your Bardic Inspiration. For 1 minute you have Resistance to all damage and can expend dice to hurt creatures that hit you.</content>
+  <content contentuid="h7d89fb87ba615f16b9f0688a2177a86e" version="1">Last Laugh</content>
+  <content contentuid="h3279a92681eb5a9d9765b6fc83e07ec7" version="1">Resistance to all damage. When a creature within 60 feet hits you with an attack roll, you can expend up to three Bardic Inspiration dice to deal Psychic damage to it.</content>
+  <content contentuid="hbcbb32bc5a9d57828ef082e41e86bbeb" version="1">Last Laugh</content>
+  <content contentuid="h31856f2ea8bc544bab93d74d3319cda3" version="1">Last Laugh (one die)</content>
+  <content contentuid="hd5095d7b7f0c53a099d05ee5795e6f04" version="1">Expend 1 Bardic Inspiration: the creature that hit you makes a Charisma saving throw or takes Psychic damage equal to one die plus your Charisma modifier.</content>
+  <content contentuid="hbffc1c34171d5816b93fc1c12c873cd0" version="1">Last Laugh</content>
+  <content contentuid="h1a5cb445c0b358728a5c3ae2ebd7f977" version="1">Last Laugh (two dice)</content>
+  <content contentuid="h333856b5da915273b43d4180f5f89fa5" version="1">Expend 2 Bardic Inspiration: the creature that hit you makes a Charisma saving throw or takes Psychic damage equal to two dice plus your Charisma modifier.</content>
+  <content contentuid="h1b4156d2052a5ab7b7213f6296017d62" version="1">Last Laugh</content>
+  <content contentuid="hc66b829ac8925b469b0360ed69ccb96b" version="1">Last Laugh (three dice)</content>
+  <content contentuid="h03a5cc2f5f715c228fc677babd8760b9" version="1">Expend 3 Bardic Inspiration: the creature that hit you makes a Charisma saving throw or takes Psychic damage equal to three dice plus your Charisma modifier.</content>
 </contentList>

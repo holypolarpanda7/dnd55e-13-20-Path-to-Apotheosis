@@ -64,7 +64,7 @@
                     <attribute id="MaxLevel" type="uint32" value="0"/>
                     <attribute id="MaxValue" type="uint32" value="1"/>
                     <attribute id="Name" type="FixedString" value="HurlThroughHellCharge"/>
-                    <attribute id="ReplenishType" type="FixedString" value="ShortRest"/>
+                    <attribute id="ReplenishType" type="FixedString" value="Rest"/>
                     <attribute id="ShowOnActionResourcePanel" type="bool" value="true"/>
                     <attribute id="UUID" type="guid" value="a1b2c3d4-e5f6-4789-abcd-111111110004"/>
                 </node>
@@ -452,6 +452,17 @@
                     <attribute id="ReplenishType" type="FixedString" value="Rest"/>
                     <attribute id="ShowOnActionResourcePanel" type="bool" value="true"/>
                     <attribute id="UUID" type="guid" value="fc78bcbb-a4e7-5595-a4fa-a07467456b68"/>
+                </node>
+                <node id="ActionResourceDefinition">
+                    <attribute id="DisplayName" type="TranslatedString" handle="h03ecdea96d5f565d9c639cb45dd8872d" version="1"/>
+                    <attribute id="Description" type="TranslatedString" handle="h673fe3bbd89758a898a5afd351419091" version="1"/>
+                    <attribute id="IsHidden" type="bool" value="false"/>
+                    <attribute id="MaxLevel" type="uint32" value="0"/>
+                    <attribute id="MaxValue" type="uint32" value="1"/>
+                    <attribute id="Name" type="FixedString" value="FoolsLastLaugh"/>
+                    <attribute id="ReplenishType" type="FixedString" value="Rest"/>
+                    <attribute id="ShowOnActionResourcePanel" type="bool" value="true"/>
+                    <attribute id="UUID" type="guid" value="9a7a8f06-22fc-52a3-b3d3-adb03b9c610c"/>
                 </node>
                 <node id="ActionResourceDefinition">
                     <attribute id="DisplayName" type="TranslatedString" handle="h957f74f30d74540e8e5aa6c14519dc30" version="1"/>

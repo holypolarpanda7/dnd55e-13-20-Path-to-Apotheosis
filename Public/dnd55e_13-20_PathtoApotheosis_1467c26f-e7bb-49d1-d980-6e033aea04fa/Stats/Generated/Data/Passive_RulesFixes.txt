@@ -79,3 +79,55 @@ data "Properties" "Highlighted"
 data "StatsFunctorContext" "OnShortRest"
 data "StatsFunctors" "RestoreResource(Bloodthirst,1,0)"
 data "Boosts" "IF(IsWeaponAttack()):MinimumRollResult(Damage,3)"
+
+// #100: blanked by the Honour ruleset, never set again by dnd55e
+new entry "Lifedrinker"
+type "PassiveData"
+using "Lifedrinker"
+data "StatsFunctorContext" "OnAttack"
+
+new entry "Fiend_14_HurlThroughHell"
+type "PassiveData"
+data "DisplayName" "hcf3971e104315f658974ba95ffc3ace0"
+data "Description" "hb05886b43ade56279ee5d423b816c3a1"
+data "Icon" "PassiveFeature_DarkOnesBlessing"
+data "Properties" "Highlighted"
+data "Boosts" "UnlockInterrupt(Interrupt_ApoHurlThroughHell);UnlockInterrupt(Interrupt_ApoHurlThroughHell_Slot)"
+
+new entry "EldritchKnight_ImprovedWarMagic"
+type "PassiveData"
+data "DisplayName" "h3ef07f64a3a150a1ae4d7fc8ed9d5b54"
+data "Description" "hbf3d8327e9605fdbb5efc1469692c737"
+data "Icon" "Apo_Feat_ImprovedWarMagic"
+data "Properties" "Highlighted"
+data "StatsFunctorContext" "OnCast"
+data "Conditions" "TurnBased(context.Source) and not Tagged('EXTRA_ATTACK_BLOCKED',context.Source) and ((IsSpell() and not ExtraAttackSpellCheck() and (SpellLevelEqualTo(1) or SpellLevelEqualTo(2)) and HasUseCosts('ActionPoint')) or (ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true)))"
+data "StatsFunctors" "IF(ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true)):RemoveStatus(SELF,APO_IWM_USED);IF(not ExtraAttackSpellCheck() and not HasUseCosts('ActionPoint', true) and HasStatus('EXTRA_ATTACK_2',context.Source)):RemoveStatus(SELF,EXTRA_ATTACK_2);IF(not ExtraAttackSpellCheck() and not HasUseCosts('ActionPoint', true) and HasStatus('EXTRA_ATTACK_3',context.Source)):ApplyStatus(SELF,APO_IWM_STEP,100,1);IF(not ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true) and not HasPassive('ExtraAttack_3',context.Source)):ApplyStatus(SELF,EXTRA_ATTACK_Q,100,1);IF(not ExtraAttackSpellCheck() and HasUseCosts('ActionPoint', true) and HasPassive('ExtraAttack_3',context.Source)):ApplyStatus(SELF,EXTRA_ATTACK_2,100,1);IF(not ExtraAttackSpellCheck()):ApplyStatus(SELF,APO_IWM_USED,100,1)"
+
+// stands aside for ExtraAttack_3, as ExtraAttack_2 does (#81)
+new entry "ExtraAttack_Warmagic_2"
+type "PassiveData"
+using "ExtraAttack_Warmagic_2"
+data "Conditions" "not HasPassive('ExtraAttack_3',context.Source) and ((context.HasContextFlag(StatsFunctorContext.OnCast) and (IsCantrip() or ExtraAttackSpellCheck()) and HasUseCosts('ActionPoint', true) and not Tagged('EXTRA_ATTACK_BLOCKED',context.Source) and not HasStatus('SLAYER_PLAYER',context.Source) and not HasStatus('SLAYER_PLAYER_10',context.Source) and TurnBased(context.Source)) or (context.HasContextFlag(StatsFunctorContext.OnStatusRemoved) and StatusId('INITIAL_ATTACK_TECHNICAL') and TurnBased()) or (context.HasContextFlag(StatsFunctorContext.OnStatusApplied) and StatusId('EXTRA_ATTACK_2_Q')))"
+
+// the Aura Expansion version goes away with the toggle too
+new entry "Watchers_7_AuraOfTheSentinel"
+type "PassiveData"
+using "Watchers_7_AuraOfTheSentinel"
+data "ToggleOffFunctors" "RemoveStatus(AURA_OF_THE_SENTINEL);RemoveStatus(APOTHEOSIS_AURA_OF_THE_SENTINEL_30)"
+
+new entry "FourElements_17_ElementalEpitome"
+type "PassiveData"
+data "DisplayName" "h34cc448cdebb51779a3e4f4c152a27e7"
+data "Description" "h5df7d3f493a95baf934fb238db186e9b"
+data "Icon" "Apo_Feat_17ElementalEpitome"
+data "Properties" "Highlighted;OncePerTurn"
+data "StatsFunctorContext" "OnAttack"
+data "Conditions" "HasStatus('MONK_ELEMENTAL_ATTUNEMENT',context.Source) and IsMeleeUnarmedAttack() and HasDamageEffectFlag(DamageFlags.Hit)"
+data "StatsFunctors" "IF(IsMeleeUnarmedAttack() and not HasPassive('ElementalAttunement_Acid',context.Source) and not HasPassive('ElementalAttunement_Cold',context.Source) and not HasPassive('ElementalAttunement_Fire',context.Source) and not HasPassive('ElementalAttunement_Lightning',context.Source) and not HasPassive('ElementalAttunement_Thunder',context.Source) and not HasPassive('KiEmpoweredStrikes',context.Source) and not HasPassive('Fractured_3_FaceOfRage_Toggle_Force',context.Source)):DealDamage(1d12,Bludgeoning,,,0,,true,true);IF(IsMeleeUnarmedAttack() and HasPassive('ElementalAttunement_Acid',context.Source)):DealDamage(1d12,Acid,,,0,,true,true);IF(IsMeleeUnarmedAttack() and HasPassive('ElementalAttunement_Cold',context.Source)):DealDamage(1d12,Cold,,,0,,true,true);IF(IsMeleeUnarmedAttack() and HasPassive('ElementalAttunement_Fire',context.Source)):DealDamage(1d12,Fire,,,0,,true,true);IF(IsMeleeUnarmedAttack() and HasPassive('ElementalAttunement_Lightning',context.Source)):DealDamage(1d12,Lightning,,,0,,true,true);IF(IsMeleeUnarmedAttack() and HasPassive('ElementalAttunement_Thunder',context.Source)):DealDamage(1d12,Thunder,,,0,,true,true);IF(IsMeleeUnarmedAttack() and (HasPassive('KiEmpoweredStrikes',context.Source) or HasPassive('Fractured_3_FaceOfRage_Toggle_Force',context.Source))):DealDamage(1d12,Force,,,0,,true,true);"
+
+// half-caster rounding for caster levels 13-20
+new entry "MulticlassSpellSlotFix"
+type "PassiveData"
+using "MulticlassSpellSlotFix"
+data "Boosts" "IF(HalfCasterSlotFix(1)):ActionResource(SpellSlot,2,1);IF(HalfCasterSlotFix(2)):ActionResource(SpellSlot,1,1);IF(HalfCasterSlotFix(3)):ActionResource(SpellSlot,1,1);IF(HalfCasterSlotFix(3)):ActionResource(SpellSlot,2,2);IF(HalfCasterSlotFix(4)):ActionResource(SpellSlot,1,2);IF(HalfCasterSlotFix(5)):ActionResource(SpellSlot,2,3);IF(HalfCasterSlotFix(6)):ActionResource(SpellSlot,1,3);IF(HalfCasterSlotFix(7)):ActionResource(SpellSlot,1,4);IF(HalfCasterSlotFix(8)):ActionResource(SpellSlot,1,4);IF(HalfCasterSlotFix(9)):ActionResource(SpellSlot,1,4);IF(HalfCasterSlotFix(9)):ActionResource(SpellSlot,1,5);IF(HalfCasterSlotFix(10)):ActionResource(SpellSlot,1,5);IF(HalfCasterSlotFix(11)):ActionResource(SpellSlot,1,6);IF(HalfCasterSlotFix(13)):ActionResource(SpellSlot,1,7);IF(HalfCasterSlotFix(15)):ActionResource(SpellSlot,1,8);IF(HalfCasterSlotFix(17)):ActionResource(SpellSlot,1,9);IF(HalfCasterSlotFix(18)):ActionResource(SpellSlot,1,5);IF(HalfCasterSlotFix(19)):ActionResource(SpellSlot,1,6);IF(HalfCasterSlotFix(20)):ActionResource(SpellSlot,1,7)"

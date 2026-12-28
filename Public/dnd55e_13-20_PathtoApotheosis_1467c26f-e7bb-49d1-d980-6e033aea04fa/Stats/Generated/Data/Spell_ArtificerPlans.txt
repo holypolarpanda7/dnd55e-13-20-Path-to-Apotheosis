@@ -146,7 +146,7 @@ data "RequirementConditions" "ClassLevelHigherOrEqualThan(14,'Artificer',context
 new entry "Shout_ExperimentalElixir"
 type "SpellData"
 using "Shout_ExperimentalElixir"
-data "ContainerSpells" "Shout_EE_Healing;Shout_EE_Speed;Shout_EE_Heroism;Shout_EE_Flying;Shout_EE_Invisibility;Shout_EE_PeerlessFocus;Shout_EE_Vigilance;Shout_EE_Bloodlust;Shout_EE_HillGiantStrength;Shout_EE_Colossus;Shout_EE_FeatherFall;Shout_EE_GloriousVaulting;Shout_EE_CloudGiantStrength;Shout_EE_BattlemagesPower;Shout_EE_Viciousness;Shout_EE_GuilefulMovement;Shout_EE_Barkskin;Shout_EE_Resource_1;Shout_EE_Resource_2;Shout_EE_Resource_3;Shout_EE_Resource_4;Shout_EE_Resource_5;Shout_EE_Resource_6;"
+data "ContainerSpells" "Shout_EE_Healing;Shout_EE_Speed;Shout_EE_Heroism;Shout_EE_Flying;Shout_EE_Invisibility;Shout_EE_PeerlessFocus;Shout_EE_Vigilance;Shout_EE_Bloodlust;Shout_EE_HillGiantStrength;Shout_EE_Colossus;Shout_EE_FeatherFall;Shout_EE_GloriousVaulting;"
 
 // the level 14 plans (re-read from dnd55e at each regen)
 new entry "Target_ReplicateMagicItem"

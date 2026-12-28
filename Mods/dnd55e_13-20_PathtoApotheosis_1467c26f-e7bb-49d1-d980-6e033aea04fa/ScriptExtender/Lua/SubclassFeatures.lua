@@ -10,6 +10,8 @@
 --  * Fractured 14 Better Half: at 0 HP once per rest, 1 HP + half-max temp HP, and the Rage state swaps.
 --  * Cavalier 18 Vigilant Defender (special Reaction per turn), Drunken Master 17 Intoxicated Frenzy (strikes after
 --    Flurry of Blows), Watchers 15 Vigilant Rebuke (successful Int/Wis/Cha saves).
+--  * Oath of Redemption 15 Protective Spirit (heal at the end of your turn) and 20 Emissary of Redemption (which creatures
+--    you acted against: APO_EMISSARY_FORFEIT, until a Long Rest).
 --  * Scion of the Three 13 Aura of Malevolence: damage around you after a Bloodthirst teleport.
 local Log = Apotheosis and Apotheosis.Log or { Info = print, Warn = print, Error = print, Debug = print }
 local SF = {}
@@ -517,8 +519,68 @@ local function guard(name, fn)
     end
 end
 
-Ext.Osiris.RegisterListener("AttackedBy", 7, "after", guard("AttackedBy", function(defender, _, _, _, amount)
+-- ---------------------------------------------------------------- Oath of Redemption
+local PROTECTIVE, EMISSARY, FORFEIT = "OathOfRedemption_15_ProtectiveSpirit", "OathOfRedemption_20_EmissaryOfRedemption", "APO_EMISSARY_FORFEIT"
+
+function SF.ProtectiveSpirit(c)  -- end of the turn in combat, below half HP, not Incapacitated: 1d6 + half the Paladin level
+    if not has(c, PROTECTIVE) or Osi.IsInCombat(c) ~= 1 or Osi.IsDead(c) == 1 then return end
+    if Osi.HasActiveStatusWithGroup(c, "SG_Incapacitated") == 1 then return end
+    local e = Ext.Entity.Get(c)
+    local health = e and e.Health
+    if not health or health.Hp <= 0 or health.Hp * 2 >= health.MaxHp then return end
+    local heal = math.random(1, 6) + math.floor(classLevel(c, "Paladin") / 2)
+    health.Hp = math.min(health.MaxHp, health.Hp + heal)
+    e:Replicate("Health")
+    Log.Info("Protective Spirit: " .. c .. " regains " .. heal .. " HP")
+end
+
+function SF.EmissaryForfeit(paladin, target)  -- attacking, casting on or damaging a creature ends both benefits against it
+    if not paladin or not target or paladin == target or not has(paladin, EMISSARY) then return end
+    if Osi.IsCharacter(target) ~= 1 or Osi.HasActiveStatus(target, FORFEIT) == 1 then return end
+    Osi.ApplyStatus(target, FORFEIT, -1, 1, paladin)
+end
+
+function SF.EmissaryLongRest()
+    for _, e in ipairs(Ext.Entity.GetAllEntitiesWithComponent("ServerCharacter")) do
+        local u = e.Uuid and e.Uuid.EntityUuid
+        if u and Osi.HasActiveStatus(u, FORFEIT) == 1 then Osi.RemoveStatus(u, FORFEIT) end
+    end
+end
+
+Ext.Osiris.RegisterListener("TurnEnded", 1, "after", guard("TurnEnded", function(c) SF.ProtectiveSpirit(short(c)) end))
+-- Improved War Magic at Fighter 20: a spell used two of the three attacks left - give the last one back
+Ext.Osiris.RegisterListener("StatusRemoved", 4, "after", guard("StatusRemoved", function(target, status)
+    if status == "EXTRA_ATTACK_3" and Osi.HasActiveStatus(target, "APO_IWM_STEP") == 1 then
+        local t = short(target)
+        Osi.RemoveStatus(t, "APO_IWM_STEP")
+        Osi.ApplyStatus(t, "EXTRA_ATTACK", 6, 1, t)
+    end
+end))
+-- Hand of Ultimate Mercy: 4d10 + the Monk's Wisdom modifier once the creature has risen
+SF.mercyBy = {}
+Ext.Osiris.RegisterListener("StatusApplied", 4, "after", guard("StatusApplied", function(target, status, causee)
+    if status == "APO_ULTIMATE_MERCY" then
+        local t = short(target)
+        SF.mercyBy[t] = short(causee)
+        if Osi.IsDead(t) == 0 then SF.UltimateMercyHeal(t) end
+    end
+end))
+function SF.UltimateMercyHeal(t)
+    local by = SF.mercyBy[t]
+    if not by then return end
+    SF.mercyBy[t] = nil
+    Osi.ApplyStatus(t, "APO_ULTIMATE_MERCY_HEAL", 6, 1, by)
+    Osi.RemoveStatus(t, "APO_ULTIMATE_MERCY")
+end
+Ext.Osiris.RegisterListener("Resurrected", 1, "after", guard("Resurrected", function(c) SF.UltimateMercyHeal(short(c)) end))
+Ext.Osiris.RegisterListener("LongRestFinished", 0, "after", guard("LongRestFinished", SF.EmissaryLongRest))
+
+Ext.Osiris.RegisterListener("AttackedBy", 7, "after", guard("AttackedBy", function(defender, attacker, _, _, amount)
     SF.OnAttacked(defender, amount)
+    -- the Radiant rebuke is the feature's own damage: it doesn't forfeit (APO_EMISSARY_REBUKED marks it)
+    if (amount or 0) > 0 and Osi.HasActiveStatus(defender, "APO_EMISSARY_REBUKED") ~= 1 then
+        SF.EmissaryForfeit(short(attacker), short(defender))
+    end
 end))
 
 -- before: dnd55e's Osiris goal applies the rolled spirit in answer to this status; snapshot what was held first
@@ -580,6 +642,7 @@ Ext.Osiris.RegisterListener("TurnStarted", 1, "after", guard("TurnStarted", func
     if has(c, "DrunkenMaster_17_IntoxicatedFrenzy") then setResource(c, "ApoIntoxicatedFrenzy", 0) end
 end))
 Ext.Osiris.RegisterListener("UsingSpellOnTarget", 6, "after", guard("UsingSpellOnTarget", function(c, target, spell)
+    SF.EmissaryForfeit(short(c), short(target))
     if spell == "Target_FlurryOfBlows" or spell:sub(1, 20) == "Target_FlurryOfBlows" then SF.FlurryUsed(short(c), short(target)) end
 end))
 Ext.Entity.OnCreateDeferred("SavingThrowRolledEvent", function(_, _, c)

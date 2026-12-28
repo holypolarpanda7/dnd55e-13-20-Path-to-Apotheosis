@@ -64,7 +64,8 @@ function SM.OnPick(caster, spell)
     for _, v in pairs(SM.PICKS) do if has(caster, v[2]) or v[2] == unlock then picked[v[1]] = true end end
     if swap or (picked[1] and picked[2]) then
         Osi.RemoveStatus(caster, "SPELL_MASTERY_SELECTION")
-        Osi.ApplyStatus(caster, "SPELL_MASTERY_BLOCK", -1, 1, caster)
+        -- the second pick already applied it from the stats (#95); reapplying would drop SM_PICKED_L1/_L2
+        if not has(caster, "SPELL_MASTERY_BLOCK") then Osi.ApplyStatus(caster, "SPELL_MASTERY_BLOCK", -1, 1, caster) end
         Osi.ApplyStatus(caster, "SPELL_MASTERY_CHOSEN", -1, 1, caster)
         Log.Info("Spell Mastery: selection closed for " .. tostring(caster) .. (swap and " (one swap per Long Rest)" or ""))
     end

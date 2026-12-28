@@ -291,9 +291,26 @@ data "StatusPropertyFlags" "IgnoreResting;DisableOverhead;DisableCombatlog;Disab
 data "StatusGroups" "SG_RemoveOnRespec"
 
 // Block status - applied after selections are made
+// #95: the panel closes from the stats alone, so it can't stay open when SpellMastery.lua doesn't run. SM_PICKED_L1/_L2 = this level was
+// picked in this selection (its other pickers disappear); both picked, or a swap (Lua), applies the block, which closes the selection.
+new entry "SM_PICKED_L1"
+type "StatusData"
+data "StatusType" "BOOST"
+data "StackId" "SM_PICKED_L1"
+data "StatusPropertyFlags" "IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator;ApplyToDead"
+data "StatusGroups" "SG_RemoveOnRespec"
+
+new entry "SM_PICKED_L2"
+type "StatusData"
+data "StatusType" "BOOST"
+using "SM_PICKED_L1"
+data "StackId" "SM_PICKED_L2"
+
 new entry "SPELL_MASTERY_BLOCK"
 type "StatusData"
 data "StatusType" "BOOST"
+data "OnApplyFunctors" "RemoveStatus(SPELL_MASTERY_SELECTION)"
+data "OnRemoveFunctors" "RemoveStatus(SM_PICKED_L1);RemoveStatus(SM_PICKED_L2)"
 data "StackId" "SPELL_MASTERY_BLOCK"
 data "StackType" "Overwrite"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
@@ -1310,6 +1327,34 @@ data "StatusType" "BOOST"
 using "AURA_OF_COURAGE"
 data "AuraRadius" "9"
 
+// The oath auras are part of Aura of Protection in the PHB 2024, so they grow with it (Nexus bug 2026-12-02). Alacrity, Elemental
+// Shielding, Clarity, Hate and Deathly Endurance already travel inside AURA_OF_PROTECTION; Guardian is in gen_rules_fixes.py.
+new entry "APOTHEOSIS_AURA_OF_DEVOTION_30"
+type "StatusData"
+data "StatusType" "BOOST"
+using "AURA_OF_DEVOTION"
+data "AuraRadius" "9"
+
+new entry "APOTHEOSIS_AURA_OF_WARDING_30"
+type "StatusData"
+data "StatusType" "BOOST"
+using "AURA_OF_WARDING"
+data "AuraRadius" "9"
+
+new entry "APOTHEOSIS_AURA_OF_CONQUEST_30"
+type "StatusData"
+data "StatusType" "BOOST"
+using "AURA_OF_CONQUEST"
+data "DescriptionParams" "DealDamage(ClassLevel(Paladin)/2,Psychic);Distance(9)"
+data "AuraRadius" "9"
+
+new entry "APOTHEOSIS_AURA_OF_THE_SENTINEL_30"
+type "StatusData"
+data "StatusType" "BOOST"
+using "AURA_OF_THE_SENTINEL"
+data "DescriptionParams" "Distance(9)"
+data "AuraRadius" "9"
+
 // APOTHEOSIS_SMITE_PROTECTION (Devotion L15 - Smite of Protection): temporary HP gained when the
 // paladin deals Radiant damage with a weapon attack (Divine Smite). Refreshed via StackType Overwrite.
 new entry "APOTHEOSIS_SMITE_PROTECTION"
@@ -1636,3 +1681,21 @@ data "StackId" "APO_PWALL_VIOLET"
 data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
 data "OnApplyRoll" "not SavingThrow(Ability.Dexterity, SourceSpellDC())"
 data "OnApplySuccess" "IF(not HasStatus('APO_PRISMATIC_VIOLET')):ApplyStatus(APO_PRISMATIC_VIOLET,100,-1)"
+
+// #98 Meteor Swarm: the damage of the first meteor that reaches a creature; the others are ignored (same StackId).
+new entry "APO_METEOR_SWARM_HIT"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "h9lvlmeteor01g0001g0001g0001g000000000001;1"
+data "Icon" "Apo_Spell_MeteorSwarm"
+data "StackId" "APO_METEOR_SWARM_HIT"
+data "StackType" "Ignore"
+data "TickType" "EndTurn"
+data "OnApplyFunctors" "DealDamage(20d6,Fire,Magical);DealDamage(20d6,Bludgeoning,Magical)"
+data "StatusPropertyFlags" "TickingWithSource;DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+
+new entry "APO_METEOR_SWARM_SAVED"
+type "StatusData"
+data "StatusType" "BOOST"
+using "APO_METEOR_SWARM_HIT"
+data "OnApplyFunctors" "DealDamage((20d6)/2,Fire,Magical);DealDamage((20d6)/2,Bludgeoning,Magical)"

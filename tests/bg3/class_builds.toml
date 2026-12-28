@@ -1083,3 +1083,27 @@ title = "Warlock - UndeadPatron, levels 2-20"
 subclass = "UndeadPatron"
 from = "warlock-base"
 levels = [2, 20]
+
+[[build]]
+id = "cleric-arcanadomain"
+class = "Cleric"
+title = "Cleric - ArcanaDomain, levels 2-20"
+subclass = "ArcanaDomain"
+from = "cleric-base"
+levels = [2, 20]
+
+[[build]]
+id = "paladin-oathofredemption"
+class = "Paladin"
+title = "Paladin - OathOfRedemption, levels 2-20"
+subclass = "OathOfRedemption"
+from = "paladin-base"
+levels = [2, 20]
+
+[[build]]
+id = "bard-foolscollege"
+class = "Bard"
+title = "Bard - FoolsCollege, levels 2-20"
+subclass = "FoolsCollege"
+from = "bard-base"
+levels = [2, 20]

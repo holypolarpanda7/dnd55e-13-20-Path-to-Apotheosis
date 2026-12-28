@@ -1,0 +1,389 @@
+# Player reports of 2026-11-30..12-16 (GitHub #95-#104), added 2026-12-28. Passives are granted in setup where possible,
+# so most cases run on any harness host; the Lifedrinker case needs a level 9+ Warlock host (warlock-fiend).
+
+[suite]
+name = "Reports 2026-12"
+mode = "script"
+
+[[case]]
+id = "r100-lifedrinker-damage"
+title = "#100 Lifedrinker: a pact weapon hit deals the extra 1d6 (host: Warlock 9+ holding a PACT_BLADE weapon)"
+spell = "Target_MainHandAttack"
+target = "A"
+real_rolls = true
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", boost = "RollBonus(Attack,30)" }, { target = "A", boost = "ActionResourceBlock(ReactionActionPoint)" }]
+expect = [{ target = "A", damage_count = { count = [2, 4], by = "host" } }]
+
+[[case]]
+id = "r104-hurl-through-hell"
+title = "#104 Hurl Through Hell: a hit offers it; a failed Charisma save = 8d10 Psychic and gone (Incapacitated)"
+spell = "Target_MainHandAttack"
+target = "A"
+real_rolls = true
+reactions = ["HurlThroughHell"]
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "Fiend_14_HurlThroughHell" }, { target = "host", boost = "RollBonus(Attack,30)" },
+         { target = "A", boost = "RollBonus(SavingThrow,-30)" }, { target = "A", boost = "ActionResourceBlock(ReactionActionPoint)" }]
+expect = [{ target = "A", damage_type = "Psychic" }, { target = "A", status_applied = ["APO_HURLED_THROUGH_HELL"] }]
+
+[[case]]
+id = "r98-meteor-swarm-once"
+title = "#98 Meteor Swarm: four meteors on one creature hit it once (20d6 Fire + 20d6 Bludgeoning)"
+spell = "Projectile_MeteorSwarm"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 2000, distance = 15 }]
+expect = [{ target = "A", damage_count = { count = [1, 3], by = "host" } }]
+
+[[case]]
+id = "r104-hurl-through-hell-slot"
+title = "#104 Hurl Through Hell without its charge: offered again for a Pact Magic slot"
+spell = "Target_MainHandAttack"
+target = "A"
+real_rolls = true
+reactions = ["HurlThroughHell_Slot"]
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "Fiend_14_HurlThroughHell" }, { target = "host", boost = "RollBonus(Attack,30)" },
+         { target = "host", resource = "HurlThroughHellCharge", level = 0, amount = 0 },
+         { target = "A", boost = "RollBonus(SavingThrow,-30)" }, { target = "A", boost = "ActionResourceBlock(ReactionActionPoint)" }]
+expect = [{ target = "A", damage_type = "Psychic" }, { target = "A", status_applied = ["APO_HURLED_THROUGH_HELL"] },
+          { resource = "WarlockSpellSlot", level = 5, amount_change = -1 }]
+
+[[case]]
+id = "r102-hand-of-ultimate-mercy"
+title = "#102 Hand of Ultimate Mercy: a dead companion rises with 4d10 + Wisdom modifier HP"
+mode = "ui"
+spell = "Target_Apotheosis_HandOfUltimateMercy"
+target = "B"
+safety = false
+spawn = [{ as = "B", companion = "shadowheart", distance = 2 }]
+setup = [{ target = "host", boost = "UnlockSpell(Target_Apotheosis_HandOfUltimateMercy)" }, { target = "host", boost = "ActionResource(KiPoint,5,0)" }, { target = "B", dead = true }]
+expect = [{ target = "B", dead = false }, { target = "B", status_applied = ["APO_ULTIMATE_MERCY_HEAL"] }]
+notes = "The heal lands when the creature has risen (SubclassFeatures.lua): healing in the spell was lost on the corpse."
+
+[[case]]
+id = "r102-resurrection"
+title = "Resurrection: a dead companion rises with all its Hit Points and the -4 ordeal"
+mode = "ui"
+spell = "Target_Resurrection"
+target = "B"
+safety = false
+spawn = [{ as = "B", companion = "shadowheart", distance = 2 }]
+setup = [{ target = "host", boost = "UnlockSpell(Target_Resurrection)" }, { target = "host", boost = "ActionResource(SpellSlot,1,7)" }, { target = "B", dead = true }]
+expect = [{ target = "B", dead = false }, { target = "B", status_applied = ["RAISE_DEAD_ORDEAL_4"] }]
+
+[[case]]
+id = "r102-true-resurrection"
+title = "True Resurrection: a dead companion rises with all its Hit Points"
+mode = "ui"
+spell = "Target_Apo_TrueResurrection"
+target = "B"
+safety = false
+spawn = [{ as = "B", companion = "shadowheart", distance = 2 }]
+setup = [{ target = "host", boost = "UnlockSpell(Target_Apo_TrueResurrection)" }, { target = "host", boost = "ActionResource(SpellSlot,1,9)" }, { target = "B", dead = true }]
+expect = [{ target = "B", dead = false }]
+
+[[case]]
+id = "r101-iwm-spell-first"
+title = "#101 Eldritch Knight 18: a level 1 spell cast with the action leaves one attack"
+spell = "Projectile_MagicMissile"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "ExtraAttack" }, { target = "host", passive = "ExtraAttack_2" },
+         { target = "host", passive = "EldritchKnight_ImprovedWarMagic" }]
+expect = [{ target = "host", status_present = ["EXTRA_ATTACK"] }, { target = "host", status_absent = ["EXTRA_ATTACK_2", "EXTRA_ATTACK_WAR_MAGIC"] }]
+
+[[case]]
+id = "r101-iwm-20-attack-then-spell"
+mode = "ui"
+title = "#101 Eldritch Knight 20: after one attack, Acid Arrow from the hotbar costs no action and leaves one attack of the four"
+spell = "Projectile_AcidArrow"
+target = "A"
+casts = [{ spell = "Target_MainHandAttack", target = "A", wait = 3 }]
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "A", boost = "ActionResourceBlock(ReactionActionPoint)" }]
+expect = [{ cast = true }, { resource = "ActionPoint", level = 0, change = 0 }, { target = "host", status_applied = ["APO_IWM_USED"] }, { target = "host", status_present = ["EXTRA_ATTACK"] }, { target = "host", status_absent = ["EXTRA_ATTACK_2", "EXTRA_ATTACK_3"] }]
+notes = "Run on the fighter-eldritchknight L20 save. Hotbar cast: a scripted cast doesn't get the free-action variant."
+
+[[case]]
+id = "r101-iwm-20-spell-first"
+mode = "ui"
+title = "#101 Eldritch Knight 20: Acid Arrow cast with the action leaves two attacks"
+spell = "Projectile_AcidArrow"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+expect = [{ cast = true }, { resource = "ActionPoint", level = 0, change = -1 }, { target = "host", status_present = ["EXTRA_ATTACK_2"] }, { target = "host", status_absent = ["EXTRA_ATTACK_3"] }]
+notes = "Run on the fighter-eldritchknight L20 save."
+
+[[case]]
+id = "redemption-20-emissary"
+title = "Oath of Redemption 20 Emissary of Redemption: the attacker takes Radiant damage"
+spell = "Target_Bite_Wolf"
+caster = "A"
+target = "host"
+real_rolls = true
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "OathOfRedemption_20_EmissaryOfRedemption" }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ target = "A", damage_type = "Radiant" }, { target = "A", status_absent = ["APO_EMISSARY_FORFEIT"] }]
+
+[[case]]
+id = "redemption-20-emissary-forfeit"
+title = "Oath of Redemption 20: attacking a creature forfeits Emissary of Redemption against it"
+spell = "Target_MainHandAttack"
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "OathOfRedemption_20_EmissaryOfRedemption" }]
+expect = [{ target = "A", status_applied = ["APO_EMISSARY_FORFEIT"] }]
+
+[[case]]
+id = "r95-spell-mastery-closes"
+title = "#95 Spell Mastery: one level 1 and one level 2 pick close the selection (the block comes from the stats, not only from Lua)"
+setup = [{ target = "host", passive = "SpellMastery" }]
+casts = [{ spell = "Shout_SpellMastery" }, { spell = "Shout_SM_Grease", wait = 3 }, { spell = "Shout_SM_Blur", wait = 3 }]
+expect = [{ target = "host", status_present = ["SM_UNLOCK_GREASE", "SM_UNLOCK_BLUR", "SPELL_MASTERY_BLOCK", "SM_PICKED_L1", "SM_PICKED_L2"], status_absent = ["SPELL_MASTERY_SELECTION"] }]
+
+[[case]]
+id = "r102-wish-revive"
+mode = "ui"
+title = "#102 Greater Divine Intervention: Wish's revive brings back a dead companion"
+spell = "Target_Wish_Revive"
+target = "B"
+safety = false
+spawn = [{ as = "B", companion = "shadowheart", distance = 2 }]
+setup = [{ target = "host", boost = "UnlockSpell(Shout_Wish_GreaterDivineIntervention)" }, { target = "B", dead = true }]
+expect = [{ target = "B", dead = false }]
+
+# ---------------------------------------------------------------- Nexus reports, December 2026
+[[case]]
+id = "n-truesight-no-stacking"
+title = "Nexus 2026-12-13: Boon of Truesight clears stacked copies of the old status and keeps one of its own"
+setup = [{ target = "host", status = "TRUESIGHT", turns = -1 }, { target = "host", status = "TRUESIGHT", turns = -1 }]
+grant_passive = "EpicBoon_Truesight"
+expect = [{ target = "host", status_present = ["EPIC_TRUESIGHT"] }, { target = "host", status_absent = ["TRUESIGHT"] }]
+
+[[case]]
+id = "n-aura-expansion-devotion"
+title = "Nexus 2026-12-02: Aura Expansion widens Aura of Devotion to 30 feet (an ally 7 m away is covered)"
+spawn = [{ as = "A", template = "wolf", faction = "friendly", hp = 300, distance = 7 }]
+setup = [{ target = "host", passive = "Paladin_Aura30ft" }, { target = "host", boost = "UnlockSpell(Shout_AuraOf_Devotion)" }]
+spell = "Shout_AuraOf_Devotion"
+wait = 5
+expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_DEVOTION_30"] }, { target = "A", status_present = ["AURA_OF_DEVOTION_BUFF"] }]
+
+[[case]]
+id = "n-aura-expansion-warding"
+title = "Aura Expansion widens Aura of Warding to 30 feet"
+spawn = [{ as = "A", template = "wolf", faction = "friendly", hp = 300, distance = 7 }]
+setup = [{ target = "host", passive = "Paladin_Aura30ft" }, { target = "host", boost = "UnlockSpell(Shout_AuraOf_Warding)" }]
+spell = "Shout_AuraOf_Warding"
+wait = 5
+expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_WARDING_30"] }, { target = "A", status_present = ["AURA_OF_WARDING_BUFF"] }]
+
+[[case]]
+id = "n-aura-expansion-conquest"
+title = "Aura Expansion widens Aura of Conquest to 30 feet (a Frightened enemy 7 m away is caught)"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 7 }]
+setup = [{ target = "host", passive = "Paladin_Aura30ft" }, { target = "host", boost = "UnlockSpell(Shout_AuraOfConquest)" }, { target = "A", status = "FRIGHTENED", turns = 10 }]
+spell = "Shout_AuraOfConquest"
+wait = 5
+expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_CONQUEST_30"] }, { target = "A", status_applied = ["AURA_OF_CONQUEST_DEBUFF"] }]
+
+[[case]]
+id = "n-aura-expansion-sentinel"
+title = "Aura Expansion widens Aura of the Sentinel to 30 feet"
+spawn = [{ as = "A", template = "wolf", faction = "friendly", hp = 300, distance = 7 }]
+setup = [{ target = "host", passive = "Paladin_Aura30ft" }, { target = "host", status = "AURA_OF_THE_SENTINEL", turns = -1 }]
+wait = 5
+expect = [{ target = "host", status_present = ["APOTHEOSIS_AURA_OF_THE_SENTINEL_30"] }, { target = "A", status_present = ["AURA_OF_THE_SENTINEL_BUFF"] }]
+
+[[case]]
+id = "n-spellcrux-level-7"
+title = "Nexus 2026-12-11: the Spellcrux Amulet's menu restores a level 7 slot"
+setup = [{ target = "host", boost = "UnlockSpell(Shout_MAG_SpellSlotRestoration)" }, { target = "host", resource = "SpellSlot", level = 7, amount = 0 }]
+spell = "Shout_MAG_SpellSlotRestoration_7"
+mode = "script"
+expect = [{ cast = true }, { resource = "SpellSlot", level = 7, amount_change = 1 }]
+notes = "Run on a level 17+ full caster."
+
+[[case]]
+id = "n-spellcrux-level-8"
+title = "Nexus 2026-12-11: the Spellcrux Amulet's menu restores a level 8 slot"
+setup = [{ target = "host", boost = "UnlockSpell(Shout_MAG_SpellSlotRestoration)" }, { target = "host", resource = "SpellSlot", level = 8, amount = 0 }]
+spell = "Shout_MAG_SpellSlotRestoration_8"
+mode = "script"
+expect = [{ cast = true }, { resource = "SpellSlot", level = 8, amount_change = 1 }]
+notes = "Run on a level 17+ full caster."
+
+[[case]]
+id = "n-spellcrux-level-9"
+title = "Nexus 2026-12-11: the Spellcrux Amulet's menu restores a level 9 slot"
+setup = [{ target = "host", boost = "UnlockSpell(Shout_MAG_SpellSlotRestoration)" }, { target = "host", resource = "SpellSlot", level = 9, amount = 0 }]
+spell = "Shout_MAG_SpellSlotRestoration_9"
+mode = "script"
+expect = [{ cast = true }, { resource = "SpellSlot", level = 9, amount_change = 1 }]
+notes = "Run on a level 17+ full caster."
+
+[[case]]
+id = "n-elemental-epitome-strike"
+title = "Nexus 2026-12-15: Elemental Epitome's Empowered Strikes add a Martial Arts die of the chosen element"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "FourElements_17_ElementalEpitome" }, { target = "host", status = "MONK_ELEMENTAL_ATTUNEMENT", turns = 100 }, { target = "host", boost = "RollBonus(Attack,30)" }]
+mode = "ui"
+spell = "Target_UnarmedAttack"
+target = "A"
+wait = 10
+settle = 5
+expect = [{ target = "A", damage_type = "Acid" }]
+
+[[case]]
+id = "n-elemental-epitome-stride"
+title = "Elemental Epitome's Destructive Stride: Step of the Wind hurts an enemy within 5 feet once"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", passive = "FourElements_17_ElementalEpitome" }, { target = "host", status = "MONK_ELEMENTAL_ATTUNEMENT", turns = 100 }, { target = "host", boost = "UnlockSpell(Shout_StepOfTheWind)" }]
+spell = "Shout_StepOfTheWind"
+wait = 5
+expect = [{ target = "host", status_present = ["APO_DESTRUCTIVE_STRIDE"] }, { target = "A", status_present = ["APO_STRIDE_STRUCK"] }, { target = "A", damage_type = "Acid" }, { target = "A", hp_change = [-12, -1] }]
+
+[[case]]
+id = "n-elemental-epitome-resistance"
+title = "Elemental Epitome's Damage Resistance: one element, half damage of that type, gone with the attunement"
+setup = [{ target = "host", passive = "FourElements_17_ElementalEpitome" }, { target = "host", status = "MONK_ELEMENTAL_ATTUNEMENT", turns = 100 }]
+expect = [{ target = "host", status_present = ["APO_EPITOME_ACID"] }, { target = "host", status_absent = ["APO_EPITOME_FIRE"] }]
+
+[[case]]
+id = "n-msm-signature-upcast"
+mode = "ui"
+title = "Nexus 2026-12-11: a Signature Arcanum spell can be cast with a higher slot and spends it (Fireball at level 7)"
+spell = "Projectile_Fireball"
+slot_level = 7
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 9 }]
+setup = [{ target = "host", status = "EPIC_MSM_SIG_PROJECTILE_FIREBALL", turns = -1 }]
+expect = [{ cast = true }, { resource = "SpellSlot", level = 7, change = -1 }, { target = "A", hp_change = [-72, -6] }]
+notes = "Run on wiz-evoker L20 (doesn't know Fireball from its class)."
+
+[[case]]
+id = "n-msm-signature-upcast-menu"
+mode = "ui"
+title = "A Signature Arcanum spell with a menu can be upcast too (Spirit Guardians, Radiant, at level 7)"
+spell = "Shout_SpiritGuardians_Radiant"
+slot_level = 7
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 6 }]
+setup = [{ target = "host", status = "EPIC_MSM_SIG_SHOUT_SPIRITGUARDIANS", turns = -1 }]
+expect = [{ cast = true }, { resource = "SpellSlot", level = 7, change = -1 }, { target = "host", status_applied = ["SPIRIT_GUARDIANS_RADIANT_AURA_7"] }]
+notes = "Run on wiz-evoker L20."
+
+[[case]]
+id = "n-control-class-menu-upcast"
+mode = "ui"
+title = "Control for the Signature Arcanum menu case: a class-learned menu spell at level 7 (Chromatic Orb, Fire)"
+spell = "Projectile_ChromaticOrb_Fire"
+slot_level = 7
+target = "A"
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 9 }]
+expect = [{ cast = true }, { resource = "SpellSlot", level = 7, change = -1 }]
+notes = "Run on wiz-evoker L20."
+
+# --- College of Fools 14 Last Laugh (Grim Hollow Player's Guide 2024) - run on "bard-foolscollege L15"
+[[case]]
+id = "fools-14-last-laugh"
+title = "Last Laugh: a hit while Bloodied refills Bardic Inspiration and starts the laugh"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_Fools_LastLaugh"]
+ai_rounds = 4
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "host", hp = 150 }, { target = "host", resource = "BardicInspiration", amount = 0 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", status_applied = ["APO_LAST_LAUGH"] }, { resource = "BardicInspiration", level = 0, amount_change = 5 }, { resource = "FoolsLastLaugh", level = 0, amount_change = -1 }]
+
+[[case]]
+id = "fools-14-last-laugh-healthy"
+title = "Last Laugh isn't offered above half Hit Points"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_Fools_LastLaugh"]
+ai_rounds = 1
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", max_hp = 300 }, { target = "host", hp = "full" }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", status_absent = ["APO_LAST_LAUGH"] }]
+
+[[case]]
+id = "fools-14-last-laugh-dice"
+title = "Last Laugh: three dice against the creature that hit you (failed Charisma save, Psychic damage)"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_Fools_LastLaugh_3"]
+ai_rounds = 1
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", max_hp = 300 }, { target = "host", status = "APO_LAST_LAUGH", turns = 10 }, { target = "A", boost = "RollBonus(Attack,30)" }, { target = "A", boost = "AbilityFailedSavingThrow(Charisma)" }]
+expect = [{ cast_only = "A" }, { target = "A", damage_type = "Psychic" }, { resource = "BardicInspiration", level = 0, amount_change = -3 }]
+
+# --- Monk 13 Deflect Energy (PHB 2024) - run on "monk-sunsoul L18"
+[[case]]
+id = "monk-13-deflect-energy"
+title = "Deflect Energy: Deflect Attacks works on a spell attack (Fire Bolt)"
+mode = "ai"
+spell = "Projectile_FireBolt"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_55_DeflectMissiles"]
+ai_rounds = 2
+spawn = [{ as = "A", template = "52540830-11e2-4f7a-9647-f2b84aa3d7d7", faction = "hostile", hp = 300, distance = 6 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", status_applied = ["INTERRUPT_DEFLECT_MISSILES_HIT"] }]
+notes = "The Hobgoblin Devastator knows Fire Bolt natively (reactions don't fire on script-added spells)."
+
+[[case]]
+id = "monk-13-deflect-energy-control"
+title = "Without Deflect Energy a spell attack can't be deflected (the level 3 feature)"
+mode = "ai"
+spell = "Projectile_FireBolt"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_55_DeflectMissiles"]
+ai_rounds = 1
+spawn = [{ as = "A", template = "52540830-11e2-4f7a-9647-f2b84aa3d7d7", faction = "hostile", hp = 300, distance = 6 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", hp_change = [-60, -1] }]
+notes = "Run on a Monk of level 3-12, e.g. monk-sunsoul L10."
+
+[[case]]
+id = "monk-3-deflect-attacks-bite"
+title = "Deflect Attacks still works on a weapon attack"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+sanctuary = false
+target = "host"
+reactions = ["Interrupt_55_DeflectMissiles"]
+ai_rounds = 2
+spawn = [{ as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 1.5 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "host", status_applied = ["INTERRUPT_DEFLECT_MISSILES_HIT"] }]
+
+# --- Aura Expansion on Aura of the Guardian (a reaction, not an aura status) - run on "paladin-oathofredemption L20"
+[[case]]
+id = "n-aura-expansion-guardian"
+title = "Aura Expansion: Aura of the Guardian protects an ally 7 m away"
+mode = "ai"
+spell = "Target_Bite_Wolf"
+caster = "A"
+target = "B"
+reactions = ["Interrupt_AuraOfTheGuardian_30"]
+sanctuary = false
+ai_rounds = 4
+spawn = [{ as = "B", template = "wolf", faction = "friendly", hp = 300, distance = 7 }, { as = "A", template = "wolf", faction = "hostile", hp = 300, distance = 8.5 }]
+setup = [{ target = "host", max_hp = 200 }, { target = "A", boost = "RollBonus(Attack,30)" }]
+expect = [{ cast_only = "A" }, { target = "B", status_applied = ["AURA_OF_THE_GUARDIAN_30"] }]
+notes = "On the L15 save (no Aura Expansion yet) this must FAIL: the ally is out of the 10 foot range."
